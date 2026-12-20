@@ -7,6 +7,8 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 
+from russian_notes import FIELDS, pending, read_notes
+
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "apps/tm-site/src"
 CATEGORIES = {"all": None, "corporations": {"corporation"}, "preludes": {"prelude"},
@@ -58,6 +60,7 @@ def main():
     category_tiers = {}
     preserved_evidence = manifest["preservedWikiEvidence"] if manifest else {}
     wiki = json.loads((SOURCE / "wiki/wiki-data.json").read_text(encoding="utf-8"))
+    notes = read_notes()
     assert wiki["evaluationStats"]["cards"] == len(wiki["cards"]), "Wiki count drift"
     if manifest:
         assert wiki["ratingsCommit"] == manifest["sourceCommit"], "Wiki source drift"
@@ -81,12 +84,29 @@ def main():
             subtitle = re.search(r'<div class="subtitle">[^<\n]*?— (\d+) (?:cards|карт)\b', text)
             assert subtitle and int(subtitle[1]) == len(cards.rows), f"Subtitle count drift: {filename}"
             modal = assignment(text, "cardsData")
+            if not suffix and category == "all":
+                originals = modal
+                assert not list(pending(notes, originals)), "Russian explanations need review"
+                name = next(iter(originals))
+                changed = dict(originals[name], reasoning="changed")
+                assert name in dict(pending({name: notes[name]}, {name: changed}))
+                untranslated = dict(notes[name], economy="English only")
+                assert name in dict(pending({name: untranslated}, {name: originals[name]}))
+                assert name in dict(pending({}, {name: originals[name]}))
+                assert dict(pending({name: notes[name]}, {})) == {name: "retired"}
             assert set(cards.rows) == set(modal), f"DOM/modal coverage differs: {filename}"
             for name, row in cards.rows.items():
+                if suffix:
+                    assert wiki["cards"][name]["nameRu"] == modal[name]["name_ru"], f"Wiki name differs: {name}"
                 assert wiki["cards"][name]["synergyCount"] == len(modal[name]["synergies"]), f"Wiki synergies differ: {name}"
-                if evaluations:
-                    for field in ("synergies", "economy", "reasoning", "when_to_pick"):
-                        assert modal[name][field] == evaluations[name][field], f"{filename}: {field} differs for {name}"
+                original = evaluations[name] if evaluations else originals[name]
+                assert modal[name]["synergies"] == original["synergies"], f"Synergy drift: {name}"
+                related = [other for other in original["synergies"] if other in originals]
+                assert wiki["cards"][name]["relatedCards"] == related, f"Wiki links differ: {name}"
+                for field in FIELDS:
+                    expected_text = notes[name][field] if suffix else original[field]
+                    assert modal[name][field] == expected_text, f"{filename}: {field} differs for {name}"
+                    assert wiki["cards"][name]["notesRu"][field] == notes[name][field], f"Wiki text drift: {name}"
                 assert row == {"score": modal[name]["score"], "tier": modal[name]["tier"]}, f"DOM/modal rating differs: {name}"
                 if name in preserved_evidence:
                     assert modal[name].get("wiki_evidence") == preserved_evidence[name], f"Wiki evidence lost or changed: {name}"
