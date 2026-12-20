@@ -83,8 +83,8 @@
     },
     {
       "path": "data/evaluations.json",
-      "bytes": 2940356,
-      "modified": "sha256:94c193cee5e7cde3",
+      "bytes": 2957769,
+      "modified": "sha256:be497cfb97348f88",
       "publicSafe": true
     },
     {
@@ -656,6 +656,48 @@
         "Advanced Alloys",
         "Mass Converter",
         "Mercurian Alloys"
+      ]
+    },
+    "Abandoned Steel Forge": {
+      "name": "Abandoned Steel Forge",
+      "score": 71,
+      "tier": "B",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Заброшенный сталелитейный завод",
+      "notesRu": {
+        "economy": "9 стали оплачивают до 18 M€ строительства. Из колоды получаешь первые две карты со строительной меткой.",
+        "reasoning": "Целевой добор снижает риск остаться с ненужной сталью. Слабые или слишком дешёвые здания могут оставить часть запаса без применения.",
+        "when_to_pick": "Выбирай под крупную стройку в первом поколении, особенно с повышенной ценой стали."
+      },
+      "relatedCards": [
+        "Advanced Alloys",
+        "Rego Plastics",
+        "Interplanetary Cinematics"
+      ]
+    },
+    "Accumulated Knowledge": {
+      "name": "Accumulated Knowledge",
+      "score": 66,
+      "tier": "C",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Накопленные знания",
+      "notesRu": {
+        "economy": "Четыре карты стоят ориентировочно 12–16 M€. Затем можно обменять одну карту из руки на новую. Чистый добор остаётся равным четырём.",
+        "reasoning": "Научная метка сразу приближает ключевые требования. Обмен позволяет убрать ненужный проект, но денег на розыгрыш прелюдия не даёт.",
+        "when_to_pick": "Бери при нехватке науки или проектов, если другая прелюдия обеспечивает экономику."
+      },
+      "relatedCards": [
+        "AI Central",
+        "Mass Converter",
+        "Anti-Gravity Technology"
       ]
     },
     "Ace Veteran Squad": {
@@ -5546,6 +5588,27 @@
         "GHG Producing Bacteria",
         "Psychrophiles",
         "Tardigrades"
+      ]
+    },
+    "Cyanobacteria Pods": {
+      "name": "Cyanobacteria Pods",
+      "score": 64,
+      "tier": "C",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Капсулы с цианобактериями",
+      "notesRu": {
+        "economy": "Заплати 6 M€, получи 2 растения и производство растений +2. Без потерь и бонусов первый лес доступен после трёх производств.",
+        "reasoning": "Хорошая основа для нескольких лесов. Стартовый платёж конкурирует с экономикой, а накопленные растения уязвимы для астероидов.",
+        "when_to_pick": "Бери с защитой растений или бонусами размещения и запасом 6 M€."
+      },
+      "relatedCards": [
+        "EcoLine",
+        "Protected Habitats",
+        "Arctic Algae"
       ]
     },
     "Cyberia Systems": {
@@ -12794,6 +12857,27 @@
         "Earth Office"
       ]
     },
+    "Laser Factory": {
+      "name": "Laser Factory",
+      "score": 69,
+      "tier": "C",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Завод лазеров",
+      "notesRu": {
+        "economy": "За четыре производства получишь 4 титана и 8 тепла. Этого хватает на одно повышение температуры, пока шкала открыта.",
+        "reasoning": "Титан оплачивает дорогие проекты, тепло даёт независимый путь к рейтингу. При быстром нагреве часть тепла пропадёт.",
+        "when_to_pick": "Бери с космическими картами и вторым источником тепла."
+      },
+      "relatedCards": [
+        "Helion",
+        "PhoboLog",
+        "Advanced Alloys"
+      ]
+    },
     "Last Resort Ingenuity": {
       "name": "Last Resort Ingenuity",
       "score": 71,
@@ -14864,6 +14948,27 @@
         "Electro Catapult"
       ]
     },
+    "Martian Lumber Yard": {
+      "name": "Martian Lumber Yard",
+      "score": 74,
+      "tier": "B",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Марсианский лесопильный завод",
+      "notesRu": {
+        "economy": "Сразу 2 стали и 3 растения, затем по 1 стали и растению за производство. Без других источников до восьми растений нужно пять производств.",
+        "reasoning": "Сталь экономит 4 M€ уже на первом строительстве. Растения особенно ценны, если бонусы на поле позволят поставить лес до атаки.",
+        "when_to_pick": "Бери, если есть стройка и быстрый способ добрать растения до леса."
+      },
+      "relatedCards": [
+        "EcoLine",
+        "Rego Plastics",
+        "Arctic Algae"
+      ]
+    },
     "Martian Media Center": {
       "name": "Martian Media Center",
       "score": 73,
@@ -16101,6 +16206,27 @@
         "Mining Area"
       ]
     },
+    "Mining Improvements": {
+      "name": "Mining Improvements",
+      "score": 76,
+      "tier": "B",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Модернизация шахт",
+      "notesRu": {
+        "economy": "Заплати 2 M€ за производство стали и титана по 1. При полной трате это 5 M€ за поколение плюс научная и строительная метки.",
+        "reasoning": "Обе метки доступны сразу. В отличие от Metals Company здесь нет денежного производства, а без проектов под оба металла доход трудно реализовать.",
+        "when_to_pick": "Бери с расходом обоих металлов или когда наука открывает ключевую карту. Оставь 2 M€ после покупки руки."
+      },
+      "relatedCards": [
+        "Advanced Alloys",
+        "AI Central",
+        "Manutech"
+      ]
+    },
     "Mining Market Insider": {
       "name": "Mining Market Insider",
       "score": 62,
@@ -17221,6 +17347,27 @@
         "Capital",
         "Rover Construction",
         "Open City"
+      ]
+    },
+    "New Mars Research Facility": {
+      "name": "New Mars Research Facility",
+      "score": 68,
+      "tier": "C",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Новый НИИ Марса",
+      "notesRu": {
+        "economy": "Из шести карт оставь любые, за каждую сброшенную получи 3 M€. Можно взять 18 M€ или, например, оставить две карты и получить 12 M€.",
+        "reasoning": "Просмотр шести карт помогает найти ранний двигатель. Свобода выбора ценнее случайного добора, но для чистого денежного старта Donation даёт на 3 M€ больше.",
+        "when_to_pick": "Бери, если в стартовой руке не хватает полезных проектов. Не оставляй карту, за которую не заплатил бы 3 M€."
+      },
+      "relatedCards": [
+        "CrediCor",
+        "Teractor",
+        "Manutech"
       ]
     },
     "New Partner": {
@@ -21616,6 +21763,27 @@
         "Point Luna"
       ]
     },
+    "Secret Santa Society": {
+      "name": "Secret Santa Society",
+      "score": 52,
+      "tier": "D",
+      "type": "corporation",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Общество тайных Сант",
+      "notesRu": {
+        "economy": "36 M€, универсальная метка. За два действия в разных поколениях можно накопить и потратить научный ресурс, сбросить карту и взять три. Каждый соперник возьмёт по одной.",
+        "reasoning": "В игре на троих после обмена у тебя на две карты больше, а у соперников суммарно тоже на две. Отбор спасает слабую руку, но первое действие не даёт денег или карт.",
+        "when_to_pick": "Выбирай с денежной прелюдией и дешёвыми проектами, когда универсальная метка закрывает важное требование."
+      },
+      "relatedCards": [
+        "Donation",
+        "AI Central",
+        "Mass Converter"
+      ]
+    },
     "Security Fleet": {
       "name": "Security Fleet",
       "score": 42,
@@ -23156,6 +23324,27 @@
         "Io Mining Industries"
       ]
     },
+    "Spaceways": {
+      "name": "Spaceways",
+      "score": 73,
+      "tier": "B",
+      "type": "corporation",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Spaceways",
+      "notesRu": {
+        "economy": "42 M€ и 2 титана дают старт на 48 M€ при полной трате титана. Каждое космическое событие за столом приносит 2 M€, своё также повышает производство M€ на 1.",
+        "reasoning": "Ранний астероид приносит и возврат, и доход до конца партии. Обычные космические проекты лишь помогают потратить титан. Без событий старт слабее универсальных корпораций.",
+        "when_to_pick": "Бери с доступными космическими событиями и деньгами на их ранний розыгрыш."
+      },
+      "relatedCards": [
+        "Asteroid",
+        "Giant Ice Asteroid",
+        "Media Group"
+      ]
+    },
     "Special Design": {
       "name": "Special Design",
       "score": 50,
@@ -23498,6 +23687,27 @@
         "L.T.F. Headquarters",
         "Basic Infrastructure",
         "Rover Drivers Union"
+      ]
+    },
+    "Stakeholders": {
+      "name": "Stakeholders",
+      "score": 67,
+      "tier": "C",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Заинтересованные стороны",
+      "notesRu": {
+        "economy": "14 M€ и две карты событий. По сравнению с Donation отдаёшь 7 M€ за два события, по 3,5 M€ за карту.",
+        "reasoning": "Деньги доступны сразу. Оба события могут принести возврат, но космическая метка не гарантирована.",
+        "when_to_pick": "Бери с возвратами за события или когда для старта достаточно 14 M€."
+      },
+      "relatedCards": [
+        "Media Group",
+        "Interplanetary Cinematics",
+        "Spaceways"
       ]
     },
     "Standard Technology": {
@@ -27702,6 +27912,27 @@
         "GMO Contract"
       ]
     },
+    "Wildlife Sponsors": {
+      "name": "Wildlife Sponsors",
+      "score": 79,
+      "tier": "B",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Спонсоры дикой природы",
+      "notesRu": {
+        "economy": "Производство M€ +3 даёт 21 M€ за семь производств. Сразу возьми две карты с символом или меткой животного.",
+        "reasoning": "Денежный доход полезен при любой руке. Целевой добор и метка животного усиливают биологическую стратегию, но карты могут требовать поздних условий.",
+        "when_to_pick": "Бери для стабильного дохода, особенно если уже есть эффекты на метки животных."
+      },
+      "relatedCards": [
+        "Ecological Zone",
+        "Viral Enhancers",
+        "Decomposers"
+      ]
+    },
     "Will": {
       "name": "Will",
       "score": 52,
@@ -27927,12 +28158,12 @@
     }
   },
   "evaluationStats": {
-    "cards": 1340,
+    "cards": 1351,
     "tierCounts": {
       "A": 105,
-      "B": 349,
-      "C": 630,
-      "D": 240,
+      "B": 354,
+      "C": 635,
+      "D": 241,
       "F": 6,
       "S": 10
     },
@@ -27940,15 +28171,15 @@
       "active": 90,
       "automated": 121,
       "ceo": 37,
-      "corporation": 115,
+      "corporation": 117,
       "event": 61,
-      "prelude": 117,
+      "prelude": 126,
       "project": 799
     },
     "timingProfileCards": 152,
-    "defaultPlaylineCards": 1340,
+    "defaultPlaylineCards": 1351,
     "cotdLinkedCards": 501,
-    "synergyRows": 1073
+    "synergyRows": 1084
   },
   "reportStats": {
     "totalReports": 67,
@@ -43204,8 +43435,8 @@
         {
           "path": "data/evaluations.json",
           "exists": true,
-          "bytes": 2940356,
-          "modified": "sha256:94c193cee5e7cde3",
+          "bytes": 2957769,
+          "modified": "sha256:be497cfb97348f88",
           "publicSafe": true
         },
         {
@@ -43604,5 +43835,5 @@
     "privacyMode": "public-safe metadata only",
     "note": "This file is generated from canonical data, report metadata, npm scripts, and source metadata. Runtime logs and private game data are intentionally not embedded."
   },
-  "ratingsCommit": "cfeaa540bd6d2f80f2856f92aaa16cfa20ea6a32"
+  "ratingsCommit": "2f4758f0a2737d71611043ae1a0e6c9e032f84e8"
 }
