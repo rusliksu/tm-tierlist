@@ -9,6 +9,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True
+from russian_notes import FIELDS, pending, read_notes
+
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "apps/tm-site/src"
 INPUTS = ("data/evaluations.json", "data/card_index.json", "data/ceo_cards.json",
@@ -52,7 +55,7 @@ def existing_atlas(config):
     return {target: config[source] for target, source in fields.items()}
 
 
-def refresh_wiki(advisor, evaluations, manifest, outputs):
+def refresh_wiki(advisor, evaluations, manifest, outputs, notes, names_ru):
     # Keep the site's public report archive. Advisor's current report set is different.
     wiki = json.loads((SOURCE / "wiki/wiki-data.json").read_text(encoding="utf-8"))
     index = json.loads(subprocess.check_output([
@@ -65,6 +68,10 @@ def refresh_wiki(advisor, evaluations, manifest, outputs):
     if fingerprint(index["cards"]) != fingerprint(evaluations):
         raise ValueError("Wiki ratings differ from the tier list input")
     wiki.update(index)
+    for name, card in wiki["cards"].items():
+        card["nameRu"] = names_ru.get(name, "")
+        card["notesRu"] = {key: notes[name][key] for key in FIELDS}
+        card["relatedCards"] = [other for other in evaluations[name]["synergies"] if other in evaluations]
     wiki["generatedBy"] = "tools/site/refresh-tierlist.py"
     wiki["ratingsCommit"] = manifest["sourceCommit"]
     for row in [*wiki["cardEvidence"].values(), *wiki["cardEvidenceStats"]["topCards"]]:
@@ -88,7 +95,6 @@ def main():
     parser.add_argument("--check", action="store_true", help="Compare without writing. Exit 2 if a refresh is needed.")
     args = parser.parse_args()
     advisor = args.advisor_root.resolve()
-    sys.dont_write_bytecode = True
     commit, inputs = advisor_snapshot(advisor)
     outputs = {}
     generator_path = advisor / "scripts/generate_visual_tierlist.py"
@@ -97,6 +103,12 @@ def main():
     spec.loader.exec_module(generator)
     generator.LANG_RU = True
     evaluations, card_index, image_mapping, names_ru = generator.load_data()
+    notes = read_notes()
+    stale = dict(pending(notes, evaluations))
+    if stale:
+        print("Review Russian explanations before rebuilding:")
+        print(json.dumps(stale, indent=2, ensure_ascii=False))
+        raise SystemExit(2)
     manifest_path = ROOT / "apps/tm-site/tierlist-ratings-manifest.json"
     previous_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     preserved_evidence = previous_manifest["preservedWikiEvidence"]
@@ -111,7 +123,7 @@ def main():
                 "sourceSiteCommit": previous_manifest["sourceSiteCommit"],
                 "preservedWikiEvidence": preserved_evidence,
                 "categories": {}}
-    refresh_wiki(advisor, evaluations, manifest, outputs)
+    refresh_wiki(advisor, evaluations, manifest, outputs, notes, names_ru)
     tier_counts = {}
     for category in generator.CARD_TYPES:
         for russian in (False, True):
@@ -126,6 +138,8 @@ def main():
             tiers = generator.get_cards_for_category(category, evaluations, card_index, names_ru)
             for group in tiers.values():
                 for card in group:
+                    if russian:
+                        card.update({key: notes[card["name"]][key] for key in FIELDS})
                     if card["name"] in preserved_evidence:
                         card["wiki_evidence"] = preserved_evidence[card["name"]]
                     # Category identity is known even when the card-facts index is incomplete.
@@ -137,10 +151,16 @@ def main():
             rows_pattern = r'<div class="container">.*?(?=<div class="modal-overlay")'
             rows = re.search(rows_pattern, generated, re.DOTALL).group()
             updated = replace_once(original, rows_pattern, rows)
+            if russian:
+                updated = updated.replace('home: "Wiki"', 'home: "Вики карты"')
+                updated = updated.replace('evidence: "Evidence"', 'evidence: "Источники"')
+                updated = updated.replace('>Wiki / контекст<', '>Вики и материалы<')
+                updated = updated.replace("href: '../wiki/index.html#wiki-entry', label: wikiLabels.home",
+                                          "href: wikiCardEvidenceHref(cardName), label: wikiLabels.home")
             for name in ("cardsData", "crossPageMap", "spriteConfig", "modalImagePaths"):
                 value = assignment(generated, name)
-                updated = replace_once(updated, rf"const {name} = [^\n]+;",
-                                       f"const {name} = {json.dumps(value, ensure_ascii=False)};")
+                encoded = json.dumps(value, ensure_ascii=False).replace("<", "\\u003c")
+                updated = replace_once(updated, rf"const {name} = [^\n]+;", f"const {name} = {encoded};")
             for identity in ("tierFilters", "tagFilters", "expFilters", "mechanicFilters", "roleFilters"):
                 pattern = rf'<div class="filter-chips" id="{identity}">.*?</div>'
                 filters = re.search(pattern, generated, re.DOTALL).group()

@@ -54,6 +54,13 @@ then repeat the read-only comparison. Review the generated diff for unintended
 data before pushing. Limit the PR to public site files and their source mirrors.
 Wait for Site validation. Publishing the static release is a separate operation.
 
+Russian explanations live in `apps/tm-site/card-notes-ru.json`, keyed by
+canonical card name. The generator lists new or changed entries with the new
+source digest and marks removed cards as `retired` (exit 2). Review the three
+fields against Advisor before setting the new `source` value. Never update
+digests in bulk to bypass review. The generator refuses to publish a stale
+translation. The English catalog retains the original Advisor text.
+
 Canonical evaluations stay in the advisor repository. To refresh tier-list pages
 from a local advisor checkout without replacing this site's CSS, JavaScript or
 sprite sheets:

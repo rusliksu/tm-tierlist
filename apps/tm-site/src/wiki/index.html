@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="../sentry-client.js" defer></script>
-<title>Terraforming Mars Wiki — Tier List</title>
-<meta name="description" content="Terraforming Mars wiki layer for tier list reasoning, card context, synergies, colonies, and evidence reports.">
+<title>Вики Terraforming Mars — тир-лист</title>
+<meta name="description" content="Оценки карт Terraforming Mars, разборы связок, колоний и стартовых решений.">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="icon" type="image/x-icon" href="../favicon.ico">
 <style>
@@ -75,7 +75,7 @@ h1 {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 16px;
 }
 
@@ -204,7 +204,7 @@ td a:hover {
 }
 
 .card-evidence-input {
-    flex: 1 1 280px;
+    flex: 1 1 145px;
     min-width: 0;
     background: #101b31;
     border: 1px solid #365985;
@@ -243,15 +243,44 @@ td a:hover {
     padding: 14px;
 }
 
-.card-evidence-summary h3 {
-    color: #fff;
-    font-size: 18px;
-    margin-bottom: 6px;
+#cardEvidenceTitle {
+    margin: 20px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.card-evidence-summary .badge-row {
+    margin-top: 0;
+}
+
+.card-notes {
+    margin: 16px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 18px;
+    overflow-wrap: anywhere;
+}
+
+.card-notes h4 {
+    margin-bottom: 5px;
+    color: #ffba88;
+}
+
+.related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.related a {
+    color: #9edcf1;
+    text-underline-offset: 3px;
 }
 
 .card-evidence-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 12px;
     margin-top: 12px;
 }
@@ -281,7 +310,7 @@ td a:hover {
 
 .published-guide-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
     gap: 10px;
     margin-top: 12px;
 }
@@ -434,25 +463,7 @@ td a:hover {
     display: none;
 }
 
-.rating {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-}
-
-.rating-score {
-    background: #bfff7f;
-    color: #101828;
-    border-radius: 5px;
-    padding: 5px 9px;
-    font-weight: 800;
-}
-
-.rating-tier {
-    color: #bfff7f;
-    font-weight: 800;
-}
+.back-link + .back-link { margin-left: 20px; }
 
 .footer {
     text-align: center;
@@ -482,13 +493,28 @@ td a:hover {
 <body>
 <header class="header">
     <div class="header-inner">
-        <a class="back-link" href="../index.html">← Tier List</a>
-        <h1>Terraforming Mars Wiki</h1>
-        <p class="subtitle">Короткая навигация по оценкам карт: где карта сильна, какие связки ей нужны и какие материалы уже подтверждают текущий tier.</p>
+        <a class="back-link" href="../index.html">← Тир-лист</a>
+        <a class="back-link" href="#guides">Все гайды ↓</a>
+        <h1>Вики Terraforming Mars</h1>
+        <p class="subtitle">Найдите карту по русскому или английскому названию. Узнайте, сколько она стоит, с чем сочетается и когда её брать.</p>
     </div>
 </header>
 
 <main class="container">
+    <section class="section" id="card-evidence">
+        <h2>Оценки и материалы по карте</h2>
+        <div class="panel">
+            <div class="card-evidence-toolbar">
+                <input id="cardEvidenceSearch" class="card-evidence-input" list="cardEvidenceOptions" placeholder="Название карты" aria-label="Название карты на русском или английском" autocomplete="off">
+                <datalist id="cardEvidenceOptions"></datalist>
+                <button type="button" class="card-evidence-button" id="cardEvidenceOpen">Открыть</button>
+            </div>
+            <div id="cardEvidenceQuick" class="badge-row"></div>
+            <h3 id="cardEvidenceTitle" aria-live="polite">Загрузка карты…</h3>
+            <div id="cardEvidenceDetails" class="card-evidence-summary muted">Загрузка источников...</div>
+        </div>
+    </section>
+
     <section class="section" id="wiki-entry">
         <h2>Быстрый вход</h2>
         <div class="links">
@@ -519,39 +545,39 @@ td a:hover {
             </a>
             <a class="panel guide-link" id="guide-crisis" href="../crisis-rules.html">
                 <h3>Правила кризисов</h3>
-                <p>Короткая выжимка по Turmoil: Solar Phase, делегаты, influence и события.</p>
+                <p>Солнечная фаза, делегаты, влияние и события в «Кризисе».</p>
             </a>
             <a class="panel guide-link" id="guide-turmoil" href="../turmoil-guide.html">
-                <h3>Turmoil</h3>
+                <h3>Кризис</h3>
                 <p>Партии, делегаты, события и политическая тактика.</p>
             </a>
             <a class="panel guide-link" id="guide-colonies" href="../colonies-guide.html">
                 <h3>Колонии</h3>
-                <p>Все колонии, торговля, флот, lockout и ключевые синергии.</p>
+                <p>Торговля, флот и борьба за выгодные места в колониях.</p>
             </a>
             <a class="panel guide-link" id="guide-maps" href="../maps-guide.html">
-                <h3>Карты</h3>
-                <p>Tharsis, Hellas, Elysium: тайлы, майлстоуны, награды и блоки.</p>
+                <h3>Поля Марса</h3>
+                <p>Тайлы, достижения и награды на Фарсиде, Элладе и Элизии.</p>
             </a>
             <a class="panel guide-link" id="guide-venus" href="../venus-guide.html">
-                <h3>Venus Next</h3>
-                <p>Шкала Венеры, флоатеры, корпорации и ловушки дополнения.</p>
+                <h3>Венера</h3>
+                <p>Шкала Венеры, аэростаты, корпорации и ловушки дополнения.</p>
             </a>
             <a class="panel guide-link" id="guide-prelude" href="../prelude-guide.html">
                 <h3>Прелюдии</h3>
                 <p>Драфт, стартовый темп и синергии с корпорациями.</p>
             </a>
             <a class="panel guide-link" id="guide-ceo" href="../ceo-guide.html">
-                <h3>CEO</h3>
-                <p>Рейтинг CEO, тайминг OPG и лучшие связки.</p>
+                <h3>Директора</h3>
+                <p>Как выбрать директора и когда использовать его разовое действие.</p>
             </a>
             <a class="panel guide-link" id="guide-pathfinders" href="../pathfinders-guide.html">
-                <h3>Pathfinders</h3>
-                <p>Планетарные треки, корпорации, прелюдии и тэговые стратегии.</p>
+                <h3>Первопроходцы</h3>
+                <p>Планетарные шкалы, корпорации, прелюдии и стратегии по тегам.</p>
             </a>
             <a class="panel guide-link" id="guide-delta" href="../delta-project-guide.html">
-                <h3>Delta Project</h3>
-                <p>Правила фан-дополнения, трек наград и energy/tag решения.</p>
+                <h3>Проект «Дельта»</h3>
+                <p>Как продвигаться по шкале наград за счёт энергии и тегов.</p>
             </a>
         </div>
     </section>
@@ -573,25 +599,11 @@ td a:hover {
         </div>
     </section>
 
-    <section class="section" id="card-evidence">
-        <h2>Оценки и материалы по карте</h2>
-        <div class="panel">
-            <h3 id="cardEvidenceTitle">Материалы по карте</h3>
-            <div class="card-evidence-toolbar">
-                <input id="cardEvidenceSearch" class="card-evidence-input" list="cardEvidenceOptions" placeholder="Power Plant" autocomplete="off">
-                <datalist id="cardEvidenceOptions"></datalist>
-                <button type="button" class="card-evidence-button" id="cardEvidenceOpen">Открыть</button>
-            </div>
-            <div id="cardEvidenceQuick" class="badge-row"></div>
-            <div id="cardEvidenceDetails" class="card-evidence-summary muted">Загрузка источников...</div>
-        </div>
-    </section>
-
     <section class="section technical-section" id="latest-source-reports" hidden>
         <h2>Технический индекс источников</h2>
         <div class="grid" id="wikiReportGroups">
             <article class="panel">
-                <h3>Report-файлы</h3>
+                <h3>Отчёты</h3>
                 <p class="muted">Этот блок показывается только с параметром <code>?debug=1</code>.</p>
             </article>
         </div>
@@ -601,98 +613,37 @@ td a:hover {
         <h2>Техническая диагностика</h2>
         <div class="grid" id="wikiSourceFamilies">
             <article class="panel">
-                <h3>Sources</h3>
+                <h3>Источники</h3>
                 <p class="muted">Этот блок показывается только с параметром <code>?debug=1</code>.</p>
             </article>
         </div>
     </section>
 
-    <section class="section technical-section" hidden>
-        <h2>Первый срез wiki</h2>
+    <section class="section" id="cards">
+        <h2>Как читать оценку</h2>
         <div class="grid">
-            <article class="panel" id="cards">
-                <h3>Карты и оценки</h3>
-                <p>На карточной странице должны быть стоимость, теги, очки, текущий tier и короткое объяснение, когда карта хороша.</p>
-            </article>
-            <article class="panel" id="tags">
-                <h3>Метки и синергии</h3>
-                <p>Не просто фильтр по тегам, а объяснение: когда метка реально повышает ценность карты, а когда это ловушка.</p>
-            </article>
-            <article class="panel" id="colonies">
-                <h3>Колонии</h3>
-                <p>Не список тайлов, а оценка trade tempo, lockout, extra fleet, Poseidon shell, energy windows и ценности конкретной colony row.</p>
-            </article>
             <article class="panel" id="evidence">
-                <h3>Evidence</h3>
-                <p>Обсуждения, статистика и разборы партий должны объяснять, почему рейтинг менялся, а не заменять оценку конкретной позиции.</p>
+                <h3>Баллы и тир</h3>
+                <p>Баллы Advisor показывают, насколько карта полезна в среднем. Тир объединяет близкие оценки. Перед покупкой проверьте, успеет ли карта окупиться именно в этой партии.</p>
             </article>
+            <a class="panel guide-link" id="tags" href="../strategy-guide.html">
+                <h3>Метки и связки</h3>
+                <p>Какие карты уже дают скидку за эту метку? Какие требования она закроет? Сравните выгоду с ценой покупки и розыгрыша.</p>
+            </a>
+            <a class="panel guide-link" id="colonies" href="../colonies-guide.html">
+                <h3>Колонии</h3>
+                <p>Проверьте доступные колонии, стоимость полёта и очерёдность хода. Соперник может забрать выгодный груз раньше вас.</p>
+            </a>
+            <a class="panel guide-link" id="sterling-vents" href="?card=Sterling%20Vents#card-evidence">
+                <h3>Пример со Sterling Vents</h3>
+                <p>Когда стоит обменять производство тепла на производство энергии? Откройте оценку карты и сравните её с потребностями своей корпорации.</p>
+            </a>
         </div>
-    </section>
-
-    <section class="section technical-section" id="promoted-reports" hidden>
-        <h2>Материалы, которые уже можно поднимать</h2>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Раздел</th>
-                        <th>Что даст</th>
-                        <th>Где будет видно</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Базовое мышление</td>
-                        <td>Фазы игры, ловушки, альтернативная стоимость, закрытие глобалок.</td>
-                        <td>В карточках и гайдах по стратегии.</td>
-                    </tr>
-                    <tr>
-                        <td>Карта комбо</td>
-                        <td>Якорные карты, недостающие детали, когда закрывать связку.</td>
-                        <td>В источниках и связанных картах.</td>
-                    </tr>
-                    <tr>
-                        <td>Теги и синергии</td>
-                        <td>Почему тег иногда стоит денег, а иногда только выглядит полезным.</td>
-                        <td>В tag filters и карточных страницах.</td>
-                    </tr>
-                    <tr>
-                        <td>Колонии</td>
-                        <td>Trade tempo, extra fleet, Poseidon и energy sinks.</td>
-                        <td>В картах и гайде по колониям.</td>
-                    </tr>
-                    <tr>
-                        <td>Спорные карты</td>
-                        <td>Почему некоторые карты нельзя оценивать одним числом без контекста.</td>
-                        <td>В карточках с сильной зависимостью от стола.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-    <section class="section technical-section" id="sterling-vents" hidden>
-        <h2>Первый карточный пример</h2>
-        <article class="panel">
-            <h3>Sterling Vents</h3>
-            <div class="rating">
-                <span class="rating-score">66</span>
-                <span class="rating-tier">Tier C</span>
-            </div>
-            <p>Дешёвый heat-to-energy converter, а не generic opener. Карта требует 2 heat production, даёт +2 energy production, Power + Building tags и 1 VP. Сильна с Colonies trade, AI Central, Physics Complex, Steelworks, Electro Catapult и похожими energy sinks.</p>
-            <div class="badge-row">
-                <span class="badge">нужно 2 heat production</span>
-                <span class="badge">Power</span>
-                <span class="badge">Building</span>
-                <span class="badge">Promo X79</span>
-                <span class="badge">первичная оценка</span>
-            </div>
-        </article>
     </section>
 </main>
 
 <footer class="footer">
-    Terraforming Mars Tier List &mdash; <a href="https://github.com/rusliksu/tm-tierlist">github.com/rusliksu/tm-tierlist</a>
+    Тир-лист Terraforming Mars &mdash; <a href="https://github.com/rusliksu/tm-tierlist">github.com/rusliksu/tm-tierlist</a>
 </footer>
 <script>
 function escapeText(value) {
@@ -716,7 +667,7 @@ function reportList(group) {
         '<span>Нажмите, чтобы посмотреть статус публикации</span></button></li>'
     )).join('');
     return '<article class="panel"><h3>' + escapeText(group.title) + '</h3><p>' + escapeText(group.description) +
-        '</p><ul class="report-list">' + (rows || '<li class="muted">Нет report-файлов</li>') +
+        '</p><ul class="report-list">' + (rows || '<li class="muted">Отчётов пока нет</li>') +
         '</ul><div class="source-note-target"></div></article>';
 }
 
@@ -726,7 +677,7 @@ function sourceFamilyPanel(family) {
         '<li><span class="muted">' + escapeText(item.path) + '</span></li>'
     )).join('');
     return '<article class="panel"><h3>' + escapeText(family.title) + '</h3><p>' + escapeText(family.description) +
-        '</p><p><span class="source-title">' + escapeText(family.existingFiles) + '</span> source files tracked</p>' +
+        '</p><p><span class="source-title">' + escapeText(family.existingFiles) + '</span> исходных файлов учтено</p>' +
         '<ul class="source-list">' + files + '</ul><div class="badge-row">' + scripts + '</div></article>';
 }
 
@@ -741,7 +692,7 @@ const PUBLIC_GUIDE_LINKS = [
         match: /colony/i,
         href: '../colonies-guide.html',
         title: 'Колонии',
-        note: 'Публичный гайд по trade tempo, fleet и colony row'
+        note: 'О темпе торговли, флоте и выборе колоний'
     },
     {
         match: /tag_synergy|combo|controversial/i,
@@ -752,7 +703,7 @@ const PUBLIC_GUIDE_LINKS = [
     {
         match: /turmoil|crisis/i,
         href: '../turmoil-guide.html',
-        title: 'Turmoil',
+        title: 'Кризис',
         note: 'Публичный гайд по партиям, делегатам и событиям'
     }
 ];
@@ -784,7 +735,7 @@ const DEBUG_MODE = new URLSearchParams(window.location.search).get('debug') === 
 
 function publicSourceMessage(title) {
     return '<div class="source-note"><strong>' + escapeText(title || 'Материал') + '</strong><br>' +
-        'Это техническая запись индекса источников. В обычной wiki показываются публичные гайды и счетчики, а непубличные очереди не выдаются за материалы.</div>';
+        'Это техническая запись индекса источников. В вики показываются публичные гайды и счетчики, а непубличные очереди не выдаются за материалы.</div>';
 }
 
 function evidenceGroupTitles(data) {
@@ -797,8 +748,19 @@ function evidenceGroupTitles(data) {
 
 function selectedCardFromUrl(data) {
     const cardName = new URLSearchParams(window.location.search).get('card');
-    if (cardName) return Object.keys(data.cards).find(name => name.toLowerCase() === cardName.toLowerCase()) || cardName;
+    if (cardName) return cardName;
     return ((data.cardEvidenceStats || {}).topCards || [])[0]?.name || Object.keys(data.cardEvidence || {})[0] || '';
+}
+
+function resolveCardName(query, cards) {
+    const text = query.trim();
+    if (!text || Object.hasOwn(cards, text)) return text;
+    const key = text.toLowerCase();
+    const names = Object.keys(cards);
+    const exact = names.filter(name => name.toLowerCase() === key);
+    if (exact.length === 1) return exact[0];
+    const translated = names.filter(name => cards[name].nameRu.toLowerCase() === key);
+    return translated.length === 1 ? translated[0] : text;
 }
 
 function renderCardEvidence(cardName, data) {
@@ -809,7 +771,7 @@ function renderCardEvidence(cardName, data) {
     if (!card) {
         titleEl.textContent = cardName || 'Оценка карты';
         detailsEl.className = 'card-evidence-summary muted';
-        detailsEl.textContent = cardName ? 'Карта не найдена. Выберите название из списка.' : 'Выберите карту, чтобы открыть связанные материалы.';
+        detailsEl.textContent = cardName ? 'Не удалось определить карту. Выберите английское название из списка.' : 'Выберите карту, чтобы открыть связанные материалы.';
         return;
     }
     const groupTitles = evidenceGroupTitles(data);
@@ -822,29 +784,42 @@ function renderCardEvidence(cardName, data) {
     )).join('');
     const publicGuideBlock = guideCards
         ? '<div class="evidence-group"><h4>Связанные гайды</h4><div class="published-guide-strip">' + guideCards + '</div></div>'
-        : '<p class="muted">Для этой карты пока нет отдельного публичного материала.</p>';
+        : '';
     const debugGroups = DEBUG_MODE ? Object.keys(groups).map(groupId => {
         const group = groups[groupId];
         return '<div class="evidence-group evidence-group-muted"><h4>' +
             escapeText(groupTitles[groupId] || groupId) + ' · ' + escapeText(Number(group.count || 0)) +
-            '</h4><p>Технический счетчик источников для сверки сборки wiki.</p></div>';
+            '</h4><p>Технический счетчик источников для сверки сборки вики.</p></div>';
     }).join('') : '';
-    titleEl.textContent = card.name;
+    titleEl.textContent = card.nameRu && card.nameRu !== card.name ? card.nameRu + ' · ' + card.name : card.name;
+    const notes = [['economy', 'Экономика'], ['reasoning', 'Почему такая оценка'], ['when_to_pick', 'Когда брать']]
+        .map(([field, label]) => '<div><h4>' + label + '</h4><p>' + escapeText(card.notesRu[field]) + '</p></div>').join('');
+    const fragment = encodeURIComponent(card.name);
+    const related = card.relatedCards.map(name => '<a href="?card=' + encodeURIComponent(name) +
+        '#card-evidence" title="' + escapeText(name) + '">' + escapeText(data.cards[name].nameRu || name) + '</a>');
     detailsEl.className = 'card-evidence-summary';
     const sourceBadge = DEBUG_MODE ?
         '<span class="badge">' + escapeText(evidence?.totalReports || 0) + ' источников в индексе</span>' : '';
-    detailsEl.innerHTML = '<div class="badge-row"><span class="badge">Score ' + escapeText(card.score) + '</span>' +
-        '<span class="badge">Tier ' + escapeText(card.tier) + '</span>' +
+    detailsEl.innerHTML = '<div class="badge-row"><span class="badge">Оценка ' + escapeText(card.score) + '</span>' +
+        '<span class="badge">Тир ' + escapeText(card.tier) + '</span>' +
         sourceBadge + '</div>' +
+        '<div class="card-notes">' + notes + '</div>' +
+        (related.length ? '<div class="related"><strong>Связанные карты</strong>' + related.join('') + '</div>' : '') +
+        '<div class="links"><a class="link-btn" href="../output/tierlist_all_ru.html#' + fragment + '">Карта и связки</a>' +
+        '<a class="link-btn" href="../output/tierlist_all.html#' + fragment + '">Оригинал Advisor</a></div>' +
         '<div class="card-evidence-grid">' + publicGuideBlock + debugGroups + '</div>';
 }
 
-function setCardEvidenceSelection(cardName, data, updateUrl) {
+function setCardEvidenceSelection(query, data, updateUrl) {
+    const cardName = resolveCardName(query, data.cards);
     const input = document.getElementById('cardEvidenceSearch');
     input.value = cardName || '';
     renderCardEvidence(cardName, data);
     if (updateUrl && cardName) {
-        history.replaceState(null, '', '?card=' + encodeURIComponent(cardName) + '#card-evidence');
+        const url = new URL(window.location.href);
+        url.searchParams.set('card', cardName);
+        url.hash = 'card-evidence';
+        history.replaceState(null, '', url);
     }
 }
 
@@ -853,18 +828,19 @@ function setupCardEvidence(data) {
     const optionsEl = document.getElementById('cardEvidenceOptions');
     const quickEl = document.getElementById('cardEvidenceQuick');
     const inputEl = document.getElementById('cardEvidenceSearch');
-    optionsEl.innerHTML = cards.map(name => '<option value="' + escapeText(name) + '"></option>').join('');
-    quickEl.innerHTML = ((data.cardEvidenceStats || {}).topCards || []).slice(0, 8).map(item => (
+    optionsEl.innerHTML = cards.map(name => '<option value="' + escapeText(name) + '">' +
+        escapeText(data.cards[name].nameRu) + '</option>').join('');
+    quickEl.innerHTML = ((data.cardEvidenceStats || {}).topCards || []).slice(0, 4).map(item => (
         '<button type="button" class="card-evidence-button" data-card="' + escapeText(item.name) + '">' +
-        escapeText(item.name) + (DEBUG_MODE ? ' · ' + escapeText(item.totalReports) : '') + '</button>'
+        escapeText(data.cards[item.name].nameRu || item.name) + (DEBUG_MODE ? ' · ' + escapeText(item.totalReports) : '') + '</button>'
     )).join('');
 
-    const openSelected = () => {
-        const exact = cards.find(name => name.toLowerCase() === inputEl.value.trim().toLowerCase()) || inputEl.value.trim();
-        setCardEvidenceSelection(exact, data, true);
-    };
+    const openSelected = () => setCardEvidenceSelection(inputEl.value, data, true);
     document.getElementById('cardEvidenceOpen').addEventListener('click', openSelected);
     inputEl.addEventListener('change', openSelected);
+    inputEl.addEventListener('keydown', event => {
+        if (event.key === 'Enter') openSelected();
+    });
     quickEl.querySelectorAll('[data-card]').forEach(button => {
         button.addEventListener('click', () => setCardEvidenceSelection(button.getAttribute('data-card'), data, true));
     });
@@ -887,8 +863,8 @@ fetch('wiki-data.json')
             statCard(cardCount, 'карт в индексе'),
             statCard((data.cardEvidenceStats || {}).cardsWithEvidence || 0, 'карт с источниками'),
             statCard(reports.totalReports || 0, 'материалов учтено'),
-            statCard(stats.cotdLinkedCards || 0, 'карт с COTD'),
-            statCard(stats.timingProfileCards || 0, 'карт с timing-профилем')
+            statCard(stats.cotdLinkedCards || 0, 'карт с обсуждением дня'),
+            statCard(stats.timingProfileCards || 0, 'карт с оценкой по фазам игры')
         ].join('');
         if (DEBUG_MODE) {
             document.getElementById('automation').hidden = false;
@@ -896,16 +872,18 @@ fetch('wiki-data.json')
             document.getElementById('wikiReportGroups').innerHTML = (reports.groups || []).map(reportList).join('');
             document.getElementById('source-families').hidden = false;
             document.getElementById('wikiSourceFamilies').innerHTML =
-                '<article class="panel"><h3>Build</h3><p class="muted">' +
-                escapeText(data.generatedBy || 'wiki builder') + ' · schema v' +
+                '<article class="panel"><h3>Сборка</h3><p class="muted">' +
+                escapeText(data.generatedBy || 'wiki builder') + ' · версия схемы ' +
                 escapeText(data.schemaVersion || '?') + ' · ' +
-                'Advisor ' + escapeText(data.ratingsCommit?.slice(0, 9) || 'unknown') +
-                ' · архив источников ' + escapeText(data.sourceMaxMtime || 'unknown') + '</p></article>' +
+                'Advisor ' + escapeText(data.ratingsCommit?.slice(0, 9) || 'нет данных') +
+                ' · архив источников ' + escapeText(data.sourceMaxMtime || 'нет данных') + '</p></article>' +
                 (data.sourceFamilies || []).map(sourceFamilyPanel).join('');
         }
         setupCardEvidence(data);
     })
     .catch(err => {
+        document.getElementById('cardEvidenceTitle').textContent = 'Не удалось загрузить карты';
+        document.getElementById('cardEvidenceDetails').textContent = 'Обновите страницу или откройте нужный раздел тир-листа ниже.';
         document.getElementById('wikiSyncStatus').textContent = 'wiki-data.json не загрузился: ' + err.message;
     });
 
