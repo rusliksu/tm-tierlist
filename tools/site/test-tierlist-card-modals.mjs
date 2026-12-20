@@ -44,9 +44,9 @@ async function inspectTarget(page, target) {
 
   const before = await card.evaluate((element) => {
     const thumb = element.querySelector('.card-thumb');
-    const rect = thumb?.getBoundingClientRect();
+    // A previous click can leave the pointer over a tile with a hover transform.
     return {
-      thumbBox: rect ? `${rect.width.toFixed(2)}x${rect.height.toFixed(2)}` : null,
+      thumbBox: thumb ? `${thumb.offsetWidth.toFixed(2)}x${thumb.offsetHeight.toFixed(2)}` : null,
       thumbBackground: thumb ? getComputedStyle(thumb).backgroundImage : null,
     };
   });
