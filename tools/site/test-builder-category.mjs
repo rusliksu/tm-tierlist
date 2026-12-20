@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
+import ratings from '../../apps/tm-site/tierlist-ratings-manifest.json' with {type: 'json'};
 
 const baseUrl = process.env.SITE_BASE_URL;
 if (!baseUrl) throw new Error('Run through tools/site/run-static-server.mjs');
@@ -47,7 +48,7 @@ try {
     await page.goto(`${baseUrl}/tierlist-builder.html?category=projects#board`);
     await page.locator('#poolZone .maker-card').first().waitFor();
     assert.equal(await page.locator('#categoryChips .active').textContent(), 'Проекты');
-    assert.equal(await page.locator('#poolZone .maker-card').count(), 1061, 'All projects except the placed card, without the draft corporation filter');
+    assert.equal(await page.locator('#poolZone .maker-card').count(), ratings.categories.projects.count - 1, 'All projects except the placed card, without the draft corporation filter');
     assert.equal(await page.locator('#tierStack .maker-card[data-name="Space Port Colony"]').count(), 1);
     const result = await exported(page);
     for (const field of ['id', 'title', 'author', 'tiers', 'placements', 'ratings']) assert.deepEqual(result[field], draft[field], field);

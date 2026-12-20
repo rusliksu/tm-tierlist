@@ -48,8 +48,10 @@ npm run test:site
 The generated manifest pins the source commit, evaluation-file hash, category
 counts and score/tier fingerprints. CI checks both languages and publish mirrors
 against that pin without needing access to the private advisor repository.
-Existing counted wiki links are pinned from the previous public site snapshot
-and retained exactly; refreshing ratings does not silently replace their context.
+The same refresh rebuilds the wiki card index and summary with Advisor's
+card-index module. It updates scores and tiers in the existing public report
+archive and keeps the original report links and counts. Wiki search includes
+cards without reports. CI compares the index and report ratings with both catalogs.
 Cards without existing site artwork keep a named text fallback. Refreshing files
 does not deploy the VPS site. The builder reads the refreshed card pool and uses
 the same named fallback where no image or sprite cell exists.

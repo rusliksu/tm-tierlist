@@ -569,7 +569,7 @@ td a:hover {
     </section>
 
     <section class="section" id="card-evidence">
-        <h2>Материалы по карте</h2>
+        <h2>Оценки и материалы по карте</h2>
         <div class="panel">
             <h3 id="cardEvidenceTitle">Материалы по карте</h3>
             <div class="card-evidence-toolbar">
@@ -792,46 +792,44 @@ function evidenceGroupTitles(data) {
 
 function selectedCardFromUrl(data) {
     const cardName = new URLSearchParams(window.location.search).get('card');
-    if (cardName && (data.cardEvidence || {})[cardName]) return cardName;
+    if (cardName) return Object.keys(data.cards).find(name => name.toLowerCase() === cardName.toLowerCase()) || cardName;
     return ((data.cardEvidenceStats || {}).topCards || [])[0]?.name || Object.keys(data.cardEvidence || {})[0] || '';
 }
 
 function renderCardEvidence(cardName, data) {
-    const evidence = (data.cardEvidence || {})[cardName];
+    const card = Object.hasOwn(data.cards, cardName) && data.cards[cardName];
+    const evidence = data.cardEvidence[cardName];
     const titleEl = document.getElementById('cardEvidenceTitle');
     const detailsEl = document.getElementById('cardEvidenceDetails');
-    if (!evidence) {
-        titleEl.textContent = cardName || 'Card evidence';
+    if (!card) {
+        titleEl.textContent = cardName || 'Оценка карты';
         detailsEl.className = 'card-evidence-summary muted';
-        detailsEl.textContent = cardName ? 'Для этой карты пока нет отдельного публичного материала.' : 'Выберите карту, чтобы открыть связанные материалы.';
+        detailsEl.textContent = cardName ? 'Карта не найдена. Выберите название из списка.' : 'Выберите карту, чтобы открыть связанные материалы.';
         return;
     }
     const groupTitles = evidenceGroupTitles(data);
-    const groups = evidence.groups || {};
+    const groups = evidence?.groups || {};
     const publicGuides = uniqueGuideLinks(Object.values(groups).flatMap(group => group.latest || []));
-    if (publicGuides.length === 0) {
-        publicGuides.push(PUBLIC_GUIDE_LINKS[0]);
-    }
     const guideCards = publicGuides.map(link => (
         '<a class="published-guide-card" href="' + escapeText(link.href) + '">' +
         '<strong>' + escapeText(link.title) + '</strong>' +
         '<span>' + escapeText(link.note) + '</span></a>'
     )).join('');
-    const publicGuideBlock =
-        '<div class="evidence-group"><h4>Связанные гайды</h4><div class="published-guide-strip">' + guideCards + '</div></div>';
+    const publicGuideBlock = guideCards
+        ? '<div class="evidence-group"><h4>Связанные гайды</h4><div class="published-guide-strip">' + guideCards + '</div></div>'
+        : '<p class="muted">Для этой карты пока нет отдельного публичного материала.</p>';
     const debugGroups = DEBUG_MODE ? Object.keys(groups).map(groupId => {
         const group = groups[groupId];
         return '<div class="evidence-group evidence-group-muted"><h4>' +
             escapeText(groupTitles[groupId] || groupId) + ' · ' + escapeText(Number(group.count || 0)) +
             '</h4><p>Технический счетчик источников для сверки сборки wiki.</p></div>';
     }).join('') : '';
-    titleEl.textContent = evidence.name || cardName;
+    titleEl.textContent = card.name;
     detailsEl.className = 'card-evidence-summary';
     const sourceBadge = DEBUG_MODE ?
-        '<span class="badge">' + escapeText(evidence.totalReports || 0) + ' источников в индексе</span>' : '';
-    detailsEl.innerHTML = '<h3>' + escapeText(evidence.name || cardName) + '</h3>' +
-        '<div class="badge-row"><span class="badge">Score ' + escapeText(evidence.score) + '</span>' +
-        '<span class="badge">Tier ' + escapeText(evidence.tier) + '</span>' +
+        '<span class="badge">' + escapeText(evidence?.totalReports || 0) + ' источников в индексе</span>' : '';
+    detailsEl.innerHTML = '<div class="badge-row"><span class="badge">Score ' + escapeText(card.score) + '</span>' +
+        '<span class="badge">Tier ' + escapeText(card.tier) + '</span>' +
         sourceBadge + '</div>' +
         '<div class="card-evidence-grid">' + publicGuideBlock + debugGroups + '</div>';
 }
@@ -846,8 +844,7 @@ function setCardEvidenceSelection(cardName, data, updateUrl) {
 }
 
 function setupCardEvidence(data) {
-    const cardEvidence = data.cardEvidence || {};
-    const cards = Object.keys(cardEvidence).sort((a, b) => a.localeCompare(b));
+    const cards = Object.keys(data.cards).sort((a, b) => a.localeCompare(b));
     const optionsEl = document.getElementById('cardEvidenceOptions');
     const quickEl = document.getElementById('cardEvidenceQuick');
     const inputEl = document.getElementById('cardEvidenceSearch');
@@ -897,7 +894,8 @@ fetch('wiki-data.json')
                 '<article class="panel"><h3>Build</h3><p class="muted">' +
                 escapeText(data.generatedBy || 'wiki builder') + ' · schema v' +
                 escapeText(data.schemaVersion || '?') + ' · ' +
-                escapeText(data.sourceMaxMtime || 'unknown') + '</p></article>' +
+                'Advisor ' + escapeText(data.ratingsCommit?.slice(0, 9) || 'unknown') +
+                ' · архив источников ' + escapeText(data.sourceMaxMtime || 'unknown') + '</p></article>' +
                 (data.sourceFamilies || []).map(sourceFamilyPanel).join('');
         }
         setupCardEvidence(data);

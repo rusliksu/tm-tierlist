@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
+import ratings from '../../apps/tm-site/tierlist-ratings-manifest.json' with {type: 'json'};
 
 const baseUrl = process.env.SITE_BASE_URL;
 if (!baseUrl) throw new Error('Run through tools/site/run-static-server.mjs');
@@ -43,7 +44,7 @@ try {
       await page.locator('#poolZone .maker-card').first().waitFor({state: 'attached'});
       const labels = {all: 'Все карты', corporations: 'Корпорации', preludes: 'Прелюдии', projects: 'Проекты', ceos: 'CEO'};
       assert.equal(await page.locator('#categoryChips .active').textContent(), labels[category]);
-      assert.equal(await page.locator('#poolZone .maker-card').count(), {all: 1329, corporations: 114, preludes: 116, projects: 1062, ceos: 37}[category]);
+      assert.equal(await page.locator('#poolZone .maker-card').count(), ratings.categories[category].count);
       assert.equal(await page.locator('h1').isVisible(), true);
     }
     await context.close();
