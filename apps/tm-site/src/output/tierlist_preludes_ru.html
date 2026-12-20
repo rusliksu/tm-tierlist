@@ -451,6 +451,7 @@ body {
 }
 
 .card {
+    border-bottom: 3px solid transparent;
     position: relative;
     cursor: pointer;
     border-radius: 4px;
@@ -484,11 +485,12 @@ body {
     height: 100px;
     width: 80px;
     display: block;
+    object-fit: contain;
+    background-color: #0a1628;
 }
 
 .card-thumb {
     background-repeat: no-repeat;
-    background-color: #0a1628;
     image-rendering: auto;
 }
 
@@ -1273,14 +1275,6 @@ body.rating-mode .card:not(.has-user-score) {
     .tier-letter {
         font-size: 24px;
     }
-    .card img {
-        height: 80px;
-    }
-    .card .placeholder {
-        height: 80px;
-        width: 64px;
-        font-size: 9px;
-    }
     .card-score {
         font-size: 10px;
         padding: 1px 4px;
@@ -1347,6 +1341,9 @@ body.rating-mode .card:not(.has-user-score) {
 }
 
 @media (max-width: 600px) {
+    .tier-cards .card {
+        zoom: 0.9;
+    }
     .filters {
         padding: 8px 10px;
     }
@@ -1411,14 +1408,6 @@ body.rating-mode .card:not(.has-user-score) {
         height: 36px;
         font-size: 16px;
     }
-    .card img {
-        height: 70px;
-    }
-    .card .placeholder {
-        height: 70px;
-        width: 56px;
-        font-size: 8px;
-    }
     .tier-label {
         width: 40px;
         min-width: 40px;
@@ -1428,6 +1417,11 @@ body.rating-mode .card:not(.has-user-score) {
     }
     .tier-count {
         font-size: 10px;
+    }
+}
+@media (max-width: 374px) {
+    .tier-cards .card {
+        zoom: 0.8;
     }
 }
 </style>

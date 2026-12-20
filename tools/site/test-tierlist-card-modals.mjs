@@ -44,9 +44,9 @@ async function inspectTarget(page, target) {
 
   const before = await card.evaluate((element) => {
     const thumb = element.querySelector('.card-thumb');
-    const rect = thumb?.getBoundingClientRect();
+    // A previous click can leave the pointer over a tile with a hover transform.
     return {
-      thumbBox: rect ? `${rect.width.toFixed(2)}x${rect.height.toFixed(2)}` : null,
+      thumbBox: thumb ? `${thumb.offsetWidth.toFixed(2)}x${thumb.offsetHeight.toFixed(2)}` : null,
       thumbBackground: thumb ? getComputedStyle(thumb).backgroundImage : null,
     };
   });
@@ -92,6 +92,28 @@ async function inspectTarget(page, target) {
   };
 }
 
+async function checkCardSizes(page) {
+  for (const [width, expected] of [[360, 64], [390, 72], [700, 80], [1280, 80]]) {
+    await page.setViewportSize({width, height: 900});
+    await page.evaluate((size) => {
+      const tiles = document.querySelectorAll('.tier-cards .card');
+      const heights = new Set();
+      for (const tile of tiles) {
+        const image = tile.querySelector('.card-thumb, img');
+        const box = image?.getBoundingClientRect();
+        if (!box || Math.abs(box.width - size) > 0.1 || Math.abs(box.height - size * 1.25) > 0.1 ||
+            (image.matches('img') && getComputedStyle(image).objectFit !== 'contain')) {
+          throw new Error(tile.dataset.name + ' has an invalid thumbnail at ' + innerWidth);
+        }
+        heights.add(tile.getBoundingClientRect().height);
+      }
+      if (heights.size !== 1 || document.documentElement.scrollWidth > innerWidth) {
+        throw new Error('Uneven tiles or horizontal overflow at ' + innerWidth);
+      }
+    }, expected);
+  }
+}
+
 async function inspectPage(browser, pageFile) {
   const pagePath = path.join(repoRoot, pageFile);
   const pageUrl = pathToFileURL(pagePath).href;
@@ -112,6 +134,7 @@ async function inspectPage(browser, pageFile) {
 
   try {
     await page.goto(pageUrl, {waitUntil: 'networkidle', timeout: 60000});
+    await checkCardSizes(page);
     const targets = await sampleCards(page);
     const targetResults = [];
     for (const target of targets) {

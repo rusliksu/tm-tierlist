@@ -1,8 +1,8 @@
 {
   "sourceRepo": "rusliksu/tm-advisor",
-  "sourceCommit": "998b5475d32e4182ce9412c05748fc5880294cba",
+  "sourceCommit": "cfeaa540bd6d2f80f2856f92aaa16cfa20ea6a32",
   "inputs": {
-    "data/evaluations.json": "267e73df65784c60bc410d43cde34efea0e45977347ea2a24572e1d57ce6361a",
+    "data/evaluations.json": "94c193cee5e7cde3c9a7ca95669bcb88e5000d89c28f12ffe2f19fa53fd36da2",
     "data/card_index.json": "6f861c964fd3aa8eae04e74d7383be575f1070483d6c79a6749821fa7049c6a2",
     "data/ceo_cards.json": "90ade6336544f50ec6496abd96ed18acec70c903708462716896fe9d145fb5f8",
     "data/card_names_ru.json": "5ad17a33a6060900e8324c13cd7e3ca3a93be3f00fabb26b45246339ba03925f",
@@ -10,7 +10,7 @@
     "scripts/generate_visual_tierlist.py": "4d1a88719ba349c741b2a9afab9ec86a534bdea828286c3d53ea7d4c87c18205",
     "tools/site/wiki/card-index.js": "a4014883ba0286294f0692063f2cc18f89a02d444c18deca4496537e9e0e3018"
   },
-  "evaluationsSha256": "267e73df65784c60bc410d43cde34efea0e45977347ea2a24572e1d57ce6361a",
+  "evaluationsSha256": "94c193cee5e7cde3c9a7ca95669bcb88e5000d89c28f12ffe2f19fa53fd36da2",
   "sourceSiteCommit": "e2e76bc40433d557c32b35121e744cc970e0ea23",
   "preservedWikiEvidence": {
     "Quantum Extractor": {
