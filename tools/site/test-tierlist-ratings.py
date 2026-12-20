@@ -57,6 +57,13 @@ def main():
     category_counts = {}
     category_tiers = {}
     preserved_evidence = manifest["preservedWikiEvidence"] if manifest else {}
+    wiki = json.loads((SOURCE / "wiki/wiki-data.json").read_text(encoding="utf-8"))
+    assert wiki["evaluationStats"]["cards"] == len(wiki["cards"]), "Wiki count drift"
+    if manifest:
+        assert wiki["ratingsCommit"] == manifest["sourceCommit"], "Wiki source drift"
+    for row in [*wiki["cardEvidence"].values(), *wiki["cardEvidenceStats"]["topCards"]]:
+        name = row["name"]
+        assert all(row[field] == wiki["cards"][name][field] for field in ("score", "tier")), f"Wiki evidence differs: {name}"
     for category, allowed in CATEGORIES.items():
         expected = {name: row for name, row in evaluations.items()
                     if allowed is None or row["type"] in allowed} if evaluations else None
@@ -86,6 +93,8 @@ def main():
             assert "TerraLabs Research" not in modal, f"Stale Terralabs spelling: {filename}"
             if category == "all":
                 all_names = set(cards.rows)
+                assert all_names == set(wiki["cards"]), "Wiki coverage differs"
+                assert fingerprint(wiki["cards"]) == fingerprint(cards.rows), "Wiki ratings differ"
             assert all_names is not None and set(cards.rows) <= all_names
             assert set(modal) <= set(assignment(text, "crossPageMap")), f"Missing category links: {filename}"
             category_counts[category] = len(cards.rows)

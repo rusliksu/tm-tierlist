@@ -1,7 +1,7 @@
 {
   "sourceRepo": "rusliksu/tm-advisor",
-  "sourceCommit": "2845c39197b27e99797c9d68b4d84a56b60023f5",
-  "evaluationsSha256": "316a31f9764dc241bfe9279e601210c92cf199a76f477f2575c826862f79c60a",
+  "sourceCommit": "e15aedc84f67e569183f2311a81c22502d2e49eb",
+  "evaluationsSha256": "61a683fed7d818c909488f94d001296d6a07bff4b9a546b6053995cc3af94050",
   "sourceSiteCommit": "e2e76bc40433d557c32b35121e744cc970e0ea23",
   "preservedWikiEvidence": {
     "Quantum Extractor": {
@@ -187,20 +187,20 @@
   },
   "categories": {
     "all": {
-      "count": 1329,
-      "scoreTierSha256": "2cafecc08a1b237d5d35f0bc414207c223efd42915906a7daf7b3b6ed0eb085c"
+      "count": 1340,
+      "scoreTierSha256": "ea711abc27556c8e006de0cd09970648866081f93ba8c4415fbee2b0f45eec8c"
     },
     "corporations": {
-      "count": 114,
-      "scoreTierSha256": "ca8ada624a3daa2ef7b24de311b0b0aae9201fad9dae2b56e51c46613be9e40a"
+      "count": 115,
+      "scoreTierSha256": "5ac32e3413f3e1dbe06c1e1359c07586d8df5adfd3f54f3a39517ae1111d4bc6"
     },
     "preludes": {
-      "count": 116,
-      "scoreTierSha256": "29d6d6f4eabb5711eec41d8e298ef01c23fd0b419c0a54b8d06512c338657d03"
+      "count": 117,
+      "scoreTierSha256": "3b636eb0a6b10d004da7aeb29fe0aca32f9dc441f4cccfe043d72cf733c15ef4"
     },
     "projects": {
-      "count": 1062,
-      "scoreTierSha256": "a3457c99a9f768ffabf23df8b74b7c22d0d7d58d53ee99a0500ee3b4165dd8b8"
+      "count": 1071,
+      "scoreTierSha256": "414407caac97b6f68495bc0e1f029d67b5d9b6c24d95af2c6df3b75d36206736"
     },
     "ceos": {
       "count": 37,

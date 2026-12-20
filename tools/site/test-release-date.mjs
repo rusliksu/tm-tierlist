@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
+import ratings from '../../apps/tm-site/tierlist-ratings-manifest.json' with {type: 'json'};
 
 const baseUrl = process.env.SITE_BASE_URL;
 if (!baseUrl) throw new Error('Run through tools/site/run-static-server.mjs');
@@ -40,7 +41,7 @@ try {
   await page.route(manifestUrl, route => route.fulfill({json: {generated_utc: '2027-01-02T00:15:00+00:00'}}));
   await page.reload({waitUntil: 'domcontentloaded'});
   await page.waitForFunction(() => document.querySelector('.footer span').textContent === 'Обновлено: 2 января 2027 г.');
-  assert.equal(await page.locator('.subtitle').textContent(), '1329 карт оценены для формата 3P / WGT / Все дополнения');
+  assert.equal(await page.locator('.subtitle').textContent(), `${ratings.categories.all.count} карт оценены для формата 3P / WGT / Все дополнения`);
   await context.close();
 
   for (const reply of [

@@ -37,6 +37,36 @@ def existing_atlas(config):
     return {target: config[source] for target, source in fields.items()}
 
 
+def refresh_wiki(advisor, evaluations, manifest):
+    # Keep the site's public report archive. Advisor's current report set is different.
+    wiki = json.loads((SOURCE / "wiki/wiki-data.json").read_text(encoding="utf-8"))
+    index = json.loads(subprocess.check_output([
+        "node", "-e", """
+        const {buildCardIndex, evaluationStats} = require('./tools/site/wiki/card-index');
+        const rows = require('./data/evaluations.json');
+        console.log(JSON.stringify({cards: buildCardIndex(rows), evaluationStats: evaluationStats(rows)}));
+        """
+    ], cwd=advisor, encoding="utf-8"))
+    if fingerprint(index["cards"]) != fingerprint(evaluations):
+        raise ValueError("Wiki ratings differ from the tier list input")
+    wiki.update(index)
+    wiki["generatedBy"] = "tools/site/refresh-tierlist.py"
+    wiki["ratingsCommit"] = manifest["sourceCommit"]
+    for row in [*wiki["cardEvidence"].values(), *wiki["cardEvidenceStats"]["topCards"]]:
+        card = wiki["cards"][row["name"]]
+        for field in ("score", "tier", "type"):
+            if field in row:
+                row[field] = card[field]
+    sources = wiki["sourceFiles"] + [item for family in wiki["sourceFamilies"] for item in family["files"]]
+    for item in sources:
+        if item["path"] == "data/evaluations.json":
+            item["bytes"] = (advisor / item["path"]).stat().st_size
+            item["modified"] = "sha256:" + manifest["evaluationsSha256"][:16]
+    content = json.dumps(wiki, ensure_ascii=False, indent=2) + "\n"
+    for root in (SOURCE, ROOT):
+        (root / "wiki/wiki-data.json").write_text(content, encoding="utf-8", newline="\n")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--advisor-root", type=Path, required=True)
@@ -61,6 +91,7 @@ def main():
                 "sourceSiteCommit": previous_manifest["sourceSiteCommit"],
                 "preservedWikiEvidence": preserved_evidence,
                 "categories": {}}
+    refresh_wiki(advisor, evaluations, manifest)
     tier_counts = {}
     for category in generator.CARD_TYPES:
         for russian in (False, True):
