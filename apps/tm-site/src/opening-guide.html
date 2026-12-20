@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="sentry-client.js" defer></script>
+<title>Как выбрать корпорацию и стартовую руку — Покорение Марса</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #1a1a2e; color: #e0e0e0; line-height: 1.6; }
+  .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+  h1 { color: #ff6b35; text-align: center; font-size: 2em; margin: 30px 0 10px; }
+  .subtitle { text-align: center; color: #888; margin-bottom: 30px; font-size: 1.1em; }
+  h2 { color: #c4a35a; border-bottom: 2px solid #333; padding-bottom: 8px; margin: 30px 0 15px; font-size: 1.4em; }
+  h3 { color: #8ecae6; margin: 20px 0 10px; }
+  h4 { color: #aaa; margin: 15px 0 8px; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0 8px 24px; }
+  li { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.95em; }
+  th { background: #16213e; color: #c4a35a; padding: 8px 10px; text-align: left; border: 1px solid #333; }
+  td { padding: 8px 10px; border: 1px solid #333; background: #0f1a2e; }
+  .party { border-radius: 8px; padding: 15px; margin: 12px 0; border-left: 4px solid; }
+  .mars-first { border-color: #e63946; background: #1a1015; }
+  .scientists { border-color: #f1faee; background: #0f1a1e; }
+  .unity { border-color: #457b9d; background: #0f1520; }
+  .greens { border-color: #2a9d8f; background: #0f1a18; }
+  .reds { border-color: #e76f51; background: #1a1010; }
+  .kelvinists { border-color: #f4a261; background: #1a1510; }
+  .party-name { font-size: 1.1em; font-weight: bold; margin-bottom: 8px; }
+  .tip { background: #16213e; border-radius: 8px; padding: 12px 15px; margin: 10px 0; border-left: 3px solid #ff6b35; }
+  .warning { background: #2a1015; border-left-color: #e63946; }
+  .good { background: #0f1a18; border-left-color: #2a9d8f; }
+  .nav { background: #16213e; border-radius: 8px; padding: 15px; margin: 20px 0; }
+  .nav a { color: #8ecae6; text-decoration: none; margin-right: 15px; }
+  .nav a:hover { color: #ff6b35; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; font-weight: bold; }
+  .badge-s { background: #ff4444; color: white; }
+  .badge-a { background: #ff8844; color: white; }
+  .badge-b { background: #ddcc44; color: #333; }
+  .badge-c { background: #88cc44; color: #333; }
+  .badge-d { background: #888; color: white; }
+  .badge-f { background: #555; color: white; }
+  .toc { background: #16213e; border-radius: 8px; padding: 15px 25px; margin: 20px 0; }
+  .toc a { color: #8ecae6; text-decoration: none; display: block; padding: 3px 0; }
+  .toc a:hover { color: #ff6b35; }
+  .back { text-align: center; margin: 20px 0; }
+  .back a { color: #888; text-decoration: none; }
+  .back a:hover { color: #ff6b35; }
+  footer { text-align: center; color: #555; margin: 40px 0 20px; font-size: 0.85em; }
+  @media (max-width: 600px) { .container { padding: 10px; } table { font-size: 0.85em; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="back"><a href="index.html">← К рейтингу карт</a></div>
+<h1>Как выбрать корпорацию и стартовую руку</h1>
+<p class="subtitle">Разберём первую раздачу по шагам и проверим три решения на конкретных суммах.</p>
+
+<div class="toc">
+<strong>Содержание</strong>
+<a href="#options">1. Соберите два варианта старта</a>
+<a href="#budget">2. Сколько карт оставить</a>
+<a href="#corporations">3. «ФобоЛог» или «КредиКор»</a>
+<a href="#preludes">4. Как прелюдии меняют решение</a>
+<a href="#first-turn">5. Первый ход за столом</a>
+</div>
+
+<h2 id="options">1. Соберите два варианта старта</h2>
+<p>Выложите перед собой корпорации, прелюдии и проекты. Для каждой корпорации назовите два первых действия. Если для второго нужна карта, которую ещё предстоит вытянуть, придумайте запасной ход.</p>
+<p>Допустим, один вариант даёт много титана, второй — деньги. Разложите космические проекты рядом с титаном. Остальные расходы придётся покрыть деньгами. Сразу станет видно, хватит ли вам на колонию или на нужную клетку.</p>
+<div class="tip">В примерах играем с обычной ценой покупки проекта в 3 М€. Цены розыгрыша указаны отдельно. Если корпорация меняет правила покупки, подставьте её цену.</div>
+
+<h2 id="budget">2. Сколько карт оставить</h2>
+<p>Разделите проекты на три стопки. В первой окажутся карты, которые вы готовы сыграть до первого производства. Во второй — карты с понятным сроком. Например, завод, для которого после производства появится энергия. В третьей — всё, что ждёт удачного добора.</p>
+<p>Начните с первой стопки. Учтите расходы на прелюдии, затем проверьте, помещается ли в бюджет вторая. Из третьей оставляйте только те карты, ради которых готовы отложить конкретное действие.</p>
+<h3>Проверка на примере «КредиКор»</h3>
+<p>У вас 57 М€. План на первое поколение — построить колонию за 17 М€ и разыграть «Спонсоров» за 6 М€. Допустим, прелюдии не меняют запас денег.</p>
+<table>
+<tr><th>Куплено</th><th>После покупки</th><th>После двух действий</th></tr>
+<tr><td>4 карты</td><td>57 − 12 = 45 М€</td><td>22 М€</td></tr>
+<tr><td>6 карт</td><td>57 − 18 = 39 М€</td><td>16 М€</td></tr>
+<tr><td>8 карт</td><td>57 − 24 = 33 М€</td><td>10 М€</td></tr>
+</table>
+<p>Если нужен ещё и океан за 18 М€, из трёх вариантов подходит только первый. Если океан нужен ради двух растений, а до леса всё равно далеко, лучше отложить океан и сохранить подходящую карту.</p>
+
+<h2 id="corporations">3. «ФобоЛог» или «КредиКор»</h2>
+<p>«ФобоЛог» начинает с 23 М€ и 10 титана. Единица титана у него стоит 4 М€ при оплате космического проекта. У «КредиКор» на старте 57 М€. Рассмотрим руку с «Астероидом», «Спонсорами», «Электростанцией» и ещё одной картой.</p>
+<p>После покупки четырёх карт у «ФобоЛога» останется 11 М€. «Астероид» стоит 14 М€. Заплатите 3 титана и 2 М€, получите обратно 2 титана. Останется 9 М€ и 9 титана. Для «Спонсоров» и «Электростанции» вместе нужно 10 М€. Титан на них потратить нельзя.</p>
+<p>У «КредиКор» останется 45 М€ до розыгрыша и 21 М€ после оплаты всех трёх проектов деньгами. Если важна ещё и колония, это готовый план. Если четвёртая карта — дорогой космический проект, пересчитайте вариант с «ФобоЛогом».</p>
+<div class="tip">Ещё один выход для «ФобоЛога» — отказаться от четвёртой карты. Сэкономленных 3 М€ хватит, чтобы сыграть все три проекта без переплаты титаном.</div>
+
+<h2 id="preludes">4. Как прелюдии меняют решение</h2>
+<p>Представьте, что вы выбрали «Пойнт Луна» и четыре проекта. Из стартовых 38 М€ после покупки останется 26. «Подконтрольный банк» сразу даст 3 М€ и поднимет денежное производство на 4. «Бизнес-империя» потребует 6 М€ и поднимет производство на 6. У обеих прелюдий есть метка Земли, за которую корпорация даёт карту.</p>
+<p>Если вторая прелюдия у обоих вариантов одинаковая и не меняет наличные, после банка у вас 29 М€, после империи — 20 М€. Колония и «Спонсоры» вместе стоят 23 М€. Банк позволяет оплатить оба действия сразу. Империя приносит на 2 М€ больше за производство, но сначала придётся решить, что отложить.</p>
+<h3>Когда стоит поменять порядок</h3>
+<p>«Проект Эдем» требует сбросить три карты. Если вторая прелюдия даёт карты, разыграйте её первой. Сравните новые проекты с купленными и только потом выбирайте сброс. Не закладывайте в план конкретную карту из случайного добора.</p>
+
+<h2 id="first-turn">5. Первый ход за столом</h2>
+<p>Сначала проверьте, что соперник может у вас забрать. Если на нужной колонии одно место, а на «Спонсоров» никто не претендует, начните с колонии. Если дефицита мест нет, сначала получите скидку или доберите карты, которые могут изменить решение.</p>
+<p>Перед пасом проверьте, что вы успели использовать доступные действия карт. Посмотрите, сколько денег и ресурсов придёт после производства. Вы уже можете назвать проект для следующего поколения и способ его оплаты?</p>
+<div class="tip">Если выбранную колонию заняли, заново сравните оставшиеся варианты. Деньги можно сохранить. Строить другую колонию только потому, что на неё отложено 17 М€, необязательно.</div>
+
+<footer>
+<p><a href="prelude-guide.html">Выбор прелюдий</a> · <a href="strategy-guide.html#draft">Следующий драфт</a></p>
+<p><a href="index.html">← К рейтингу карт</a></p>
+</footer>
+
+</div>
+</body>
+</html>
