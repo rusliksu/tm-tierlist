@@ -1,0 +1,137 @@
+.guide-link::before {
+    display: block;
+    aspect-ratio: 3 / 2;
+    background-repeat: no-repeat;
+    background-size: 201% 301.5%;
+    background-position: var(--x) var(--y);
+    background-image: var(--illustration);
+}
+.header:has(+ main #guides) {
+    background: linear-gradient(90deg, #0d1b2b 4%, #0d1b2bed 37%, #0d1b2b00 87%),
+        url("images/guides/mars.webp") right 53% / max(68%, 650px) auto no-repeat, #0d1b2b;
+}
+.header:has(+ main #guides) .header-inner { padding-block: 25px; }
+.header:has(+ main #guides) h1 { color: #fff5e3; text-wrap: balance; }
+.header:has(+ main #guides) .subtitle { color: #eef4fa; max-width: min(52%, 530px); }
+.header:has(+ main #guides) .back-link { color: #ffc08e; }
+#guides .guide-link { overflow: hidden; padding: 0 0 20px; }
+#guides .guide-link::before { content: ''; margin-bottom: 18px; }
+#guides .guide-link :is(h3, p) { padding-inline: 20px; }
+#guides .guide-link:hover, #guides .guide-link:focus-visible { border-color: #ff9a57; }
+#guides .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.guide-page { background: #101929; color: #e3eaf3; line-height: 1.65; }
+.guide-page .container { max-width: 1000px; margin: auto; padding: 0 clamp(16px, 4vw, 40px) 48px; }
+.guide-page .back { margin: 0; padding: 20px 0; text-align: left; }
+.guide-page :is(.back a, a) { color: #9edcf1; }
+.guide-page a:hover { color: #ffad79; }
+.guide-cover {
+    display: grid;
+    grid-template-columns: 1fr 50%;
+    align-items: center;
+    background: #192942;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 26px;
+}
+.guide-cover .intro { padding: clamp(18px, 3vw, 32px); }
+.guide-cover .cover-art { align-self: stretch; position: relative; overflow: hidden; aspect-ratio: auto; min-height: 275px; background: none; }
+.cover-art::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+    aspect-ratio: 3 / 2;
+    background: var(--illustration) var(--x) var(--y) / 201% 301.5% no-repeat;
+}
+.guide-cover .kicker { font: 700 11px/1.5 system-ui, sans-serif; letter-spacing: .14em; color: #ffa768; text-transform: uppercase; }
+.guide-cover h1 { margin: 14px 0 12px; color: #fff5e3; font: 700 clamp(26px, 3vw, 37px)/1.07 system-ui, sans-serif; text-align: left; letter-spacing: -.035em; text-wrap: balance; }
+.guide-cover .subtitle { margin: 0; color: #c7d7e9; font-size: 16px; line-height: 1.48; text-align: left; }
+.guide-page h2 { color: #ffb47c; border-color: #32425a; scroll-margin-top: 16px; }
+.guide-page h3 { color: #a4dbe8; }
+.guide-page .toc { background: #18263c; padding: 18px 24px; border-radius: 12px; }
+.guide-page table { display: block; overflow: auto; max-width: 100%; }
+.guide-page td, .guide-page th { min-width: 96px; }
+.guide-page table[data-ratings] td:first-child { min-width: 140px; }
+.guide-page table[data-ratings] td:last-child { min-width: 225px; }
+.guide-page img { max-width: 100%; height: auto; }
+.guide-page footer { border-top: 1px solid #35445c; padding-top: 20px; margin-top: 36px; }
+@media (max-width: 740px) {
+    .header:has(+ main #guides) {
+        padding: 0 0 22px;
+        background: #0d1b2b;
+    }
+    .header:has(+ main #guides)::before {
+        content: "";
+        display: block;
+        background: url("images/guides/mars.webp") center / cover;
+        aspect-ratio: 2.15;
+    }
+    .header:has(+ main #guides) .header-inner { padding: 16px 20px 0; }
+    .header:has(+ main #guides) .subtitle { max-width: none; }
+    .guide-cover { display: flex; flex-direction: column-reverse; align-items: stretch; }
+    .guide-cover .cover-art { min-height: 0; aspect-ratio: 1.95; }
+    .guide-page .container { overflow-wrap: anywhere; }
+}
+.illustration-opening, .guide-link[href="../opening-guide.html"] {
+    --illustration: url("images/guides/worlds.webp");
+    --x: 0.25%;
+    --y: 0.125%;
+}
+.illustration-colonies, .guide-link[href="../colonies-guide.html"] {
+    --illustration: url("images/guides/worlds.webp");
+    --x: 99.75%;
+    --y: 0.125%;
+}
+.illustration-venus, .guide-link[href="../venus-guide.html"] {
+    --illustration: url("images/guides/worlds.webp");
+    --x: 0.25%;
+    --y: 50%;
+}
+.illustration-turmoil, .guide-link[href="../turmoil-guide.html"] {
+    --illustration: url("images/guides/worlds.webp");
+    --x: 99.75%;
+    --y: 50%;
+}
+.illustration-delta-project, .guide-link[href="../delta-project-guide.html"] {
+    --illustration: url("images/guides/worlds.webp");
+    --x: 0.25%;
+    --y: 99.875%;
+}
+.illustration-maps, .guide-link[href="../maps-guide.html"] {
+    --illustration: url("images/guides/worlds.webp");
+    --x: 99.75%;
+    --y: 99.875%;
+}
+.illustration-strategy, .guide-link[href="../strategy-guide.html"] {
+    --illustration: url("images/guides/missions.webp");
+    --x: 0.25%;
+    --y: 0.125%;
+}
+.illustration-meta-thinking, .guide-link[href="../meta-thinking-guide.html"] {
+    --illustration: url("images/guides/missions.webp");
+    --x: 99.75%;
+    --y: 0.125%;
+}
+.illustration-ceo, .guide-link[href="../ceo-guide.html"] {
+    --illustration: url("images/guides/missions.webp");
+    --x: 0.25%;
+    --y: 50%;
+}
+.illustration-pathfinders, .guide-link[href="../pathfinders-guide.html"] {
+    --illustration: url("images/guides/missions.webp");
+    --x: 99.75%;
+    --y: 50%;
+}
+.illustration-prelude, .guide-link[href="../prelude-guide.html"] {
+    --illustration: url("images/guides/missions.webp");
+    --x: 0.25%;
+    --y: 99.875%;
+}
+.illustration-crisis, .guide-link[href="../crisis-rules.html"] {
+    --illustration: url("images/guides/missions.webp");
+    --x: 99.75%;
+    --y: 99.875%;
+}
