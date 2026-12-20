@@ -84,6 +84,13 @@ def main():
             subtitle = re.search(r'<div class="subtitle">[^<\n]*?— (\d+) (?:cards|карт)\b', text)
             assert subtitle and int(subtitle[1]) == len(cards.rows), f"Subtitle count drift: {filename}"
             modal = assignment(text, "cardsData")
+            images = assignment(text, "modalImagePaths")
+            coords = assignment(text, "spriteConfig")["coords"]
+            missing = set(modal) - set(coords) - set(images)
+            assert not missing, f"{filename}: missing artwork for {sorted(missing)}"
+            assert '<div class="placeholder">' not in text, f"Missing card thumbnail: {filename}"
+            for name in set(modal) - set(coords):
+                assert (ROOT / "output" / images[name]).is_file(), f"{filename}: broken image for {name}"
             if not suffix and category == "all":
                 originals = modal
                 assert not list(pending(notes, originals)), "Russian explanations need review"

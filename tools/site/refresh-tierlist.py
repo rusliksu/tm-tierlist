@@ -116,6 +116,10 @@ def main():
     metadata = json.loads(re.search(r"=\s*(\{.*\});?\s*$", builder_assets, re.DOTALL)[1]).get("cardMetadata", {})
     # Keep assets already supplied by the site; missing artwork uses its text fallback.
     image_mapping = {name: path for name, path in image_mapping.items() if (ROOT / path).is_file()}
+    catalog_art = json.loads((ROOT / "apps/tm-site/catalog-art.json").read_text(encoding="utf-8"))
+    for name, path in catalog_art.items():
+        if not (ROOT / path).is_file():
+            raise ValueError(f"Missing catalog artwork for {name}: {path}")
     manifest = {"sourceRepo": "rusliksu/tm-advisor",
                 "sourceCommit": previous_manifest["sourceCommit"] if previous_manifest.get("inputs") == inputs else commit,
                 "inputs": inputs,
@@ -146,7 +150,9 @@ def main():
                     if not card["card_type"]:
                         card_type = generator.resolve_card_type(card["name"], evaluations[card["name"]], card_index)
                         card["card_type"] = metadata.get(card["name"], {}).get("type", card_type) if card_type == "project" else card_type
-            generated = generator.generate_html(category, tiers, image_mapping,
+            page_art = {card["name"]: catalog_art[card["name"]] for group in tiers.values()
+                        for card in group if card["name"] in catalog_art}
+            generated = generator.generate_html(category, tiers, {**image_mapping, **page_art},
                                                 generator.build_cross_page_map(evaluations, card_index))
             rows_pattern = r'<div class="container">.*?(?=<div class="modal-overlay")'
             rows = re.search(rows_pattern, generated, re.DOTALL).group()

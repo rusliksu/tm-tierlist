@@ -1741,6 +1741,10 @@ async function loadCards() {
             spriteSize: thumb?.style.backgroundSize || ""
         };
         card.imageCandidates = imageCandidates(card);
+        const catalogImage = cardEl.querySelector('img')?.getAttribute('src');
+        if (catalogImage?.startsWith('../images/catalog/')) {
+            card.imageCandidates.unshift(catalogImage.slice(3));
+        }
         cards.push(card);
     });
 
