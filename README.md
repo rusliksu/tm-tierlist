@@ -35,6 +35,25 @@ npm run test:site
 
 ## Refreshing published ratings
 
+Use the read-only comparison from a trusted checkout of the site before preparing a refresh.
+
+```powershell
+python tools/site/refresh-tierlist.py --check --advisor-root C:\Users\Ruslan\tm\tm-tierlist
+```
+
+Exit 0 means the rendered pages, wiki and manifest match. Exit 2 lists the
+files that need refreshing. Other failures require investigation. Changes
+outside the tracked inputs (for example changes to the game bot) keep the
+existing source pin. The comparison rejects locally modified Advisor inputs
+and a source checkout that moves during the build.
+
+For an automated refresh, compare the latest approved Advisor master with the
+latest site main, check for an existing refresh PR and update only its owned
+branch. On a difference, run the commands below in an isolated site worktree,
+then repeat the read-only comparison. Review the generated diff for unintended
+data before pushing. Limit the PR to public site files and their source mirrors.
+Wait for Site validation. Publishing the static release is a separate operation.
+
 Canonical evaluations stay in the advisor repository. To refresh tier-list pages
 from a local advisor checkout without replacing this site's CSS, JavaScript or
 sprite sheets:
