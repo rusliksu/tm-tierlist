@@ -13,10 +13,14 @@ const CARDS_WITH_ART = [
   'Staging Station "Behemoth"',
   'Bio-Batteries',
   'Co-leadership',
+  'Zeta Tollkeeper',
+  'Mars University:bm',
+  'Einstein-Rosen Gateway',
+  'Double Down Copy',
 ];
 
 // Control: no artwork file exists, so the text fallback is the correct outcome.
-const CARD_WITHOUT_ART = 'Zeta Tollkeeper';
+const CARD_WITHOUT_ART = 'Synthetic card without an image';
 
 const browser = await chromium.launch({headless: true});
 try {
@@ -35,7 +39,9 @@ try {
     });
     const out = [];
     for (const name of [...wanted, control]) {
-      const card = state.allCards.find((item) => item.name === name);
+      const card = name === control
+        ? {name, imageCandidates: imageCandidates({name, type: 'automated'})}
+        : state.allCards.find((item) => item.name === name);
       if (!card) {
         out.push({name, found: false});
         continue;
@@ -56,7 +62,7 @@ try {
   const failures = [];
   for (const card of result.cards) {
     if (card.name === CARD_WITHOUT_ART) {
-      assert.equal(card.found, true, `${card.name}: present in catalog`);
+      assert.equal(card.found, true);
       assert.equal(card.candidates.length, 0, `${card.name}: no artwork exists, so no candidates`);
       continue;
     }

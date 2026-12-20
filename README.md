@@ -78,9 +78,12 @@ The same refresh rebuilds the wiki card index and summary with Advisor's
 card-index module. It updates scores and tiers in the existing public report
 archive and keeps the original report links and counts. Wiki search includes
 cards without reports. CI compares the index and report ratings with both catalogs.
-Cards without existing site artwork keep a named text fallback. Refreshing files
-does not deploy the VPS site. The builder reads the refreshed card pool and uses
-the same named fallback where no image or sprite cell exists.
+Cards without a sprite or an Advisor image use the exact-name mapping in
+`apps/tm-site/catalog-art.json`. Its WebP files are captures of the tall cards
+at `https://tm.knightbyte.win/cards`. Preserve variant suffixes such as `:bm`.
+Double Down Copy uses a copy symbol because its face depends on the copied event.
+The builder reuses these images from the catalog. CI flags missing artwork.
+Refreshing files does not deploy the VPS site.
 
 Old personal ratings and builder saves using `TerraLabs Research` are normalized
 to `Terralabs Research` when loaded, including drafts, JSON imports and resumed
