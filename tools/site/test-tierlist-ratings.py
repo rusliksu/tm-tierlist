@@ -61,6 +61,10 @@ def main():
     assert wiki["evaluationStats"]["cards"] == len(wiki["cards"]), "Wiki count drift"
     if manifest:
         assert wiki["ratingsCommit"] == manifest["sourceCommit"], "Wiki source drift"
+        assert manifest["inputs"]["data/evaluations.json"] == manifest["evaluationsSha256"]
+        if evaluations:
+            data = (args.advisor_root / "data/evaluations.json").read_bytes().replace(b"\r\n", b"\n")
+            assert hashlib.sha256(data).hexdigest() == manifest["evaluationsSha256"], "Advisor snapshot drift"
     for row in [*wiki["cardEvidence"].values(), *wiki["cardEvidenceStats"]["topCards"]]:
         name = row["name"]
         assert all(row[field] == wiki["cards"][name][field] for field in ("score", "tier")), f"Wiki evidence differs: {name}"
@@ -74,9 +78,15 @@ def main():
             assert text == published, f"Publish mirror differs: {filename}"
             cards = Cards()
             cards.feed(text)
+            subtitle = re.search(r'<div class="subtitle">[^<\n]*?— (\d+) (?:cards|карт)\b', text)
+            assert subtitle and int(subtitle[1]) == len(cards.rows), f"Subtitle count drift: {filename}"
             modal = assignment(text, "cardsData")
             assert set(cards.rows) == set(modal), f"DOM/modal coverage differs: {filename}"
             for name, row in cards.rows.items():
+                assert wiki["cards"][name]["synergyCount"] == len(modal[name]["synergies"]), f"Wiki synergies differ: {name}"
+                if evaluations:
+                    for field in ("synergies", "economy", "reasoning", "when_to_pick"):
+                        assert modal[name][field] == evaluations[name][field], f"{filename}: {field} differs for {name}"
                 assert row == {"score": modal[name]["score"], "tier": modal[name]["tier"]}, f"DOM/modal rating differs: {name}"
                 if name in preserved_evidence:
                     assert modal[name].get("wiki_evidence") == preserved_evidence[name], f"Wiki evidence lost or changed: {name}"

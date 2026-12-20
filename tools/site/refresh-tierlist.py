@@ -6,10 +6,25 @@ import importlib.util
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "apps/tm-site/src"
+INPUTS = ("data/evaluations.json", "data/card_index.json", "data/ceo_cards.json",
+          "data/card_names_ru.json", "data/image_mapping.json", "scripts/generate_visual_tierlist.py",
+          "tools/site/wiki/card-index.js")
+
+
+def advisor_snapshot(advisor):
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(advisor), *args], text=True).strip()
+
+    commit = git("rev-parse", "HEAD")
+    if git("status", "--porcelain", "--", *INPUTS):
+        raise ValueError("Advisor inputs must come from a clean commit")
+    return commit, {path: hashlib.sha256((advisor / path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+                    for path in INPUTS}
 
 
 def assignment(text, name):
@@ -37,7 +52,7 @@ def existing_atlas(config):
     return {target: config[source] for target, source in fields.items()}
 
 
-def refresh_wiki(advisor, evaluations, manifest):
+def refresh_wiki(advisor, evaluations, manifest, outputs):
     # Keep the site's public report archive. Advisor's current report set is different.
     wiki = json.loads((SOURCE / "wiki/wiki-data.json").read_text(encoding="utf-8"))
     index = json.loads(subprocess.check_output([
@@ -60,18 +75,22 @@ def refresh_wiki(advisor, evaluations, manifest):
     sources = wiki["sourceFiles"] + [item for family in wiki["sourceFamilies"] for item in family["files"]]
     for item in sources:
         if item["path"] == "data/evaluations.json":
-            item["bytes"] = (advisor / item["path"]).stat().st_size
+            item["bytes"] = len((advisor / item["path"]).read_bytes().replace(b"\r\n", b"\n"))
             item["modified"] = "sha256:" + manifest["evaluationsSha256"][:16]
     content = json.dumps(wiki, ensure_ascii=False, indent=2) + "\n"
     for root in (SOURCE, ROOT):
-        (root / "wiki/wiki-data.json").write_text(content, encoding="utf-8", newline="\n")
+        outputs[root / "wiki/wiki-data.json"] = content
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--advisor-root", type=Path, required=True)
+    parser.add_argument("--check", action="store_true", help="Compare without writing. Exit 2 if a refresh is needed.")
     args = parser.parse_args()
     advisor = args.advisor_root.resolve()
+    sys.dont_write_bytecode = True
+    commit, inputs = advisor_snapshot(advisor)
+    outputs = {}
     generator_path = advisor / "scripts/generate_visual_tierlist.py"
     spec = importlib.util.spec_from_file_location("advisor_tierlist_generator", generator_path)
     generator = importlib.util.module_from_spec(spec)
@@ -86,12 +105,13 @@ def main():
     # Keep assets already supplied by the site; missing artwork uses its text fallback.
     image_mapping = {name: path for name, path in image_mapping.items() if (ROOT / path).is_file()}
     manifest = {"sourceRepo": "rusliksu/tm-advisor",
-                "sourceCommit": subprocess.check_output(["git", "-C", str(advisor), "rev-parse", "HEAD"], text=True).strip(),
-                "evaluationsSha256": hashlib.sha256((advisor / "data/evaluations.json").read_bytes()).hexdigest(),
+                "sourceCommit": previous_manifest["sourceCommit"] if previous_manifest.get("inputs") == inputs else commit,
+                "inputs": inputs,
+                "evaluationsSha256": inputs["data/evaluations.json"],
                 "sourceSiteCommit": previous_manifest["sourceSiteCommit"],
                 "preservedWikiEvidence": preserved_evidence,
                 "categories": {}}
-    refresh_wiki(advisor, evaluations, manifest)
+    refresh_wiki(advisor, evaluations, manifest, outputs)
     tier_counts = {}
     for category in generator.CARD_TYPES:
         for russian in (False, True):
@@ -126,13 +146,16 @@ def main():
                 filters = re.search(pattern, generated, re.DOTALL).group()
                 updated = replace_once(updated, pattern, filters)
             cards = {card["name"]: card for group in tiers.values() for card in group}
-            updated = re.sub(r"(— )\d+( (?:(?:cards)|(?:карт)))", rf"\g<1>{len(cards)}\g<2>", updated)
+            # The same wording can occur inside an evaluation, e.g. “— 2 карты”.
+            subtitle = r'(<div class="subtitle">[^<\n]*?— )\d+( (?:cards|карт)\b)'
+            updated, matches = re.subn(subtitle, rf"\g<1>{len(cards)}\g<2>", updated)
+            if matches != 1:
+                raise ValueError(f"Missing or ambiguous card count in {filename}")
             updated = generator.strip_trailing_whitespace(updated)
             for destination in (output, ROOT / "output" / filename):
-                destination.write_text(updated, encoding="utf-8", newline="\n")
+                outputs[destination] = updated
             manifest["categories"][category] = {"count": len(cards), "scoreTierSha256": fingerprint(cards)}
             tier_counts[category] = {tier: len(group) for tier, group in tiers.items()}
-            print(f"Refreshed {filename}: {len(cards)} cards")
 
     landing = (SOURCE / "index.html").read_text(encoding="utf-8")
     categories = {"all": "all", "corps": "corporations", "preludes": "preludes", "projects": "projects", "ceos": "ceos"}
@@ -153,8 +176,17 @@ def main():
     data = {identity: tier_counts[category] for identity, category in categories.items()}
     landing = replace_once(landing, r"const tierData = \{.*?\};", f"const tierData = {json.dumps(data)};")
     for destination in (SOURCE / "index.html", ROOT / "index.html"):
-        destination.write_text(landing, encoding="utf-8", newline="\n")
-    (ROOT / "apps/tm-site/tierlist-ratings-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        outputs[destination] = landing
+    outputs[manifest_path] = json.dumps(manifest, indent=2) + "\n"
+    if advisor_snapshot(advisor) != (commit, inputs):
+        raise ValueError("Advisor changed during the build. Retry on a stable checkout.")
+    changed = [p for p, content in outputs.items() if not p.exists() or p.read_text(encoding="utf-8") != content]
+    if args.check and changed:
+        print("Refresh needed:", ", ".join(p.relative_to(ROOT).as_posix() for p in changed))
+        raise SystemExit(2)
+    for path in changed:
+        path.write_text(outputs[path], encoding="utf-8", newline="\n")
+    print(f"Advisor {commit[:9]}: {total} cards, {len(changed)} files updated")
 
 
 if __name__ == "__main__":
