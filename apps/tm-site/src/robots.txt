@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /tierlist/
+
+Sitemap: https://tm.knightbyte.win/tierlist/sitemap.xml
