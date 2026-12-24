@@ -48,7 +48,7 @@ existing source pin. The comparison rejects locally modified Advisor inputs
 and a source checkout that moves during the build.
 
 For an automated refresh, compare the latest approved Advisor master with the
-latest site main, check for an existing refresh PR and update only its owned
+latest site master, check for an existing refresh PR and update only its owned
 branch. On a difference, run the commands below in an isolated site worktree,
 then repeat the read-only comparison. Review the generated diff for unintended
 data before pushing. Limit the PR to public site files and their source mirrors.
@@ -182,7 +182,7 @@ tm-tierlist/
 
 - Keep site source changes in `apps/tm-site/src/`.
 - Run `npm run test:site` before pushing.
-- Use `main` as the source for VPS static releases served at `tm.knightbyte.win/tierlist/`.
+- Use `master` as the source for VPS static releases served at `tm.knightbyte.win/tierlist/`.
 - Keep advisor, extension, smartbot, and data changes in their own repos.
 
 The landing page fetches only `release-date.json`, a compact projection of the
