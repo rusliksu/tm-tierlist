@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terraforming Mars — Скоринг текущего хода</title>
+<meta name="description" content="Единая шкала скоринга колоний, вех, наград, стандартных проектов и действий за текущий ход.">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #1a1a2e; color: #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.55; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+header { border-bottom: 2px solid #0f3460; padding-bottom: 22px; margin-bottom: 28px; }
+.kicker { color: #9fb3d9; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+h1 { margin: 6px 0 8px; font-size: 34px; color: #e94560; }
+.subtitle { color: #aeb8cc; max-width: 850px; }
+nav a, .links a { color: #ff7b8e; text-decoration: none; }
+nav a:hover, .links a:hover { text-decoration: underline; }
+nav { margin-bottom: 18px; font-size: 14px; }
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 18px 0 26px; }
+.metric { background: #16213e; border: 1px solid #0f3460; border-radius: 8px; padding: 14px 16px; }
+.metric .label { color: #9fb3d9; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.metric .value { font-size: 22px; color: #fff; margin-top: 4px; }
+.metric .hint { color: #aeb8cc; font-size: 12px; margin-top: 4px; }
+section { background: #16213e; border: 1px solid #0f3460; border-radius: 10px; padding: 20px; margin: 18px 0; }
+h2 { margin: 0 0 10px; color: #ff7b8e; font-size: 23px; }
+h3 { margin: 16px 0 8px; font-size: 17px; color: #dfe8ff; }
+p { margin: 8px 0; color: #ccd5e6; }
+ul { margin: 8px 0 8px 20px; color: #ccd5e6; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0 4px; font-size: 14px; }
+th, td { border-bottom: 1px solid #0f3460; padding: 8px 9px; text-align: left; vertical-align: top; }
+th { color: #9fb3d9; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+td.strong { color: #fff; font-weight: 700; }
+.muted { color: #8f9bb3; font-size: 12px; }
+.note { background: #0f1a33; border-left: 3px solid #e94560; padding: 10px 12px; border-radius: 4px; color: #d5deee; margin: 12px 0; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 14px; }
+code { background: #0f1a33; padding: 1px 5px; border-radius: 4px; color: #ffd2d9; }
+footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; }
+</style>
+</head>
+<body data-turn-scoring-guide="v1">
+<div class="wrap">
+<nav><a href="index.html">← Назад к тир-листам</a> · <a href="strategy-guide.html#milestones">Стратегия: вехи и награды</a> · <a href="colonies-guide.html">Гайд по колониям</a></nav>
+<header>
+<div class="kicker">TurnScoringReportV1 · текущий ход</div>
+<h1>Скоринг текущего хода</h1>
+<p class="subtitle">Одна шкала для колоний, вех, наград, стандартных проектов и действий. Страница собрана из общих модулей <code>turn-scoring-v1</code> и калиброванной модели вероятности победы; живые значения для вашей партии показывает advisor в расширении и smartbot.</p>
+</header>
+
+<div class="metric-grid">
+<div class="metric"><div class="label">Шкала</div><div class="value">1 M€ = 2 очка</div><div class="hint"><code>decisionScore = round(2 × valueMc)</code></div></div>
+<div class="metric"><div class="label">Веха: базовый value</div><div class="value">5 VP − 8 M€</div><div class="hint">плюс отрицание при гонке</div></div>
+<div class="metric"><div class="label">Вероятность победы</div><div class="value">3p · калибрована</div><div class="hint">2p пока fail-closed</div></div>
+<div class="metric"><div class="label">Модель</div><div class="value" style="font-size:15px">state-win-v2-3p-ae9b231958</div><div class="hint">ECE 0,04 · LogLoss 0,97</div></div>
+</div>
+
+<section id="milestones" data-section="milestones">
+<h2>1. Вехи</h2>
+<p>Ценность вехи — <strong>5 VP по текущей цене VP минус 8 M€</strong>; если соперник в одном шаге от той же вехи, добавляется отрицание: <code>max(0, 5 × vpValue − 8)</code>. Вариант доступен, только если веха достигнута и хватает 8 M€.</p>
+<table data-table="milestones">
+<thead><tr><th>Сценарий</th><th>Цена VP</th><th>Гонка</th><th class="num">valueMc</th><th class="num">decisionScore</th></tr></thead>
+<tbody><tr data-category="milestone" data-contested="false" data-vp-value="2"><td>Ранняя игра <span class="muted">(gensLeft ≥ 6)</span></td><td>2 M€/VP</td><td>без гонки</td><td class="num">2</td><td class="num strong">4</td></tr>
+<tr data-category="milestone" data-contested="true" data-vp-value="2"><td>Ранняя игра <span class="muted">(gensLeft ≥ 6)</span></td><td>2 M€/VP</td><td>гонка: соперник в 1 шаге</td><td class="num">4</td><td class="num strong">8</td></tr>
+<tr data-category="milestone" data-contested="false" data-vp-value="5.5"><td>Середина <span class="muted">(gensLeft 3–5)</span></td><td>5,5 M€/VP</td><td>без гонки</td><td class="num">19,5</td><td class="num strong">39</td></tr>
+<tr data-category="milestone" data-contested="true" data-vp-value="5.5"><td>Середина <span class="muted">(gensLeft 3–5)</span></td><td>5,5 M€/VP</td><td>гонка: соперник в 1 шаге</td><td class="num">39</td><td class="num strong">78</td></tr>
+<tr data-category="milestone" data-contested="false" data-vp-value="10"><td>Поздняя игра <span class="muted">(gensLeft &lt; 3)</span></td><td>10 M€/VP</td><td>без гонки</td><td class="num">42</td><td class="num strong">84</td></tr>
+<tr data-category="milestone" data-contested="true" data-vp-value="10"><td>Поздняя игра <span class="muted">(gensLeft &lt; 3)</span></td><td>10 M€/VP</td><td>гонка: соперник в 1 шаге</td><td class="num">84</td><td class="num strong">168</td></tr></tbody>
+</table>
+<p class="note">В advisor и smartbot к вехе применяется публичный ΔP (списание 8 M€ и +5 milestonePoints) — см. раздел 6.</p>
+</section>
+
+<section id="awards" data-section="awards">
+<h2>2. Награды</h2>
+<p>Ожидаемые VP считаются по текущему месту: <strong>5 VP за 1-е</strong> или <strong>2 VP за 2-е</strong>. Стоимость слота — 8, 14 или 20 M€; таблица ниже дана при цене VP 5.5 M€. Уверенность <code>medium</code> выставляется при устойчивом лиде (запас ≥ 2), в поздней игре (generation ≥ 8) или при близком лидере в режиме низкого VP-бюджета.</p>
+<table data-table="awards">
+<thead><tr><th>Место</th><th class="num">Ожидаемые VP</th><th class="num">Слот</th><th class="num">valueMc</th><th class="num">decisionScore</th><th>confidence</th></tr></thead>
+<tbody><tr data-category="award" data-place="1" data-slot-cost="8"><td>1-е место</td><td class="num">5 VP</td><td class="num">8 M€</td><td class="num">19,5</td><td class="num strong">39</td><td>medium</td></tr>
+<tr data-category="award" data-place="1" data-slot-cost="14"><td>1-е место</td><td class="num">5 VP</td><td class="num">14 M€</td><td class="num">13,5</td><td class="num strong">27</td><td>medium</td></tr>
+<tr data-category="award" data-place="1" data-slot-cost="20"><td>1-е место</td><td class="num">5 VP</td><td class="num">20 M€</td><td class="num">7,5</td><td class="num strong">15</td><td>medium</td></tr>
+<tr data-category="award" data-place="2" data-slot-cost="8"><td>2-е место</td><td class="num">2 VP</td><td class="num">8 M€</td><td class="num">3</td><td class="num strong">6</td><td>medium</td></tr>
+<tr data-category="award" data-place="2" data-slot-cost="14"><td>2-е место</td><td class="num">2 VP</td><td class="num">14 M€</td><td class="num">-3</td><td class="num strong">-6</td><td>medium</td></tr>
+<tr data-category="award" data-place="2" data-slot-cost="20"><td>2-е место</td><td class="num">2 VP</td><td class="num">20 M€</td><td class="num">-9</td><td class="num strong">-18</td><td>medium</td></tr></tbody>
+</table>
+<p class="note">Финансирование награды не даёт немедленных VP: публичный ΔP учитывает только стоимость списания, поэтому gating награды опирается на детерминированный <code>decisionScore</code> и <code>confidence</code>.</p>
+</section>
+
+<section id="standard-projects" data-section="standard-projects">
+<h2>3. Стандартные проекты</h2>
+<p>Стандартный проект получает <code>valueMc = net</code> из общего расчёта SP; доступность передаётся отдельно (бюджет, сталь/титан, размещение). Если цены нет — <code>valueMc: null</code>, а не 0.</p>
+<table data-table="standard-projects">
+<thead><tr><th>Проект</th><th class="num">valueMc</th><th class="num">decisionScore</th><th>available</th><th>missing</th></tr></thead>
+<tbody><tr data-category="standard_project" data-type="standard_project:greenery"><td>Озеленение</td><td class="num">7</td><td class="num strong">14</td><td>доступен</td><td>—</td></tr><tr data-category="standard_project" data-type="standard_project:city"><td>Город</td><td class="num">4</td><td class="num strong">8</td><td>доступен</td><td>—</td></tr></tbody>
+</table>
+<p class="muted">В таблице — демонстрационные входы адаптера (Озеленение: net 7 M€, Город: net 4 M€), чтобы показать шкалу. Для живого состояния значения считает advisor.</p>
+</section>
+
+<section id="colonies" data-section="colonies">
+<h2>4. Колонии</h2>
+<p>Стройка и торговля колонии нормализуются из <code>computeColonyAdvice</code>: <code>colony:build:&lt;name&gt;</code> и <code>colony:trade:&lt;name&gt;</code>, <code>valueMc = net</code>. Если рекомендация не передана — вариантов нет, а не нулевая оценка.</p>
+<table data-table="colonies">
+<thead><tr><th>Вариант</th><th class="num">valueMc</th><th class="num">decisionScore</th><th>available</th></tr></thead>
+<tbody><tr data-category="colony" data-option-id="colony:build:Luna"><td>colony:build:Luna</td><td class="num">12</td><td class="num strong">24</td><td>доступен</td></tr><tr data-category="colony" data-option-id="colony:trade:Luna"><td>colony:trade:Luna</td><td class="num">4</td><td class="num strong">8</td><td>доступен</td></tr></tbody>
+</table>
+<p class="muted">Демонстрационный вход: Luna build net 12 M€, trade net 4 M€.</p>
+</section>
+
+<section id="actions" data-section="actions">
+<h2>5. Действия</h2>
+<p>Существующая оценка действия переводится в единицы контракта: <code>score</code> 0–100 уже равен <code>decisionScore</code>, а <code>valueMc = score / 2</code>. Заблокированное действие остаётся в списке с <code>available:false</code> и причиной <code>blocked:…</code>.</p>
+<table data-table="actions">
+<thead><tr><th>Кандидат</th><th class="num">valueMc</th><th class="num">decisionScore</th></tr></thead>
+<tbody><tr data-category="action" data-option-id="action:demo-media-group"><td>Media Group</td><td class="num">25,5</td><td class="num strong">51</td></tr><tr data-category="action" data-option-id="action:demo-card-action"><td>Действие карты</td><td class="num">—</td><td class="num strong">—</td></tr></tbody>
+</table>
+<p class="muted">Примеры входа: готовый decisionScore 51 и score 60 (→ valueMc 30, decisionScore 60).</p>
+</section>
+
+<section id="win-probability" data-section="win-probability">
+<h2>6. Вероятность победы и ΔP</h2>
+<p>Для 3 игроков подключена модель <code>state-win-v2</code>: она возвращает сумму вероятностей 1, не использует скрытые руки и падает в <code>unavailable</code>, если модель не прошла gate, число игроков не откалибровано или не хватает публичных признаков. Для 2 игроков модель пока недоступна.</p>
+<div class="metric-grid">
+<div class="metric"><div class="label">Holdout LogLoss</div><div class="value">0,97</div><div class="hint">uniform 1,1</div></div>
+<div class="metric"><div class="label">Holdout Brier</div><div class="value">0,58</div><div class="hint">uniform 0,66</div></div>
+<div class="metric"><div class="label">Top-1 accuracy</div><div class="value">0,53</div><div class="hint">uniform 0,37</div></div>
+<div class="metric"><div class="label">ECE</div><div class="value">0,04</div><div class="hint">≤ 0.18 по gate</div></div>
+</div>
+<p>Пример для публичного состояния 3p (generation 5, веха Mayor, цена VP 5.5, модель state-win-v2-3p-ae9b231958):</p>
+<div class="metric-grid">
+<div class="metric" data-win-probability-player="blue"><div class="label">blue</div><div class="value">11,97%</div></div>
+<div class="metric" data-win-probability-player="green"><div class="label">green</div><div class="value">6,92%</div></div>
+<div class="metric" data-win-probability-player="red"><div class="label">red</div><div class="value">81,11%</div></div>
+</div>
+<p>Для вехи Mayor в этом примере калиброванный <code>winProbabilityDelta = +5,8 п.п.</code>. ΔP — изменение вероятности победы перспективного игрока в процентных пунктах после детерминированного публичного изменения состояния; для недетерминированных эффектов он остаётся <code>null</code>.</p>
+</section>
+
+<section id="tierlist">
+<h2>Как это связано с tierlist</h2>
+<p>Tier-листы карт, корпораций, прелюдий и CEO ранжируют долгосрочное качество карт. Этот гайд показывает, как один и тот же <code>TurnScoringReportV1</code> оценивает решения текущего хода в пяти категориях и как они попадают в advisor, smartbot и диагностику.</p>
+<div class="links">
+<a href="index.html">Все тир-листы</a>
+<a href="strategy-guide.html#milestones">Стратегия: вехи и награды</a>
+<a href="strategy-guide.html#standard">Стратегия: стандартные проекты</a>
+<a href="colonies-guide.html">Гайд по колониям</a>
+</div>
+</section>
+<footer>Сгенерировано из общих модулей скоринга и калиброванной модели <code>state-win-v2</code>.</footer>
+</div>
+</body>
+</html>
