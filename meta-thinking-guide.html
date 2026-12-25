@@ -5,405 +5,369 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="sentry-client.js" defer></script>
 <title>Как выбрать следующий ход в «Покорении Марса»</title>
-<meta name="description" content="Как сравнивать карты, считать оставшиеся ходы и решать, кому выгоден конец партии.">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: #171728;
-    color: #e6e8f2;
-    line-height: 1.6;
-  }
-  .container { max-width: 980px; margin: 0 auto; padding: 24px 18px 48px; }
-  .back { margin: 6px 0 20px; }
-  .back a,
-  a { color: #8ecae6; text-decoration: none; font-weight: 700; }
-  .back a:hover,
-  a:hover { color: #ff6f8d; text-decoration: underline; }
-  h1 {
-    color: #f25f7f;
-    font-size: clamp(30px, 6vw, 52px);
-    line-height: 1.05;
-    margin: 18px 0 14px;
-    max-width: 880px;
-  }
-  .subtitle {
-    color: #c0c8dc;
-    font-size: 17px;
-    max-width: 840px;
-    margin-bottom: 18px;
-  }
-  .hero-actions,
-  .nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 18px 0 26px;
-  }
-  .button {
-    display: inline-block;
-    border: 1px solid #335f89;
-    background: #12243d;
-    color: #fff;
-    border-radius: 6px;
-    padding: 10px 13px;
-    font-size: 14px;
-    font-weight: 800;
-  }
-  .button.primary {
-    background: #c01640;
-    border-color: #e94560;
-  }
-  .button:hover { text-decoration: none; background: #183456; }
-  .button.primary:hover { background: #a70f35; }
-  .panel {
-    background: #16213e;
-    border: 1px solid #0f3460;
-    border-radius: 8px;
-    padding: 18px;
-    margin: 16px 0;
-  }
-  .lead-panel {
-    border-color: #e94560;
-    background: #18213c;
-  }
-  h2 {
-    color: #f25f7f;
-    font-size: 24px;
-    margin: 34px 0 14px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #2b3b5c;
-  }
-  h3 {
-    color: #8ecae6;
-    font-size: 18px;
-    margin: 18px 0 8px;
-  }
-  p { margin: 9px 0; }
-  ul,
-  ol { margin: 8px 0 8px 24px; }
-  li { margin: 5px 0; }
-  strong { color: #fff; }
-  .muted { color: #aeb7cc; }
-  .quote {
-    border-left: 4px solid #e94560;
-    padding: 10px 14px;
-    background: #101b31;
-    border-radius: 6px;
-    color: #fff;
-    font-size: 18px;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 14px;
-  }
-  .mini-card {
-    background: #101b31;
-    border: 1px solid #2b4e73;
-    border-radius: 8px;
-    padding: 14px;
-  }
-  .mini-card h3 { margin-top: 0; }
-  .kpi-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 12px 0;
-  }
-  .kpi {
-    background: #203456;
-    border: 1px solid #365985;
-    border-radius: 5px;
-    color: #dbe3f4;
-    font-size: 13px;
-    padding: 6px 9px;
-  }
-  pre {
-    background: #0d1729;
-    border: 1px solid #304866;
-    border-radius: 8px;
-    padding: 14px;
-    overflow-x: auto;
-    color: #dce9ff;
-    margin: 12px 0;
-    font-size: 14px;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 12px 0 20px;
-    font-size: 14px;
-  }
-  th {
-    background: #12203a;
-    color: #fff;
-    text-align: left;
-    padding: 10px;
-    border: 1px solid #314564;
-  }
-  td {
-    background: #101b31;
-    color: #c8d1e5;
-    padding: 10px;
-    border: 1px solid #314564;
-    vertical-align: top;
-  }
-  .table-wrap { overflow-x: auto; }
-  .checklist {
-    columns: 2;
-    column-gap: 30px;
-  }
-  .footer {
-    margin-top: 36px;
-    padding-top: 22px;
-    border-top: 1px solid #2b3b5c;
-    color: #9da8be;
-    font-size: 13px;
-  }
-  @media (max-width: 680px) {
-    .container { padding-left: 14px; padding-right: 14px; }
-    .checklist { columns: 1; }
-    table { font-size: 13px; }
-    th,
-    td { padding: 8px; }
-  }
-</style>
+<meta name="description" content="Понятный гайд по правильному мышлению в Покорении Марса: какие вопросы задавать перед ходом, 7 правил с примерами, шкала и словарь.">
 <link rel="stylesheet" href="field-guide.css">
+<style>
+* { box-sizing: border-box; }
+.guide-page { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; }
+.guide-page .container { max-width: 1060px; }
+section { background: #16213e; border: 1px solid #0f3460; border-radius: 10px; padding: 22px; margin: 18px 0; }
+h2 { margin: 0 0 12px; color: #ffb47c; font-size: 25px; line-height: 1.25; }
+h3 { margin: 0 0 8px; color: #fff; font-size: 18px; }
+p { margin: 8px 0; color: #d3dcee; }
+.lead { font-size: 17px; color: #e6edf9; }
+.option-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 16px 0 6px; }
+.option-card { background: #101b36; border: 1px solid #1f3b6b; border-top: 3px solid #4cc9f0; border-radius: 8px; padding: 16px; }
+.option-card:nth-child(2) { border-top-color: #7bd88f; }
+.option-card:nth-child(3) { border-top-color: #ffd166; }
+.option-card:nth-child(4) { border-top-color: #b388ff; }
+.option-card:nth-child(5) { border-top-color: #ff9f68; }
+.option-card p { font-size: 15px; }
+.option-card .when { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #2b4c80; color: #b9c8e2; font-size: 14px; }
+.option-card .when strong { color: #ffd166; }
+.rule-list { list-style: none; margin: 16px 0 0; padding: 0; }
+.rule-card { background: #101b36; border-left: 4px solid #e94560; border-radius: 8px; padding: 16px 18px; margin: 0 0 14px; }
+.rule-card h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 18px; }
+.rule-card .rule-num { color: #ff7b8e; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.rule-card p { margin: 6px 0; font-size: 15px; }
+.rule-example { margin-top: 10px; background: #0b1428; border-radius: 6px; padding: 10px 12px; font-size: 15px; color: #d8e1f3; }
+.rule-example strong { color: #ffd166; }
+.scale-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+.scale-card { background: #101b36; border-radius: 8px; padding: 16px; border: 1px solid #1f3b6b; }
+.scale-card .badge { display: inline-block; font-weight: 700; font-size: 17px; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+.scale-weak { border-color: #6b2d3a; }
+.scale-weak .badge { background: #4a1f2b; color: #ff9eae; }
+.scale-normal { border-color: #1f4f6b; }
+.scale-normal .badge { background: #173a52; color: #7ad7f5; }
+.scale-strong { border-color: #2c5c3a; }
+.scale-strong .badge { background: #183d28; color: #96e6a7; }
+.scale-card p { font-size: 15px; }
+.scale-card .example { margin-top: 8px; color: #b9c8e2; font-size: 14px; }
+.note { background: #0f1a33; border-left: 3px solid #ffd166; padding: 12px 14px; border-radius: 4px; color: #dfe8f7; margin: 16px 0 0; font-size: 15px; }
+.note strong { color: #ffd166; }
+.glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px 22px; margin: 16px 0 0; }
+.term { background: #101b36; border: 1px solid #1f3b6b; border-radius: 8px; padding: 12px 14px; }
+.term dt { color: #fff; font-weight: 700; font-size: 15px; }
+.term dd { margin: 4px 0 0; color: #c5d0e3; font-size: 15px; }
+details.developer-reference { background: #111a30; border: 1px solid #0f3460; border-radius: 10px; padding: 16px 18px; margin: 22px 0 0; }
+details.developer-reference summary { cursor: pointer; color: #9fb3d9; font-weight: 700; font-size: 16px; }
+details.developer-reference summary:hover { color: #ff7b8e; }
+.developer-body { margin-top: 16px; padding-top: 16px; border-top: 1px solid #0f3460; overflow-x: auto; }
+.developer-body h3 { color: #ffb47c; margin: 18px 0 8px; }
+.developer-body table { width: 100%; border-collapse: collapse; margin: 12px 0 4px; font-size: 14px; }
+.developer-body th, .developer-body td { border-bottom: 1px solid #0f3460; padding: 8px 9px; text-align: left; vertical-align: top; }
+.developer-body th { color: #9fb3d9; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.developer-body ol, .developer-body ul { margin: 8px 0 8px 22px; color: #d3dcee; }
+.developer-body li { margin: 4px 0; }
+.tip { background: #0f1a33; border-left: 3px solid #ffd166; padding: 12px 14px; border-radius: 4px; color: #dfe8f7; margin: 14px 0 0; font-size: 15px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 14px; }
+.links a { color: #ffb47c; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; }
+@media (max-width: 640px) { h2 { font-size: 22px; } section { padding: 17px; } }
+</style>
 </head>
-<body class="guide-page">
+<body class="guide-page" data-meta-thinking-guide="v1">
 <div class="container">
-  <div class="back"><a href="wiki/index.html#guides">← Все руководства</a> · <a href="index.html">Тир-лист</a></div>
 
-  <header class="guide-cover illustration-meta-thinking">
+<div class="back"><a href="wiki/index.html#guides">← Все руководства</a> · <a href="index.html">Тир-лист</a></div>
+<header class="guide-cover illustration-meta-thinking">
   <div class="intro"><span class="kicker">Покорение Марса · 04 / 12</span>
   <h1>Как выбрать следующий ход в «Покорении Марса»</h1>
-  <p class="subtitle">Разбор решений для игры втроём или вчетвером с драфтом, колониями, Венерой и мировым правительством. В примерах встречаются также прелюдии, «Кризис» и «Первопроходцы».</p></div>
+  <p class="subtitle">Какие вопросы задавать перед ходом и как сравнить два варианта. Простые правила и примеры без сложных формул.</p></div>
   <div class="cover-art" aria-hidden="true"></div>
 </header>
 
-  <div class="hero-actions">
-    <a class="button primary" href="reports/tm_meta_vk_doc_our_setups_2026-06-01.pdf">Скачать PDF</a>
-    <a class="button" href="#checklist">Перед ходом</a>
-    <a class="button" href="#draft">Драфт</a>
-    <a class="button" href="#traps">Ловушки</a>
-  </div>
+<div class="toc">
+<strong>Содержание</strong>
+<a href="#thinking-questions">1. Какие вопросы задавать перед ходом</a>
+<a href="#meta-rules">2. Семь правил выбора хода</a>
+<a href="#meta-scale">3. Шкала: слабо, нормально, сильно</a>
+<a href="#meta-glossary">4. Словарь терминов</a>
+</div>
 
-  <div class="panel lead-panel">
-    <p>У вас 8 М€ и выполнено условие достижения. Можно объявить его сейчас или вложить деньги в производство. Решение зависит от того, успеет ли соперник занять последнее место, пока вы ждёте дохода.</p>
-    <p class="quote">Какой другой ход я могу сделать за те же деньги и что потеряю, если его отложу?</p>
-  </div>
+<section id="thinking-questions" data-section="thinking-questions">
+<h2>1. Какие вопросы задавать перед ходом</h2>
+<p class="lead">У вас 8 M€ и выполнено условие достижения. Можно объявить его сейчас или вложить деньги в производство. Решение зависит от того, что вы получите сейчас, что успеете использовать потом и что сделает соперник.</p>
+<div class="option-grid">
+<article class="option-card" data-meta-option="now">
+<h3>Что я получу сейчас?</h3>
+<p>Начните с результата проекта: сколько денег, ресурсов, клеток или очков вы получите сразу. Например, достижение за 8 M€ даёт 5 VP прямо сейчас.</p>
+<p class="when"><strong>Когда думать:</strong> всегда — это отправная точка для сравнения.</p>
+</article>
+<article class="option-card" data-meta-option="future">
+<h3>Что это даст через несколько поколений?</h3>
+<p>Проверьте срок: сколько раз вы ещё успеете использовать прибавку к производству или скидку. Если эффект не успеет окупиться, он слабее, чем кажется.</p>
+<p class="when"><strong>Когда думать:</strong> если выбираете между деньгами сейчас и доходом на будущее.</p>
+</article>
+<article class="option-card" data-meta-option="opponent">
+<h3>Что может сделать соперник?</h3>
+<p>Посмотрите на соседей: кто заберёт бонус на шкале, кто успеет объявить достижение или занять клетку раньше вас.</p>
+<p class="when"><strong>Когда думать:</strong> если есть гонка за местом, клеткой, наградой или достижением.</p>
+</article>
+<article class="option-card" data-meta-option="ending">
+<h3>Когда закончится партия?</h3>
+<p>Оцените, кому выгодно ещё одно поколение. Если вы впереди, ранний финал может быть лучше дополнительного дохода; если отстаёте — наоборот.</p>
+<p class="when"><strong>Когда думать:</strong> когда близко заполнение шкал или отрыв в очках небольшой.</p>
+</article>
+<article class="option-card" data-meta-option="opportunity">
+<h3>От чего я откажусь?</h3>
+<p>У каждого хода есть альтернативная стоимость. Спросите себя: что ещё я могу сделать за те же деньги и что потеряю, если отложу этот ход?</p>
+<p class="when"><strong>Когда думать:</strong> перед покупкой карты, достижением или дорогим проектом.</p>
+</article>
+</div>
+<p class="note"><strong>Короткий вопрос для самопроверки:</strong> какой другой ход я могу сделать за те же деньги и что потеряю, если его отложу?</p>
+</section>
 
-  <section id="model">
-    <h2>1. Три способа оценить ход</h2>
-    <div class="grid">
-      <div class="mini-card">
-        <h3>Карта</h3>
-        <p>Начните с результата проекта. Сколько денег, ресурсов или очков вы получите сразу?</p>
-      </div>
-      <div class="mini-card">
-        <h3>Экономика</h3>
-        <p>Проверьте срок. Сколько раз вы ещё сможете использовать прибавку к производству или скидку?</p>
-      </div>
-      <div class="mini-card">
-        <h3>Положение за столом</h3>
-        <p>Посмотрите на соперников. Кто заберёт бонус на шкале и кому выгодно завершить игру сейчас?</p>
-      </div>
-    </div>
-    <p>Допустим, у вас восемь тепла. Повышение температуры даст очко за рейтинг. Если это последний параметр, подумайте, сколько очков принесло бы вам и соперникам ещё одно поколение.</p>
-  </section>
+<section id="meta-rules" data-section="meta-rules">
+<h2>2. Семь правил выбора хода</h2>
+<ol class="rule-list">
+<li class="rule-card" data-rule="1">
+<h3><span class="rule-num">Правило 1</span> Оценивайте ход с трёх сторон</h3>
+<p>Смотрите на карту, на экономику и на положение за столом. Одного из трёх измерений обычно недостаточно.</p>
+<div class="rule-example"><strong>Пример:</strong> карта даёт эффект сразу; экономика показывает, сколько раз он успеет сработать; стол подсказывает, кто получит бонус на шкале и кому выгодно завершить игру сейчас.</div>
+</li>
+<li class="rule-card" data-rule="2">
+<h3><span class="rule-num">Правило 2</span> Сравнивайте хотя бы два варианта</h3>
+<p>Не выбирайте первый понравившийся ход. Сравните его с альтернативой: что получите сейчас, что успеете использовать потом, как изменится отрыв и от чего придётся отказаться.</p>
+<div class="rule-example"><strong>Пример:</strong> у вас шесть растений. Клетка с двумя растениями позволяет сразу выложить лес, соседняя даёт титан. Если космических проектов в руке нет, ценность титана пока зависит от будущего добора.</div>
+</li>
+<li class="rule-card" data-rule="3">
+<h3><span class="rule-num">Правило 3</span> Считайте срок: сколько раз эффект успеет сработать</h3>
+<p>Прибавка к производству, скидка или доход от карты полезны только в том случае, если вы успеете ими воспользоваться до конца партии.</p>
+<div class="rule-example"><strong>Пример:</strong> если до конца партии осталось мало производств, позднее производство может не успеть окупиться. В таком случае скидка на следующую карту или очки прямо сейчас могут быть выгоднее.</div>
+</li>
+<li class="rule-card" data-rule="4">
+<h3><span class="rule-num">Правило 4</span> Проверяйте требования до покупки карты</h3>
+<p>Покупая карту с требованием, назовите поколение, в котором сыграете её. Иначе карта может пролежать в руке полпартии.</p>
+<div class="rule-example"><strong>Пример:</strong> при нынешних 6% кислорода до «Птиц» нужно ещё семь шагов. Проверьте производство растений у всех игроков и то, куда чаще направляют действие мирового правительства.</div>
+</li>
+<li class="rule-card" data-rule="5">
+<h3><span class="rule-num">Правило 5</span> Помните, что ваш ход меняет положение всех за столом</h3>
+<p>Бонус на шкале может достаться следующему игроку, а атака на одного соперника иногда помогает третьему. Смотрите не только на свою выгоду, но и на чужую.</p>
+<div class="rule-example"><strong>Пример:</strong> если вы лидируете, а соперник готовит ещё одно поколение дохода, проверьте, можете ли закончить игру раньше и что при этом потеряете. Если отстаёте — подумайте, кому выгодно приблизить финал.</div>
+</li>
+<li class="rule-card" data-rule="6">
+<h3><span class="rule-num">Правило 6</span> Ищите очки в нескольких местах</h3>
+<p>Очки дают достижения и награды, карты и скидки, поле и рейтинг, последнее поколение, колонии и «Кризис». Не зацикливайтесь на одном источнике.</p>
+<div class="rule-example"><strong>Пример:</strong> прежде чем тратить 8 M€ на проект, проверьте, нельзя ли за ту же сумму объявить достижение и получить 5 очков. На шкалах ищите двойную выгоду: озеленение может дать лес возле города и шаг температуры за рост кислорода.</div>
+</li>
+<li class="rule-card" data-rule="7">
+<h3><span class="rule-num">Правило 7</span> Проверяйте первое впечатление и меняйте план</h3>
+<p>Проверьте вывод простыми вопросами. Если драфт не поддержал сильную сторону корпорации или план перестал работать, его стоит пересмотреть.</p>
+<div class="rule-example"><strong>Пример:</strong> «Карта сильная» → какой ход она заменит? «Город окупится» → сколько лесов рядом уже есть? «Пора завершать» → кто выиграет, если это последнее поколение?</div>
+</li>
+</ol>
+</section>
 
-  <section id="minimum">
-    <h2>2. Что проверить к третьему поколению</h2>
-    <ol>
-      <li>Выберите ближайшее достижение и награду, за которую способны побороться.</li>
-      <li>Для каждой отложенной карты назовите условие розыгрыша и прикиньте, когда оно выполнится.</li>
-      <li>Определите, к чему выгоднее стремиться — скорому финалу или ещё одному поколению.</li>
-      <li>Посчитайте, сколько раз сможете потратить дополнительный доход.</li>
-      <li>Сложите цену проектов в руке и сравните с ожидаемыми деньгами.</li>
-      <li>Проверьте, сколько мест осталось для достижений и наград.</li>
-      <li>Пересмотрите план, если драфт не поддержал сильную сторону корпорации.</li>
-      <li>Посмотрите на торговые шкалы, ближайшее событие и очередность хода.</li>
-    </ol>
-  </section>
+<section id="meta-scale" data-section="meta-scale">
+<h2>3. Шкала: слабо, нормально, сильно</h2>
+<p>Оценивайте не только карту, но и качество самого решения: сравнили ли вы альтернативы и учли ли положение за столом.</p>
+<div class="scale-grid">
+<div class="scale-card scale-weak" data-scale-level="weak">
+<span class="badge">Слабо</span>
+<p>Ход выбран по первому впечатлению, без сравнения с альтернативой; тратит деньги на будущее, которое не успеет наступить, или помогает сопернику.</p>
+<p class="example"><strong>Пример:</strong> потратить 8 M€ на проект, хотя можно объявить достижение за 5 очков; поднять производство, которое не успеет окупиться.</p>
+</div>
+<div class="scale-card scale-normal" data-scale-level="normal">
+<span class="badge">Нормально</span>
+<p>Понятная выгода сейчас или через несколько поколений, и есть запасной вариант.</p>
+<p class="example"><strong>Пример:</strong> купить карту под конкретный ход; вложить деньги в производство, если до конца партии осталось достаточно производств.</p>
+</div>
+<div class="scale-card scale-strong" data-scale-level="strong">
+<span class="badge">Сильно</span>
+<p>Ход меняет расклад: сразу даёт очки или темп, перехватывает достижение или награду либо завершает игру в вашу пользу.</p>
+<p class="example"><strong>Пример:</strong> забрать последнее достижение до соперника; завершить игру, когда вы впереди; оставить медленный параметр открытым, когда следующее поколение помогает догнать лидера.</p>
+</div>
+</div>
+<p class="note"><strong>Сравните хотя бы два варианта.</strong> Если оба кажутся «нормальными», выбирайте тот, который сильнее двигает ваш план и меньше помогает соперникам.</p>
+</section>
 
-  <section id="formula">
-    <h2>3. Как сравнить два варианта</h2>
-    <pre>Что получу сейчас
-+ что успею использовать потом
-+ как изменится мой отрыв в очках
-− что получат соперники
-− от чего придётся отказаться</pre>
-    <p>Например, у вас шесть растений. Размещение на клетке с двумя растениями позволяет сразу выложить лес. На соседней клетке дают титан. Если космических проектов в руке нет, ценность этого титана пока зависит от будущего добора.</p>
+<section id="meta-glossary" data-section="meta-glossary">
+<h2>4. Словарь терминов</h2>
+<dl class="glossary" data-glossary>
+<div class="term"><dt>Альтернативная стоимость</dt><dd>То, от чего вы отказываетесь, выбирая этот ход вместо другого.</dd></div>
+<div class="term"><dt>Темп</dt><dd>Скорость, с которой вы растёте и приближаетесь к победе.</dd></div>
+<div class="term"><dt>Гонка</dt><dd>Ситуация, когда несколько игроков претендуют на одно достижение, клетку, награду или место в колонии.</dd></div>
+<div class="term"><dt>Драфт</dt><dd>Раздача карт, из которой вы выбираете проекты. На обычном драфте покупка карты стоит 3 M€.</dd></div>
+<div class="term"><dt>Окупаемость</dt><dd>Сколько производств, действий или покупок нужно, чтобы вложенные деньги вернулись.</dd></div>
+<div class="term"><dt>Движок</dt><dd>Набор карт и производств, который каждый раунд приносит ресурсы или доход.</dd></div>
+<div class="term"><dt>TR (рейтинг терраформирования)</dt><dd>Базовый рейтинг игрока. Растёт при терраформировании, приносит доход и по очку в конце партии.</dd></div>
+<div class="term"><dt>VP (победные очки)</dt><dd>Очки, которые определяют победителя в конце партии.</dd></div>
+<div class="term"><dt>Достижение</dt><dd>Бонус 5 VP за первое выполнение условия. Обычно стоит 8 M€, мест всего три.</dd></div>
+<div class="term"><dt>Награда</dt><dd>Итоговый бонус 5 VP за 1-е место и 2 VP за 2-е. Оплачивается заранее.</dd></div>
+<div class="term"><dt>Поколение</dt><dd>Один раунд партии: игроки делают ходы, затем идёт производство.</dd></div>
+<div class="term"><dt>Контроль конца партии</dt><dd>Умение выбрать момент, когда завершить игру: раньше, если вы впереди, или позже, если догоняете.</dd></div>
+</dl>
+</section>
 
-    <h3>Сколько стоят доступные действия</h3>
-    <div class="table-wrap">
-      <table>
-<tr><th>Цена</th><th>Действие</th><th>Что проверить</th></tr>
-<tr><td>3 М€</td><td>Покупка проекта</td><td>Останется ли на розыгрыш?</td></tr>
-<tr><td>5 М€</td><td>Дополнительный делегат</td><td>Изменится ли влияние до события?</td></tr>
-<tr><td>8 М€</td><td>Достижение за 5 очков</td><td>Успеет ли соперник объявить его раньше?</td></tr>
-<tr><td>8, 14 или 20 М€</td><td>Финансирование награды</td><td>Кто будет первым при подсчёте очков?</td></tr>
-<tr><td>14 М€</td><td>Шаг температуры</td><td>Достанется ли вам бонус или его заберёт следующий игрок?</td></tr>
-<tr><td>17 М€</td><td>Строительство колонии</td><td>Сколько раз туда успеют слетать?</td></tr>
-<tr><td>18 М€</td><td>Океан</td><td>Кто займёт соседнюю клетку?</td></tr>
-<tr><td>23 М€</td><td>Лес</td><td>Вырастет ли кислород? Чьи города рядом?</td></tr>
-<tr><td>25 М€</td><td>Город</td><td>Сколько лесов уже по соседству?</td></tr>
+<details id="developer-reference" class="developer-reference">
+<summary>Для разработчиков и подробных расчётов: таблицы, чек-лист и полный PDF</summary>
+<div class="developer-body">
+<p class="note">Ниже — таблицы, чек-лист и подробные разделы из прежней версии гайда. Для обучения игре этот блок не обязателен; полный PDF доступен по ссылке внизу.</p>
+
+<section id="model" data-section="model">
+<h3>Три способа оценить ход</h3>
+<p><strong>Карта.</strong> Начните с результата проекта. Сколько денег, ресурсов или очков вы получите сразу?</p>
+<p><strong>Экономика.</strong> Проверьте срок. Сколько раз вы ещё сможете использовать прибавку к производству или скидку?</p>
+<p><strong>Положение за столом.</strong> Посмотрите на соперников. Кто заберёт бонус на шкале и кому выгодно завершить игру сейчас?</p>
+<p>Допустим, у вас восемь тепла. Повышение температуры даст очко за рейтинг. Если это последний параметр, подумайте, сколько очков принесло бы вам и соперникам ещё одно поколение.</p>
+</section>
+
+<section id="minimum" data-section="minimum">
+<h3>Что проверить к третьему поколению</h3>
+<ol>
+<li>Выберите ближайшее достижение и награду, за которую способны побороться.</li>
+<li>Для каждой отложенной карты назовите условие розыгрыша и прикиньте, когда оно выполнится.</li>
+<li>Определите, к чему выгоднее стремиться — скорому финалу или ещё одному поколению.</li>
+<li>Посчитайте, сколько раз сможете потратить дополнительный доход.</li>
+<li>Сложите цену проектов в руке и сравните с ожидаемыми деньгами.</li>
+<li>Проверьте, сколько мест осталось для достижений и наград.</li>
+<li>Пересмотрите план, если драфт не поддержал сильную сторону корпорации.</li>
+<li>Посмотрите на торговые шкалы, ближайшее событие и очередность хода.</li>
+</ol>
+</section>
+
+<section id="formula" data-section="formula">
+<h3>Как сравнить два варианта</h3>
+<p>Что получу сейчас + что успею использовать потом + как изменится мой отрыв в очках − что получат соперники − от чего придётся отказаться.</p>
+<p>Например, у вас шесть растений. Размещение на клетке с двумя растениями позволяет сразу выложить лес. На соседней клетке дают титан. Если космических проектов в руке нет, ценность этого титана пока зависит от будущего добора.</p>
+<table data-table="action-costs">
+<thead><tr><th>Цена</th><th>Действие</th><th>Что проверить</th></tr></thead>
+<tbody>
+<tr><td>3 M€</td><td>Покупка проекта</td><td>Останется ли на розыгрыш?</td></tr>
+<tr><td>5 M€</td><td>Дополнительный делегат</td><td>Изменится ли влияние до события?</td></tr>
+<tr><td>8 M€</td><td>Достижение за 5 очков</td><td>Успеет ли соперник объявить его раньше?</td></tr>
+<tr><td>8, 14 или 20 M€</td><td>Финансирование награды</td><td>Кто будет первым при подсчёте очков?</td></tr>
+<tr><td>14 M€</td><td>Шаг температуры</td><td>Достанется ли вам бонус или его заберёт следующий игрок?</td></tr>
+<tr><td>17 M€</td><td>Строительство колонии</td><td>Сколько раз туда успеют слетать?</td></tr>
+<tr><td>18 M€</td><td>Океан</td><td>Кто займёт соседнюю клетку?</td></tr>
+<tr><td>23 M€</td><td>Лес</td><td>Вырастет ли кислород? Чьи города рядом?</td></tr>
+<tr><td>25 M€</td><td>Город</td><td>Сколько лесов уже по соседству?</td></tr>
+</tbody>
 </table>
-    </div>
-  </section>
+</section>
 
-  <section id="draft">
-    <h2>4. Как меняется драфт по ходу партии</h2>
-    <p>На драфте вы выбираете карту из предложенных. Решение о покупке можно принять позже, когда увидите весь набор и посчитаете деньги. Обычная цена покупки — 3 М€ за проект.</p>
-    <div class="grid">
-      <div class="mini-card">
-        <h3>Начало партии</h3>
-        <p>Ищите источник дохода и то, куда его потратите. Третья ступень производства энергии особенно полезна, когда есть куда летать.</p>
-      </div>
-      <div class="mini-card">
-        <h3>Середина</h3>
-        <p>Проверьте, какое достижение ещё доступно. Посмотрите, какая карта одновременно помогает его объявить и решает задачу на поле.</p>
-      </div>
-      <div class="mini-card">
-        <h3>Последние поколения</h3>
-        <p>Посчитайте очки от каждого доступного проекта. Для карт с действиями отдельно проверьте, успеете ли воспользоваться ими повторно.</p>
-      </div>
-    </div>
+<section id="draft" data-section="draft">
+<h3>Как меняется драфт по ходу партии</h3>
+<p>На драфте вы выбираете карту из предложенных. Решение о покупке можно принять позже, когда увидите весь набор и посчитаете деньги. Обычная цена покупки — 3 M€ за проект.</p>
+<p><strong>Начало партии.</strong> Ищите источник дохода и то, куда его потратите. Третья ступень производства энергии особенно полезна, когда есть куда летать.</p>
+<p><strong>Середина.</strong> Проверьте, какое достижение ещё доступно. Посмотрите, какая карта одновременно помогает его объявить и решает задачу на поле.</p>
+<p><strong>Последние поколения.</strong> Посчитайте очки от каждого доступного проекта. Для карт с действиями отдельно проверьте, успеете ли воспользоваться ими повторно.</p>
+<p><strong>Перед покупкой карты:</strong> в каком поколении я сыграю эту карту? Чем я её оплачу? Какого ресурса мне сейчас не хватает? Сколько раз сработает эффект? Что придётся отложить из-за покупки? Какая карта достанется соседу?</p>
+</section>
 
-    <h3>Перед покупкой карты</h3>
-    <ul>
-      <li>В каком поколении я сыграю эту карту?</li>
-      <li>Чем я её оплачу?</li>
-      <li>Какого ресурса мне сейчас не хватает?</li>
-      <li>Сколько раз сработает эффект?</li>
-      <li>Что придётся отложить из-за покупки?</li>
-      <li>Какая карта достанется соседу?</li>
-    </ul>
-  </section>
-
-  <section id="synergy">
-    <h2>5. Что даёт метка</h2>
-    <p>Для каждой метки назовите конкретное применение. Если она открывает проект уже в этом поколении, сравните цену обеих карт с доступными очками.</p>
-    <div class="table-wrap">
-      <table>
-<tr><th>Метка</th><th>Когда помогает</th><th>Что может помешать</th></tr>
+<section id="synergy" data-section="synergy">
+<h3>Что даёт метка</h3>
+<p>Для каждой метки назовите конкретное применение. Если она открывает проект уже в этом поколении, сравните цену обеих карт с доступными очками.</p>
+<table data-table="tag-synergy">
+<thead><tr><th>Метка</th><th>Когда помогает</th><th>Что может помешать</th></tr></thead>
+<tbody>
 <tr><td>Земля</td><td>«Пойнт Луна» даст карту, «Офис на Земле» — скидку.</td><td>Расходы на получение метки превосходят выгоду.</td></tr>
 <tr><td>Наука</td><td>Выполняет требование или запускает эффект «Марсианского университета».</td><td>Нужный проект пока только в колоде.</td></tr>
 <tr><td>Космос</td><td>Позволяет потратить запас титана.</td><td>После скидок платёж и так невелик.</td></tr>
 <tr><td>Строительство</td><td>Можно расплатиться сталью или приблизиться к достижению.</td><td>Вы тратите последние деньги на стройку, лишь бы использовать сталь.</td></tr>
 <tr><td>Растения, микробы и животные</td><td>Приносят ресурсы на карты или приближают озеленение.</td><td>До следующего очка всё равно не хватит одного ресурса.</td></tr>
 <tr><td>Энергия</td><td>Помогает выполнить требование проекта.</td><td>Сама метка ещё не даёт энергии для торговли.</td></tr>
+</tbody>
 </table>
-    </div>
-  </section>
+</section>
 
-  <section id="winning">
-    <h2>6. Где искать очки</h2>
-    <div class="grid">
-      <div class="mini-card">
-        <h3>Достижения и награды</h3>
-        <p>Прежде чем тратить 8 М€ на проект, проверьте, не можете ли вы за ту же сумму объявить достижение и получить пять очков.</p>
-      </div>
-      <div class="mini-card">
-        <h3>Карты и скидки</h3>
-        <p>При хорошем доборе чаще всего не хватает денег на розыгрыш. Отберите проекты, которые принесут больше всего очков при доступном бюджете.</p>
-      </div>
-      <div class="mini-card">
-        <h3>Поле и рейтинг</h3>
-        <p>На шкалах ищите двойную выгоду. Озеленение может дать и лес возле города, и шаг температуры за рост кислорода.</p>
-      </div>
-      <div class="mini-card">
-        <h3>Последнее поколение</h3>
-        <p>Сравните, сколько очков каждый игрок сможет купить после следующего производства.</p>
-      </div>
-      <div class="mini-card">
-        <h3>Колонии</h3>
-        <p>До рейса решите, на какую карту положите животных или где разместите лес за полученные растения.</p>
-      </div>
-      <div class="mini-card">
-        <h3>«Кризис»</h3>
-        <p>Платите за делегата, если он изменит результат события, откроет проект или поможет сменить правительство.</p>
-      </div>
-    </div>
-  </section>
+<section id="winning" data-section="winning">
+<h3>Где искать очки</h3>
+<p><strong>Достижения и награды.</strong> Прежде чем тратить 8 M€ на проект, проверьте, не можете ли вы за ту же сумму объявить достижение и получить пять очков.</p>
+<p><strong>Карты и скидки.</strong> При хорошем доборе чаще всего не хватает денег на розыгрыш. Отберите проекты, которые принесут больше всего очков при доступном бюджете.</p>
+<p><strong>Поле и рейтинг.</strong> На шкалах ищите двойную выгоду. Озеленение может дать и лес возле города, и шаг температуры за рост кислорода.</p>
+<p><strong>Последнее поколение.</strong> Сравните, сколько очков каждый игрок сможет купить после следующего производства.</p>
+<p><strong>Колонии.</strong> До рейса решите, на какую карту положите животных или где разместите лес за полученные растения.</p>
+<p><strong>«Кризис».</strong> Платите за делегата, если он изменит результат события, откроет проект или поможет сменить правительство.</p>
+</section>
 
-  <section id="traps">
-    <h2>7. Планы, которые пора пересмотреть</h2>
-    <div class="table-wrap">
-      <table>
-<tr><th>План</th><th>Чем рискуете</th><th>Что проверить</th></tr>
+<section id="traps" data-section="traps">
+<h3>Планы, которые пора пересмотреть</h3>
+<table data-table="traps">
+<thead><tr><th>План</th><th>Чем рискуете</th><th>Что проверить</th></tr></thead>
+<tbody>
 <tr><td>Сначала разовью производство</td><td>Другие игроки объявят три достижения.</td><td>Хватит ли одного хода, чтобы занять место?</td></tr>
 <tr><td>Подниму последний параметр</td><td>Вы завершите партию при небольшом отставании.</td><td>Можете ли вы отыграться за следующее поколение?</td></tr>
 <tr><td>Продолжу играть по способности корпорации</td><td>Нужные проекты перестали приходить.</td><td>Какие карты уже есть в руке?</td></tr>
 <tr><td>Продвинусь по шкале</td><td>Личную награду заберёт следующий игрок.</td><td>Сколько шагов можно сделать за свой ход?</td></tr>
 <tr><td>Куплю ещё одну карту</td><td>На розыгрыш лучших проектов не останется денег.</td><td>Сколько стоит вся намеченная серия?</td></tr>
+</tbody>
 </table>
-    </div>
-  </section>
+</section>
 
-  <section id="checklist">
-    <h2>8. Перед важным ходом</h2>
-    <ol class="checklist">
-      <li>Кто впереди по видимым очкам?</li>
-      <li>Кто больше выиграет от следующего производства?</li>
-      <li>Может ли соперник завершить игру в этом поколении?</li>
-      <li>Сколько шагов осталось до конца на каждой шкале?</li>
-      <li>Какие очки я могу получить дешевле всего?</li>
-      <li>Могу ли я объявить достижение или защитить награду?</li>
-      <li>От чего я откажусь, если потрачу деньги сейчас?</li>
-      <li>Приблизит ли выбранный ход конец игры?</li>
-      <li>Кому это выгодно?</li>
-    </ol>
-  </section>
+<section id="checklist" data-section="checklist">
+<h3>Перед важным ходом</h3>
+<ol>
+<li>Кто впереди по видимым очкам?</li>
+<li>Кто больше выиграет от следующего производства?</li>
+<li>Может ли соперник завершить игру в этом поколении?</li>
+<li>Сколько шагов осталось до конца на каждой шкале?</li>
+<li>Какие очки я могу получить дешевле всего?</li>
+<li>Могу ли я объявить достижение или защитить награду?</li>
+<li>От чего я откажусь, если потрачу деньги сейчас?</li>
+<li>Приблизит ли выбранный ход конец игры?</li>
+<li>Кому это выгодно?</li>
+</ol>
+</section>
 
-  <section id="questions">
-    <h2>9. Как проверить первое впечатление</h2>
-    <div class="table-wrap">
-      <table>
-<tr><th>Первое впечатление</th><th>Проверочный вопрос</th></tr>
+<section id="questions" data-section="questions">
+<h3>Как проверить первое впечатление</h3>
+<table data-table="questions">
+<thead><tr><th>Первое впечатление</th><th>Проверочный вопрос</th></tr></thead>
+<tbody>
 <tr><td>Карта сильная</td><td>Какой ход она заменит?</td></tr>
 <tr><td>Это же производство</td><td>Сколько раз я потрачу доход?</td></tr>
 <tr><td>Рейтинг всегда полезен</td><td>Кому выгодно приблизить конец игры?</td></tr>
 <tr><td>Сыграю позже</td><td>Что должно измениться для розыгрыша?</td></tr>
 <tr><td>У меня много карт</td><td>Сколько из них я успею оплатить?</td></tr>
 <tr><td>Город окупится</td><td>Сколько лесов рядом уже есть?</td></tr>
-<tr><td>Рано платить за награду</td><td>Смогу ли я заплатить 14 или 20 М€ вместо 8?</td></tr>
+<tr><td>Рано платить за награду</td><td>Смогу ли я заплатить 14 или 20 M€ вместо 8?</td></tr>
 <tr><td>Заберу у соперника</td><td>Сколько очков при этом потеряю сам?</td></tr>
 <tr><td>Пора завершать</td><td>Кто выиграет, если это последнее поколение?</td></tr>
+</tbody>
 </table>
-    </div>
-  </section>
+</section>
 
-  <section id="short">
-    <h2>10. Короткая памятка для стола</h2>
-    <ul>
-      <li>Отстаёте и ждёте больше очков от следующего поколения? Оставьте последний параметр открытым, если это возможно.</li>
-      <li>Лидируете, а соперник подготовил дорогие проекты? Проверьте, можете ли завершить игру.</li>
-      <li>Перед покупкой карты назовите ход, на котором она пригодится.</li>
-      <li>Для позднего производства найдите конкретный расход.</li>
-      <li>Перед тратой последних 8 М€ проверьте достижения.</li>
-      <li>Перед оплатой награды посмотрите, кто ещё способен выйти в лидеры.</li>
-      <li>До отправки флота выберите применение грузу.</li>
-      <li>Сравните выбранный ход хотя бы с одним другим вариантом.</li>
-    </ul>
-  </section>
+<section id="short" data-section="short">
+<h3>Короткая памятка для стола</h3>
+<ul>
+<li>Отстаёте и ждёте больше очков от следующего поколения? Оставьте последний параметр открытым, если это возможно.</li>
+<li>Лидируете, а соперник подготовил дорогие проекты? Проверьте, можете ли завершить игру.</li>
+<li>Перед покупкой карты назовите ход, на котором она пригодится.</li>
+<li>Для позднего производства найдите конкретный расход.</li>
+<li>Перед тратой последних 8 M€ проверьте достижения.</li>
+<li>Перед оплатой награды посмотрите, кто ещё способен выйти в лидеры.</li>
+<li>До отправки флота выберите применение грузу.</li>
+<li>Сравните выбранный ход хотя бы с одним другим вариантом.</li>
+</ul>
+</section>
 
-  <section id="full">
-    <h2>Полный документ</h2>
-    <div class="panel">
-      <p>В полном документе есть дополнительные таблицы по драфту, сочетаниям карт и колониям, а также вопросы для разбора сыгранной партии.</p>
-      <div class="kpi-row"><span class="kpi">Пособие в формате PDF</span><span class="kpi">Игра втроём и вчетвером</span></div>
-      <p><a class="button primary" href="reports/tm_meta_vk_doc_our_setups_2026-06-01.pdf">Открыть полный PDF</a></p>
-    </div>
-  </section>
+<section id="full" data-section="full">
+<h3>Полный документ</h3>
+<p>В полном документе есть дополнительные таблицы по драфту, сочетаниям карт и колониям, а также вопросы для разбора сыгранной партии.</p>
+<p><a href="reports/tm_meta_vk_doc_our_setups_2026-06-01.pdf">Открыть полный PDF</a></p>
+</section>
+</div>
+</details>
 
-  <div class="footer">
-    <p>Здесь изложены основные приёмы из пособия «Правильное мышление в „Покорении Марса“».</p>
-    <p><a href="wiki/index.html#guides">К справочнику</a> · <a href="index.html">К рейтингу карт</a></p>
-  </div>
+<section id="next" data-section="next">
+<h2>Что дальше</h2>
+<p>Перед важным ходом сравните хотя бы два варианта и проверьте, кому выгоден ваш выбор. Если сомневаетесь в базовых решениях — вернитесь к стратегии или разбору хода.</p>
+<div class="links">
+<a href="reports/tm_meta_vk_doc_our_setups_2026-06-01.pdf">Скачать полный PDF</a>
+<a href="strategy-guide.html">Базовая стратегия</a>
+<a href="turn-scoring-guide.html">Скоринг текущего хода</a>
+<a href="wiki/index.html#guides">Все руководства</a>
+<a href="index.html">← К рейтингу карт</a>
+</div>
+</section>
+
+<footer>
+<p>Гайд для новичка. Таблицы, чек-лист и полный PDF — в сворачиваемом блоке «Для разработчиков и подробных расчётов».</p>
+</footer>
+
 </div>
 </body>
 </html>
