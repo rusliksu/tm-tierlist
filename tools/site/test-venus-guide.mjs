@@ -38,7 +38,7 @@ assert.ok(details.includes('<summary>Для разработчиков и под
 for (const id of ['mechanics', 'floaters', 'corps', 'cards', 'strategy', 'wgt', 'trap', 'mistakes']) {
   assert.ok(guide.includes('id="' + id + '"'), 'legacy anchor must be preserved: ' + id);
 }
-for (const fact of ['8%', '16%', '30%', '15 M€', '14 M€', '12%', '50 M€', '47 M€', '42 M€', '48 M€', '18%', '3 M€', '21 M€', '2 M€', '4 M€', '«Дирижабли»', '«Карта ветров»', '«Птицы в стратосфере»', '«Утренняя звезда»', '«Афродита»', '«Селестик»', '«Штормкрафт»', '«Президент Венеры»', '«Венерианская станция»', '«Животные на Венере»', '«Операция по очистке»', '«Очистка воздуха Титана»', '«Вращательных ударов»']) {
+for (const fact of ['8%', '16%', '30%', '15 M€', '14 M€', '12%', '50 M€', '47 M€', '42 M€', '48 M€', '18%', '3 M€', '21 M€', '2 M€', '4 M€', '«Dirigibles»', '«Aerial Mappers»', '«Stratospheric Birds»', '«Morning Star Inc.»', '«Aphrodite»', '«Celestic»', '«Stormcraft Incorporated»', '«Venus Governor»', '«Venus Waystation»', '«Venusian Animals»', '«Air-Scrapping Expedition»', '«Titan Air-scrapping»', '«Rotator Impacts»']) {
   assert.ok(guide.includes(fact), 'venus fact missing: ' + fact);
 }
 console.log('Venus guide checks: OK');

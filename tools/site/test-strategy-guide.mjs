@@ -40,7 +40,7 @@ assert.equal((details.match(/data-table="production"[^]*?<\/table>/)?.[0].match(
 for (const id of ['draft', 'milestones', 'standard', 'engine', 'cards', 'scoring', 'multipliers', 'combos', 'gamelength', 'mistakes', 'colonies', 'tiles']) {
   assert.ok(guide.includes('id="' + id + '"'), 'legacy anchor must be preserved: ' + id);
 }
-for (const fact of ['Спонсоры', '6 M€', 'Офис на Земле', '3 M€', 'Садовод', '8 M€', '23 M€', '31 M€', 'девять океанов', '14% кислорода']) {
+for (const fact of ['Sponsors', '6 M€', 'Earth Office', '3 M€', 'Садовод', '8 M€', '23 M€', '31 M€', 'девять океанов', '14% кислорода']) {
   assert.ok(guide.includes(fact), 'strategy guide fact missing: ' + fact);
 }
 console.log('Strategy guide checks: OK');
