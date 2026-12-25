@@ -1,16 +1,16 @@
 {
   "sourceRepo": "rusliksu/tm-advisor",
-  "sourceCommit": "f38b33ae7bb085bc3d0bae683f546e8d6d6e2eea",
+  "sourceCommit": "b8dfd40efe9c3c05bfbbdf4a1a4ffa9ef91abd31",
   "inputs": {
-    "data/evaluations.json": "2290366be8e3a456cf5d651b60b814f3ab4d4f34d38f60cc23b0633bb7b1cd66",
-    "data/card_index.json": "58eb77f49b0842ee2762423c117cf7dd4e6d7a1975fc9f1afb8ecc129ecaa716",
+    "data/evaluations.json": "b332d17944bede01f5ac748f7d3a9f7af1f10019be695919a347ed67b56e8656",
+    "data/card_index.json": "6dbfdc3b0e1b8b384e9ade76c37a0500b20d2eb1aec5aa2dc9cfb2dc2c8c1b0b",
     "data/ceo_cards.json": "90ade6336544f50ec6496abd96ed18acec70c903708462716896fe9d145fb5f8",
-    "data/card_names_ru.json": "15048016a926dfedd6d2b8980e4ac348237a327e76f77e93447ac4187140fcc9",
+    "data/card_names_ru.json": "65976565da4a3dc85cbbedec96fe4a50119f406ff1340a73e2d26ca561eea30a",
     "data/image_mapping.json": "f58a3e85423c11b849c6f742eb82ce63dee4e511ba16cd5acba63b7afdcf744e",
-    "scripts/generate_visual_tierlist.py": "4d1a88719ba349c741b2a9afab9ec86a534bdea828286c3d53ea7d4c87c18205",
+    "scripts/generate_visual_tierlist.py": "69d3f13507a56dd41fd7830501bc29e3d85a6370450e63a4798a7d5387095a00",
     "tools/site/wiki/card-index.js": "a4014883ba0286294f0692063f2cc18f89a02d444c18deca4496537e9e0e3018"
   },
-  "evaluationsSha256": "2290366be8e3a456cf5d651b60b814f3ab4d4f34d38f60cc23b0633bb7b1cd66",
+  "evaluationsSha256": "b332d17944bede01f5ac748f7d3a9f7af1f10019be695919a347ed67b56e8656",
   "sourceSiteCommit": "e2e76bc40433d557c32b35121e744cc970e0ea23",
   "preservedWikiEvidence": {
     "Quantum Extractor": {
@@ -196,16 +196,16 @@
   },
   "categories": {
     "all": {
-      "count": 1351,
-      "scoreTierSha256": "bcb66f378976d68fb0216782fe19f932455f50cf031574c0a3fca4a308594ca4"
+      "count": 1367,
+      "scoreTierSha256": "5dd10bab67f42d268daafc01705d9f040ceb9be3b8ffd97b4409b46069e3fc49"
     },
     "corporations": {
-      "count": 117,
-      "scoreTierSha256": "d1d406080c1e7e20a343817a5fe8ee4a517bb6ef15b2b512bcd1daaad180cb49"
+      "count": 122,
+      "scoreTierSha256": "721f7a0ad55d4ed0772c45e44e7b28a68a01fb5f4e899d91fcca1954863a9456"
     },
     "preludes": {
-      "count": 126,
-      "scoreTierSha256": "e7ad5132a51656eaf794b3d7ab5b801a7a63e019ffe7d8f77dd5bec95565a764"
+      "count": 137,
+      "scoreTierSha256": "7cfc6b690125b0b6e04619864b060403cf9798b9c9761cb4c773ec274b0187f7"
     },
     "projects": {
       "count": 1071,

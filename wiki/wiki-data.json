@@ -83,8 +83,8 @@
     },
     {
       "path": "data/evaluations.json",
-      "bytes": 2957769,
-      "modified": "sha256:2290366be8e3a456",
+      "bytes": 2985326,
+      "modified": "sha256:b332d17944bede01",
       "publicSafe": true
     },
     {
@@ -1418,6 +1418,27 @@
         "Teractor",
         "Space Hotels",
         "Robinson Industries"
+      ]
+    },
+    "Allied Research": {
+      "name": "Allied Research",
+      "score": 72,
+      "tier": "B",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Совместные исследования",
+      "notesRu": {
+        "economy": "Метки Земли и науки. Сбросьте всю руку, получите по 1 М€ за карту и возьмите 4 карты.",
+        "reasoning": "С пустой рукой вы просто берёте четыре карты. Если на руке остались ценные проекты, сначала сыграйте их.",
+        "when_to_pick": "Берите под научные требования или метку Земли, особенно если стартовые проекты слабы."
+      },
+      "relatedCards": [
+        "Olympus Conference",
+        "AI Central",
+        "Mass Converter"
       ]
     },
     "Ambient": {
@@ -3242,6 +3263,27 @@
         "Protected Habitats"
       ]
     },
+    "Botanical Harvest": {
+      "name": "Botanical Harvest",
+      "score": 73,
+      "tier": "B",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Ботанический урожай",
+      "notesRu": {
+        "economy": "Шаг кислорода даёт 1 TR. Ещё вы получаете 5 растений и +1 к их производству. Общая ценность около 25 М€.",
+        "reasoning": "До первого леса обычно не хватает всего трёх растений. Метка растений и рост кислорода помогут выполнить требования проектов.",
+        "when_to_pick": "Берите, если сможете быстро собрать растения на лес или открыть проект с требованием по кислороду."
+      },
+      "relatedCards": [
+        "EcoLine",
+        "Ecology Experts",
+        "Albedo Plants"
+      ]
+    },
     "Breathing Filters": {
       "name": "Breathing Filters",
       "score": 61,
@@ -4368,6 +4410,27 @@
       "relatedCards": [
         "Productive Outpost",
         "Corridors of Power"
+      ]
+    },
+    "Colonial One": {
+      "name": "Colonial One",
+      "score": 70,
+      "tier": "B",
+      "type": "corporation",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Colonial One",
+      "notesRu": {
+        "economy": "35 М€, дополнительный торговый флот, три истребителя и две космические метки.",
+        "reasoning": "Действием можно сдвинуть маркер колонии на шаг в любую сторону или потратить истребитель на бесплатную торговлю. При скромном бюджете особенно важна выгода первых рейсов.",
+        "when_to_pick": "Берите, если есть прибыльные колонии и вы сможете задействовать второй флот."
+      },
+      "relatedCards": [
+        "Rim Freighters",
+        "Sky Docks",
+        "Space Port"
       ]
     },
     "Colonial Representation": {
@@ -7158,6 +7221,27 @@
         "Meat Industry"
       ]
     },
+    "Ecology Lake": {
+      "name": "Ecology Lake",
+      "score": 71,
+      "tier": "B",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Экологическое озеро",
+      "notesRu": {
+        "economy": "Океан с бонусом размещения, 5 растений и метка растений. Вместе около 21–22 М€.",
+        "reasoning": "Бонус клетки может сразу приблизить первый лес. Дальше придётся искать другие источники растений.",
+        "when_to_pick": "Берите при выгодном месте для океана или под проекты с требованием по меткам растений."
+      },
+      "relatedCards": [
+        "EcoLine",
+        "Tharsis Republic",
+        "Arctic Algae"
+      ]
+    },
     "Ecology Research": {
       "name": "Ecology Research",
       "score": 67,
@@ -7412,6 +7496,27 @@
         "when_to_pick": "При правлении партии энергетиков или двух своих делегатах там и срочном расходе энергии."
       },
       "relatedCards": []
+    },
+    "Energy Beam": {
+      "name": "Energy Beam",
+      "score": 60,
+      "tier": "C",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Энергетический луч",
+      "notesRu": {
+        "economy": "Производство М€ падает на 1, производство энергии и тепла растёт на 2 каждое. На карте одна метка энергии.",
+        "reasoning": "Энергия пригодится для действий и торговли, тепло ускорит рост температуры. Потеря дохода особенно заметна в первых поколениях.",
+        "when_to_pick": "Берите под ранние расходы энергии, если оставшегося дохода хватит на проекты."
+      },
+      "relatedCards": [
+        "Helion",
+        "PhoboLog",
+        "Advanced Alloys"
+      ]
     },
     "Energy Harvest": {
       "name": "Energy Harvest",
@@ -9044,6 +9149,27 @@
         "Quantum Extractor"
       ]
     },
+    "Gambling House": {
+      "name": "Gambling House",
+      "score": 86,
+      "tier": "A",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Игорный дом",
+      "notesRu": {
+        "economy": "Разыграйте случайную прелюдию из колоды и получите 5 М€. Обычная прелюдия даёт около 20–25 М€ ценности.",
+        "reasoning": "Дополнительные деньги полезны почти всегда. Заранее узнать эффект вытянутой прелюдии нельзя, поэтому она может не подойти к стартовой руке.",
+        "when_to_pick": "Берите, если первый ход не зависит от конкретной метки или производства."
+      },
+      "relatedCards": [
+        "High Circles",
+        "Experimental Forest",
+        "Research Network"
+      ]
+    },
     "Gambling Problem": {
       "name": "Gambling Problem",
       "score": 64,
@@ -9368,6 +9494,27 @@
         "Physics Complex",
         "Steelworks",
         "Power Infrastructure"
+      ]
+    },
+    "Geothermal Vent": {
+      "name": "Geothermal Vent",
+      "score": 65,
+      "tier": "C",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Геотермальный источник",
+      "notesRu": {
+        "economy": "Два шага температуры дают 2 TR (около 14–15 М€). Ещё около 8 М€ стоит прибавка 2 к производству тепла.",
+        "reasoning": "Ранний рост температуры открывает проекты и может принести бонус шкалы. У карты нет меток, а тепло требует времени для накопления.",
+        "when_to_pick": "Берите под температурные требования и проекты, расходующие тепло."
+      },
+      "relatedCards": [
+        "Helion",
+        "Soletta",
+        "Tharsis Republic"
       ]
     },
     "GHG Factories": {
@@ -10008,6 +10155,27 @@
         "Jenson-Boyle & Co",
         "Racketeering",
         "Gas Trust"
+      ]
+    },
+    "Groundwater Mohole": {
+      "name": "Groundwater Mohole",
+      "score": 72,
+      "tier": "B",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Подземный Мохол",
+      "notesRu": {
+        "economy": "Океан на клетке с бонусом стали, +1 к производству стали, 3 тепла и строительная метка. Вместе около 22–24 М€.",
+        "reasoning": "Сталь с клетки можно сразу потратить на постройки. Выбор места ограничен, и другой игрок может занять нужную клетку.",
+        "when_to_pick": "Берите, когда доступна подходящая клетка и на руке есть строительные проекты."
+      },
+      "relatedCards": [
+        "Mining Guild",
+        "Advanced Alloys",
+        "Space Elevator"
       ]
     },
     "Guerilla Ecologists": {
@@ -10784,6 +10952,27 @@
         "The Darkside of The Moon Syndicate",
         "The Grand Luna Capital Group",
         "Luna Mining Hub"
+      ]
+    },
+    "Hotsprings": {
+      "name": "Hotsprings",
+      "score": 66,
+      "tier": "C",
+      "type": "corporation",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Горячие источники",
+      "notesRu": {
+        "economy": "48 М€ и 5 тепла. Если за поколение производство тепла выросло на один шаг, действием поднимите производство М€ на 1, если больше — на 2.",
+        "reasoning": "Стартовый запас тепла помогает поднять температуру. Для роста дохода нужно повышать именно производство тепла.",
+        "when_to_pick": "Берите с проектами, которые повысят производство тепла на ранних этапах партии."
+      },
+      "relatedCards": [
+        "Helion",
+        "Tharsis Republic",
+        "Energy Tapping"
       ]
     },
     "House Printing": {
@@ -14318,6 +14507,27 @@
         "Global Energy Infrastructure"
       ]
     },
+    "Marabout Shiritori": {
+      "name": "Marabout Shiritori",
+      "score": 66,
+      "tier": "C",
+      "type": "corporation",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Марубут Сиритори",
+      "notesRu": {
+        "economy": "35 М€. Скидка 3 М€ на проект, если у него есть общая метка с последним проектом, который вы сыграли в этом поколении.",
+        "reasoning": "Порядок розыгрыша важен. Проект с двумя метками может связать две группы карт в цепочку скидок. В начале нового поколения цепочка обнуляется.",
+        "when_to_pick": "Берите, если уже на старте можете сыграть подряд несколько проектов с общими метками."
+      },
+      "relatedCards": [
+        "Media Group",
+        "Point Luna",
+        "Teractor"
+      ]
+    },
     "Mare Imbrium Mine": {
       "name": "Mare Imbrium Mine",
       "score": 81,
@@ -15773,6 +15983,27 @@
         "Community Services",
         "GHG Factories",
         "Caretaker Contract"
+      ]
+    },
+    "Microalgae": {
+      "name": "Microalgae",
+      "score": 75,
+      "tier": "B",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Микроводоросли",
+      "notesRu": {
+        "economy": "Океан, +1 к производству растений, 2 растения и метка микробов. Суммарно около 24–25 М€.",
+        "reasoning": "Океан сразу даёт TR и бонус клетки. Производство растений приближает первый лес, а метка микробов помогает выполнить требования карт.",
+        "when_to_pick": "Берите почти всегда, особенно если есть удачная клетка океана или проекты с микробами."
+      },
+      "relatedCards": [
+        "EcoLine",
+        "Splice",
+        "Ecology Experts"
       ]
     },
     "Microbe Coltures": {
@@ -19935,6 +20166,27 @@
         "Cryo-Sleep"
       ]
     },
+    "Project 10": {
+      "name": "Project 10",
+      "score": 82,
+      "tier": "A",
+      "type": "corporation",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Проект 10",
+      "notesRu": {
+        "economy": "45 М€ и все 10 стартовых проектов бесплатно. При обычной цене покупки это экономия до 30 М€.",
+        "reasoning": "В первом поколении весь бюджет можно потратить на розыгрыш проектов. Реальная экономия зависит от того, сколько карт вы бы купили. Постоянной способности у корпорации нет.",
+        "when_to_pick": "Берите, если в стартовой десятке много полезных карт и есть во что сразу вложить деньги."
+      },
+      "relatedCards": [
+        "Point Luna",
+        "Valley Trust",
+        "Inventrix"
+      ]
+    },
     "Project Eden": {
       "name": "Project Eden",
       "score": 90,
@@ -22715,6 +22967,27 @@
         "Mining Colony"
       ]
     },
+    "Solar Batteries": {
+      "name": "Solar Batteries",
+      "score": 67,
+      "tier": "C",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Солнечные батареи",
+      "notesRu": {
+        "economy": "Шаг температуры, +1 к производству энергии и 7 М€. Общая ценность около 21 М€.",
+        "reasoning": "Температура сразу даёт TR. Деньги доступны в первом поколении, а энергию вы получите в фазе производства.",
+        "when_to_pick": "Берите, если не хватает денег на первый проект или энергия нужна со следующего поколения."
+      },
+      "relatedCards": [
+        "Tharsis Republic",
+        "Helion",
+        "PhoboLog"
+      ]
+    },
     "Solar Farm": {
       "name": "Solar Farm",
       "score": 66,
@@ -24930,6 +25203,27 @@
         "Luna Political Institute"
       ]
     },
+    "Tempest Inc": {
+      "name": "Tempest Inc",
+      "score": 74,
+      "tier": "B",
+      "type": "corporation",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Tempest Inc",
+      "notesRu": {
+        "economy": "28 М€ и метка науки. Первым действием поднимите кислород на два шага и получите 2 TR.",
+        "reasoning": "Действием можно добавить на карту поплавок или потратить его на шаг доступного глобального параметра. Без других источников поплавков один шаг занимает два поколения.",
+        "when_to_pick": "Берите в долгой партии, если можете начать с небольшим бюджетом и использовать метку науки."
+      },
+      "relatedCards": [
+        "EcoLine",
+        "Tharsis Republic",
+        "Helion"
+      ]
+    },
     "Temple of Gaia at Elysium": {
       "name": "Temple of Gaia at Elysium",
       "score": 56,
@@ -25072,6 +25366,27 @@
         "Io Mining Industries",
         "Ganymede Colony",
         "Jupiter Floating Station"
+      ]
+    },
+    "Terraforming Mission": {
+      "name": "Terraforming Mission",
+      "score": 48,
+      "tier": "D",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Миссия терраформирования",
+      "notesRu": {
+        "economy": "За 12 М€ вы ставите океан и получаете 8 растений и 8 тепла. Чистая ценность около 16–19 М€.",
+        "reasoning": "Обычно ресурсов хватает на лес и шаг температуры. Платёж в начале партии может отложить важные проекты, а меток прелюдия не даёт.",
+        "when_to_pick": "Берите при хорошем бонусе океана, если после выплаты 12 М€ останутся деньги на первый ход."
+      },
+      "relatedCards": [
+        "EcoLine",
+        "Helion",
+        "Tharsis Republic"
       ]
     },
     "Terraforming Office": {
@@ -25791,6 +26106,27 @@
       "relatedCards": [
         "Space Port Colony",
         "Rim Freighters"
+      ]
+    },
+    "Trade Infrastructure": {
+      "name": "Trade Infrastructure",
+      "score": 64,
+      "tier": "C",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Торговая инфраструктура",
+      "notesRu": {
+        "economy": "Дополнительный торговый флот, 3 энергии и +1 к производству энергии.",
+        "reasoning": "Первый рейс можно оплатить сразу. Для второго понадобится ещё один источник оплаты и выгодная свободная колония.",
+        "when_to_pick": "Берите, если планируете торговать с первого поколения и сможете использовать оба флота."
+      },
+      "relatedCards": [
+        "Rim Freighters",
+        "Sky Docks",
+        "Trading Colony"
       ]
     },
     "Trading Colony": {
@@ -28158,12 +28494,12 @@
     }
   },
   "evaluationStats": {
-    "cards": 1351,
+    "cards": 1367,
     "tierCounts": {
-      "A": 105,
-      "B": 354,
-      "C": 635,
-      "D": 241,
+      "A": 107,
+      "B": 361,
+      "C": 641,
+      "D": 242,
       "F": 6,
       "S": 10
     },
@@ -28171,15 +28507,15 @@
       "active": 90,
       "automated": 121,
       "ceo": 37,
-      "corporation": 117,
+      "corporation": 122,
       "event": 61,
-      "prelude": 126,
+      "prelude": 137,
       "project": 799
     },
     "timingProfileCards": 152,
-    "defaultPlaylineCards": 1351,
+    "defaultPlaylineCards": 1367,
     "cotdLinkedCards": 501,
-    "synergyRows": 1084
+    "synergyRows": 1100
   },
   "reportStats": {
     "totalReports": 67,
@@ -43435,8 +43771,8 @@
         {
           "path": "data/evaluations.json",
           "exists": true,
-          "bytes": 2957769,
-          "modified": "sha256:2290366be8e3a456",
+          "bytes": 2985326,
+          "modified": "sha256:b332d17944bede01",
           "publicSafe": true
         },
         {
@@ -43835,5 +44171,5 @@
     "privacyMode": "public-safe metadata only",
     "note": "This file is generated from canonical data, report metadata, npm scripts, and source metadata. Runtime logs and private game data are intentionally not embedded."
   },
-  "ratingsCommit": "f38b33ae7bb085bc3d0bae683f546e8d6d6e2eea"
+  "ratingsCommit": "b8dfd40efe9c3c05bfbbdf4a1a4ffa9ef91abd31"
 }
