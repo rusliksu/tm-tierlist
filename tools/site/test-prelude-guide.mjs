@@ -36,7 +36,8 @@ for (const label of ['Слабо', 'Нормально', 'Сильно']) {
 assert.ok(beginner.includes('data-glossary'), 'glossary must be in beginner part');
 assert.ok(details.includes('<summary>Справочник · рейтинг прелюдий и разборы</summary>'), 'reference summary missing');
 assert.ok(details.includes('data-ratings="preludes"'), 'ratings table must live in developer details');
-assert.equal((details.match(/<tr data-card=/g) || []).length, 126, 'ratings table must keep all prelude rows');
+const preludeCount = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps/tm-site/tierlist-ratings-manifest.json'), 'utf8')).categories.preludes.count;
+assert.equal((details.match(/<tr data-card=/g) || []).length, preludeCount, 'ratings table must keep all prelude rows');
 assert.ok(details.includes('guide-ratings.js'), 'ratings updater script must stay connected');
 for (const id of ['mechanics', 'tierlist', 'synergies', 'draft', 'mistakes']) {
   assert.ok(guide.includes('id="' + id + '"'), 'legacy anchor must be preserved: ' + id);
@@ -44,4 +45,4 @@ for (const id of ['mechanics', 'tierlist', 'synergies', 'draft', 'mistakes']) {
 for (const fact of ['21 M€', '30 M€', '42 M€', 'Проект Эдем', 'Биолаборатория', 'Пойнт Луна', 'Подконтрольный банк', 'ФобоЛог', 'Поставка снабжения', 'ЭкоЛайн', 'Экспериментальный лес', 'Посейдон', 'Ранняя колонизация']) {
   assert.ok(guide.includes(fact), 'prelude guide fact missing: ' + fact);
 }
-console.log('Prelude guide checks: OK (126 preludes)');
+console.log('Prelude guide checks: OK (' + preludeCount + ' preludes)');
