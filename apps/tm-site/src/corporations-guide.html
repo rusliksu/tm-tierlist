@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="sentry-client.js" defer></script>
+<title>Корпорации — Покорение Марса</title>
+<meta name="description" content="Понятный гайд по корпорациям в Покорении Марса: какие бывают корпорации, 7 правил выбора с примерами, шкала и словарь.">
+<link rel="stylesheet" href="field-guide.css">
+<style>
+* { box-sizing: border-box; }
+.guide-page { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; }
+.guide-page .container { max-width: 1060px; }
+section { background: #16213e; border: 1px solid #0f3460; border-radius: 10px; padding: 22px; margin: 18px 0; }
+h2 { margin: 0 0 12px; color: #ffb47c; font-size: 25px; line-height: 1.25; }
+h3 { margin: 0 0 8px; color: #fff; font-size: 18px; }
+p { margin: 8px 0; color: #d3dcee; }
+.lead { font-size: 17px; color: #e6edf9; }
+.option-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 16px 0 6px; }
+.option-card { background: #101b36; border: 1px solid #1f3b6b; border-top: 3px solid #4cc9f0; border-radius: 8px; padding: 16px; }
+.option-card:nth-child(2) { border-top-color: #7bd88f; }
+.option-card:nth-child(3) { border-top-color: #ffd166; }
+.option-card:nth-child(4) { border-top-color: #b388ff; }
+.option-card:nth-child(5) { border-top-color: #ff9f68; }
+.option-card p { font-size: 15px; }
+.option-card .when { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #2b4c80; color: #b9c8e2; font-size: 14px; }
+.option-card .when strong { color: #ffd166; }
+.rule-list { list-style: none; margin: 16px 0 0; padding: 0; }
+.rule-card { background: #101b36; border-left: 4px solid #e94560; border-radius: 8px; padding: 16px 18px; margin: 0 0 14px; }
+.rule-card h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 18px; }
+.rule-card .rule-num { color: #ff7b8e; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.rule-card p { margin: 6px 0; font-size: 15px; }
+.rule-example { margin-top: 10px; background: #0b1428; border-radius: 6px; padding: 10px 12px; font-size: 15px; color: #d8e1f3; }
+.rule-example strong { color: #ffd166; }
+.scale-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+.scale-card { background: #101b36; border-radius: 8px; padding: 16px; border: 1px solid #1f3b6b; }
+.scale-card .badge { display: inline-block; font-weight: 700; font-size: 17px; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+.scale-weak { border-color: #6b2d3a; }
+.scale-weak .badge { background: #4a1f2b; color: #ff9eae; }
+.scale-normal { border-color: #1f4f6b; }
+.scale-normal .badge { background: #173a52; color: #7ad7f5; }
+.scale-strong { border-color: #2c5c3a; }
+.scale-strong .badge { background: #183d28; color: #96e6a7; }
+.scale-card p { font-size: 15px; }
+.scale-card .example { margin-top: 8px; color: #b9c8e2; font-size: 14px; }
+.note { background: #0f1a33; border-left: 3px solid #ffd166; padding: 12px 14px; border-radius: 4px; color: #dfe8f7; margin: 16px 0 0; font-size: 15px; }
+.note strong { color: #ffd166; }
+.glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px 22px; margin: 16px 0 0; }
+.term { background: #101b36; border: 1px solid #1f3b6b; border-radius: 8px; padding: 12px 14px; }
+.term dt { color: #fff; font-weight: 700; font-size: 15px; }
+.term dd { margin: 4px 0 0; color: #c5d0e3; font-size: 15px; }
+details.developer-reference { background: #111a30; border: 1px solid #0f3460; border-radius: 10px; padding: 16px 18px; margin: 22px 0 0; }
+details.developer-reference summary { cursor: pointer; color: #9fb3d9; font-weight: 700; font-size: 16px; }
+details.developer-reference summary:hover { color: #ff7b8e; }
+.developer-body { margin-top: 16px; padding-top: 16px; border-top: 1px solid #0f3460; overflow-x: auto; }
+.developer-body h3 { color: #ffb47c; margin: 18px 0 8px; }
+.developer-body table { width: 100%; border-collapse: collapse; margin: 12px 0 4px; font-size: 14px; }
+.developer-body th, .developer-body td { border-bottom: 1px solid #0f3460; padding: 8px 9px; text-align: left; vertical-align: top; }
+.developer-body th { color: #9fb3d9; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 14px; }
+.links a { color: #ffb47c; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; }
+@media (max-width: 640px) { h2 { font-size: 22px; } section { padding: 17px; } }
+</style>
+</head>
+<body class="guide-page" data-corporations-guide="v1">
+<div class="container">
+
+<div class="back"><a href="wiki/index.html#guides">← Все руководства</a> · <a href="index.html">Тир-лист</a></div>
+<header class="guide-cover illustration-corporations">
+  <div class="intro"><span class="kicker">Покорение Марса · гайд по корпорациям</span>
+  <h1>Как выбрать корпорацию</h1>
+  <p class="subtitle">Разберём, какие бывают корпорации, чем они отличаются и как выбрать подходящую к своей руке и прелюдиям. Простые правила и примеры без сложных формул.</p></div>
+  <div class="cover-art" aria-hidden="true"></div>
+</header>
+
+<div class="toc">
+<strong>Содержание</strong>
+<a href="#corporation-options">1. Какие бывают корпорации</a>
+<a href="#corporation-rules">2. Семь правил выбора</a>
+<a href="#corporation-scale">3. Шкала: слабо, нормально, сильно</a>
+<a href="#corporation-glossary">4. Словарь терминов</a>
+</div>
+
+<section id="corporation-options" data-section="corporation-options">
+<h2>1. Какие бывают корпорации</h2>
+<p class="lead">Корпорация — карта, с которой начинается партия. Она даёт стартовые деньги и ресурсы, а ещё одну особую способность. Не бывает «самой лучшей» корпорации: всё зависит от руки, прелюдий и партии.</p>
+<div class="option-grid">
+<article class="option-card" data-corporation-option="money">
+<h3>Деньги и скидки</h3>
+<p>«КредиКор» начинает с <strong>57 M€</strong> и получает <strong>+4 M€</strong> при покупке карты стоимостью от 20 M€ и при розыгрыше стандартных «Озеленения» или «Города».</p>
+<p class="when"><strong>Когда думать:</strong> если в плане много дорогих покупок и стандартных проектов.</p>
+</article>
+<article class="option-card" data-corporation-option="resources">
+<h3>Ресурсы и металл</h3>
+<p>«ФобоЛог» начинает с <strong>23 M€ и 10 титана</strong>, а титан ценен для космических проектов. «Гильдия Горняков» — 30 M€, 5 стали и производство стали 1.</p>
+<p class="when"><strong>Когда думать:</strong> если у вас есть чем оплатить ресурсы и что ими построить.</p>
+</article>
+<article class="option-card" data-corporation-option="tags">
+<h3>Метки и добор карт</h3>
+<p>«Пойнт Луна» начинает с <strong>38 M€</strong> и производства титана, имеет метки Космоса и Земли и берёт по карте за каждую метку Земли.</p>
+<p class="when"><strong>Когда думать:</strong> если в руке и прелюдиях достаточно меток Земли.</p>
+</article>
+<article class="option-card" data-corporation-option="colonies">
+<h3>Колонии</h3>
+<p>«Посейдон» начинает с <strong>45 M€</strong>, производства денег и бесплатной колонии; каждая новая колония любого игрока повышает его денежное производство на 1.</p>
+<p class="when"><strong>Когда думать:</strong> если в партии активно строят колонии и вы будете торговать.</p>
+</article>
+<article class="option-card" data-corporation-option="production">
+<h3>Производство и гибкость</h3>
+<p>«Торгейт» начинает с <strong>48 M€</strong>, производства энергии 1 и скидки 3 M€ на энергетические карты и стандартную электростанцию. «Гелион» — 42 M€, производство тепла 3 и возможность тратить тепло как деньги.</p>
+<p class="when"><strong>Когда думать:</strong> если нужен устойчивый доход или гибкая оплата проектов.</p>
+</article>
+</div>
+<p class="note"><strong>Важно:</strong> у многих корпораций есть не только плюсы, но и ограничения. Читайте текст карты целиком: сколько денег на старте, какие метки, что придётся оплачивать и как часто вообще сработает способность.</p>
+</section>
+
+<section id="corporation-rules" data-section="corporation-rules">
+<h2>2. Семь правил выбора корпорации</h2>
+<ol class="rule-list">
+<li class="rule-card" data-rule="1">
+<h3><span class="rule-num">Правило 1</span> Смотрите не только на стартовые деньги, но и на способности</h3>
+<p>Большой стартовый капитал помогает, но корпорацию делает сильной её способность. Посчитайте, сколько раз она сработает за партию.</p>
+<div class="rule-example"><strong>Пример:</strong> «КредиКор» получает +4 M€ при покупке карты от 20 M€ и при стандартных «Озеленении» и «Городе» — за партию это 12–20 M€. У «ФобоЛога» всего 23 M€ наличными, зато 10 титана, который ценен для космических проектов.</div>
+</li>
+<li class="rule-card" data-rule="2">
+<h3><span class="rule-num">Правило 2</span> Считайте, сколько раз сработает способность</h3>
+<p>Способности, которые срабатывают каждый ход или каждое поколение, сильнее разовых эффектов. Но только если вы действительно создаёте для них условия.</p>
+<div class="rule-example"><strong>Пример:</strong> «Пойнт Луна» берёт карту за каждую метку Земли; 5–10 таких меток дают 15–40 M€ пользы. «Посейдон» получает +1 к денежному производству за каждую новую колонию любого игрока — если колонии в партии не строят, способность почти не работает.</div>
+</li>
+<li class="rule-card" data-rule="3">
+<h3><span class="rule-num">Правило 3</span> Проверьте, есть ли у корпорации чем платить за карты</h3>
+<p>Ресурсы полезны только тогда, когда их можно потратить. Смотрите не на общую сумму старта, а на ликвидные деньги и на то, что вы реально сможете разыграть.</p>
+<div class="rule-example"><strong>Пример:</strong> у «ФобоЛога» 23 M€ и 10 титана, но титан нельзя тратить на обычные карты и стандартные проекты. Без космических проектов в руке этот запас лежит без дела. «Гелион» умеет тратить тепло как деньги — это даёт гибкость, но тратить его стоит с умом.</div>
+</li>
+<li class="rule-card" data-rule="4">
+<h3><span class="rule-num">Правило 4</span> Способность должна работать с вашей рукой и прелюдиями</h3>
+<p>Одна и та же корпорация может быть сильной или слабой в зависимости от руки. Сравнивайте её способность с конкретными картами и метками, которые у вас есть.</p>
+<div class="rule-example"><strong>Пример:</strong> «Пойнт Луна» с прелюдией, дающей метку Земли, сразу берёт дополнительную карту. «Торгейт» экономит 3 M€ на энергетических картах и стандартной электростанции: она стоит 8 M€ вместо 11 M€.</div>
+</li>
+<li class="rule-card" data-rule="5">
+<h3><span class="rule-num">Правило 5</span> Читайте недостатки, а не только плюсы</h3>
+<p>У некоторых корпораций есть постоянные штрафы или неудобные требования. Прикиньте, сколько они суммарно стоят за партию.</p>
+<div class="rule-example"><strong>Пример:</strong> «Полифемос» даёт 50 M€, производство денег +5 и 5 титана, но каждая покупка карты стоит на 2 M€ дороже — за партию это может обернуться примерно в 48 M€. Если вы планируете покупать много карт, штраф может перевесить старт.</div>
+</li>
+<li class="rule-card" data-rule="6">
+<h3><span class="rule-num">Правило 6</span> Корпорации с метками и колониями требуют плана</h3>
+<p>Если способность зависит от меток или колоний, заранее решите, откуда вы возьмёте нужные ресурсы и кто будет создавать условия.</p>
+<div class="rule-example"><strong>Пример:</strong> «Аридор» начинает с 40 M€, а его первое действие добавляет новый тайл колонии, а не готовую колонию — место на тайле ещё нужно занять. «Гильдия Горняков» (30 M€, 5 стали и производство стали 1) срабатывает на бонусных клетках стали и титана; без подходящих клеток и проектов сталь накапливается без пользы.</div>
+</li>
+<li class="rule-card" data-rule="7">
+<h3><span class="rule-num">Правило 7</span> Сравнивайте две корпорации на одной руке</h3>
+<p>Не оценивайте корпорацию в вакууме. Возьмите двух претендентов и мысленно разыграйте с ними одну и ту же руку, прелюдии и первые два действия.</p>
+<div class="rule-example"><strong>Пример:</strong> если в руке много дорогих космических проектов, титана «ФобоЛога» может хватить на сильный старт. Если же план строится на стандартных проектах и покупках карт, надёжнее «КредиКор» с 57 M€ и скидками. Если оба варианта дают нужные метки, сравните остаток денег и готовность ко второму поколению.</div>
+</li>
+</ol>
+</section>
+
+<section id="corporation-scale" data-section="corporation-scale">
+<h2>3. Шкала: слабо, нормально, сильно</h2>
+<p>Оценивайте корпорацию по тому, насколько её способность работает в вашей конкретной партии: с этой рукой, этими прелюдиями и этим столом.</p>
+<div class="scale-grid">
+<div class="scale-card scale-weak" data-scale-level="weak">
+<span class="badge">Слабо</span>
+<p>Способность почти не срабатывает, ресурсы некуда потратить или штраф съедает старт.</p>
+<p class="example"><strong>Пример:</strong> «ФобоЛог» без космических проектов: 23 M€ и 10 титана лежат без дела. Или «Полифемос» с постоянной доплатой 2 M€ за каждую покупку карты.</p>
+</div>
+<div class="scale-card scale-normal" data-scale-level="normal">
+<span class="badge">Нормально</span>
+<p>Понятная выгода: способность окупается и помогает, но не переворачивает партию.</p>
+<p class="example"><strong>Пример:</strong> «Торгейт»: 48 M€, производство энергии 1 и скидка 3 M€ на несколько энергетических покупок.</p>
+</div>
+<div class="scale-card scale-strong" data-scale-level="strong">
+<span class="badge">Сильно</span>
+<p>Корпорация даёт много денег или темпа, а её способность срабатывает часто и усиливает вашу руку.</p>
+<p class="example"><strong>Пример:</strong> «КредиКор»: 57 M€ и +4 M€ на дорогих покупках и стандартных проектах. «Пойнт Луна»: добор карт за метки Земли. «Посейдон»: бесплатная колония и рост денежного производства за каждую новую колонию.</p>
+</div>
+</div>
+<p class="note"><strong>Сравнивайте на одной руке.</strong> Полный рейтинг корпораций смотрите в <a href="output/tierlist_corporations_ru.html">тир-листе корпораций</a>, а разбор выбора старта — в <a href="opening-guide.html">гайде по первой раздаче</a>.</p>
+</section>
+
+<section id="corporation-glossary" data-section="corporation-glossary">
+<h2>4. Словарь терминов</h2>
+<dl class="glossary" data-glossary>
+<div class="term"><dt>Корпорация</dt><dd>Карта, с которой начинается партия. Даёт стартовые деньги и ресурсы плюс особую способность.</dd></div>
+<div class="term"><dt>Стартовые деньги</dt><dd>Деньги, которые корпорация даёт в начале игры. Часть из них уходит на покупку стартовых карт и прелюдии.</dd></div>
+<div class="term"><dt>Способность корпорации</dt><dd>Постоянный или разовый эффект корпорации: скидка, добор карт, производство или особое действие.</dd></div>
+<div class="term"><dt>Метка (tag)</dt><dd>Значок на карте, например «Земля», «Космос», «Строительство» или «Энергия». Некоторые способности учитывают метки.</dd></div>
+<div class="term"><dt>Требование</dt><dd>Условие карты или способности: наличие метки, ресурса или уровня производства.</dd></div>
+<div class="term"><dt>Производство</dt><dd>Доход ресурсов или денег, который вы получаете в конце поколения.</dd></div>
+<div class="term"><dt>Ресурсы</dt><dd>Деньги, сталь, титан, растения, энергия, тепло и другие запасы, которыми оплачивают проекты.</dd></div>
+<div class="term"><dt>Колония</dt><dd>Поселение в дополнении «Колонии». Постройка стоит 17 M€, а торговля даёт ресурсы и бонусы.</dd></div>
+<div class="term"><dt>Стандартный проект</dt><dd>Готовое действие за деньги: озеленение, город, астероид, океан, колония и другие.</dd></div>
+<div class="term"><dt>Покупка карты</dt><dd>Карта из драфта обычно стоит 3 M€. Некоторые корпорации меняют цену покупки.</dd></div>
+<div class="term"><dt>Тир (S/A/B/C/D)</dt><dd>Оценка силы корпорации в тир-листе: от S — самых сильных до D — слабых и ситуативных.</dd></div>
+<div class="term"><dt>Движок</dt><dd>Набор карт и производств, который каждый раунд приносит ресурсы или доход.</dd></div>
+</dl>
+</section>
+
+<details id="developer-reference" class="developer-reference">
+<summary>Для разработчиков и подробных расчётов: примеры корпораций и таблица</summary>
+<div class="developer-body">
+<p class="note">Ниже — проверенные примеры корпораций из оценок тир-листа. Для обучения игре этот блок не обязателен; полный рейтинг — в тир-листе корпораций.</p>
+<table data-table="corporation-examples">
+<thead><tr><th>Корпорация</th><th>Старт и способность</th><th>На что смотреть</th></tr></thead>
+<tbody>
+<tr data-corp="credicor"><td>КредиКор</td><td>57 M€; +4 M€ при покупке карты от 20 M€ и при стандартных «Озеленении» и «Городе».</td><td>Сколько дорогих покупок и стандартных проектов в плане?</td></tr>
+<tr data-corp="phobolog"><td>ФобоЛог</td><td>23 M€ и 10 титана; титан ценен для космических проектов, но наличных мало.</td><td>Есть ли космические проекты в руке и чем платить за остальное?</td></tr>
+<tr data-corp="point-luna"><td>Пойнт Луна</td><td>38 M€ и производство титана; метки Космоса и Земли; за каждую метку Земли — карта.</td><td>Сколько меток Земли в руке и прелюдиях?</td></tr>
+<tr data-corp="poseidon"><td>Посейдон</td><td>45 M€, производство денег и бесплатная колония; каждая новая колония любого игрока даёт +1 к денежному производству.</td><td>Строят ли колонии за столом и будете ли вы торговать?</td></tr>
+<tr data-corp="aridor"><td>Аридор</td><td>40 M€; первое действие добавляет новый тайл колонии, а не колонию.</td><td>Есть ли сильная колония и время её занять?</td></tr>
+<tr data-corp="thorgate"><td>Торгейт</td><td>48 M€, производство энергии 1; скидка 3 M€ на энергетические карты и стандартную электростанцию (11 → 8 M€).</td><td>Сколько энергетических карт и производства энергии в плане?</td></tr>
+<tr data-corp="helion"><td>Гелион</td><td>42 M€, производство тепла 3; тепло можно тратить как деньги.</td><td>Не тратите ли тепло в ущерб темпу набора рейтинга?</td></tr>
+<tr data-corp="mining-guild"><td>Гильдия Горняков</td><td>30 M€, 5 стали и производство стали 1; тайл на бонусной клетке стали или титана повышает производство стали на 1.</td><td>Есть ли подходящие клетки и куда девать избыток стали?</td></tr>
+<tr data-corp="polyphemos"><td>Полифемос</td><td>50 M€, производство денег +5 и 5 титана; каждая покупка карты стоит на 2 M€ дороже.</td><td>Сколько карт планируете купить и не съест ли штраф старт?</td></tr>
+</tbody>
+</table>
+<p><a href="output/tierlist_corporations_ru.html">Полный тир-лист корпораций на русском</a> · <a href="output/tierlist_corporations.html">English corporation tier list</a></p>
+</div>
+</details>
+
+<section id="next" data-section="next">
+<h2>Что дальше</h2>
+<p>Когда корпорация выбрана, сравните стартовую руку и прелюдии. Если сомневаетесь — мысленно разыграйте первый ход для двух корпораций на одной руке.</p>
+<div class="links">
+<a href="opening-guide.html">Первая раздача: корпорация и стартовая рука</a>
+<a href="prelude-guide.html">Как выбрать прелюдии</a>
+<a href="output/tierlist_corporations_ru.html">Тир-лист корпораций</a>
+<a href="wiki/index.html#guides">Все руководства</a>
+<a href="index.html">← К рейтингу карт</a>
+</div>
+</section>
+
+<footer>
+<p>Гайд для новичка. Примеры корпораций и таблица — в сворачиваемом блоке «Для разработчиков и подробных расчётов».</p>
+</footer>
+
+</div>
+</body>
+</html>
