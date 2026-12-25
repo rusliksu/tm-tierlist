@@ -10,6 +10,7 @@ assert.equal(fs.readFileSync(path.join(ROOT, 'opening-guide.html'), 'utf8'), gui
 assert.ok(guide.includes('data-opening-guide="v1"'), 'opening guide marker missing');
 assert.equal((guide.match(/class="cover-art"/g) || []).length, 1, 'opening guide must keep exactly one cover-art');
 assert.ok(guide.includes('href="field-guide.css"'), 'opening guide must load field-guide.css');
+assert.ok(guide.includes("font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"), 'opening guide must use the shared site font stack');
 const sectionIds = ['start-options', 'opening-rules', 'opening-scale', 'opening-glossary'];
 let previous = -1;
 for (const id of sectionIds) {
