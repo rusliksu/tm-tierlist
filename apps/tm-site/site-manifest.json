@@ -11,6 +11,7 @@
     "cards-guide.html",
     "field-guide.css",
     "guide-ratings.js",
+    "guide-zoom.js",
     "builder-entry.css",
     "sentry-client.js",
     "card-name-compat.js",

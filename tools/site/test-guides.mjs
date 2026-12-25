@@ -5,7 +5,7 @@ import {chromium} from 'playwright';
 const browser = await chromium.launch({headless: true});
 const errors = [];
 try {
-  const page = await browser.newPage();
+  const page = await browser.newPage({hasTouch: true});
   page.on('pageerror', err => errors.push(err.message));
   page.on('console', message => {
     if (message.type() === 'error') errors.push(message.text());
@@ -54,6 +54,38 @@ try {
         img.naturalWidth === Number(img.getAttribute('width')) &&
         img.naturalHeight === Number(img.getAttribute('height')))), link);
       assert.ok(await scene.locator('figcaption').isVisible(), link);
+      for (const [i, shot] of (await screenshots.all()).entries()) {
+        const button = shot.locator('..');
+        const viewer = page.getByRole('dialog', {name: 'Просмотр скриншота'});
+        const full = viewer.locator('img');
+        await button.evaluate(node => node.scrollIntoView({block: 'center', behavior: 'instant'}));
+        const top = await page.evaluate(() => scrollY);
+        if (width === 1280) {
+          await button.focus();
+          await page.keyboard.press('Enter');
+        } else {
+          await shot.tap();
+        }
+        await full.evaluate(img => img.decode());
+        assert.equal(await full.getAttribute('src'), await shot.evaluate(img => img.src));
+        const fit = await full.boundingBox();
+        assert.ok(fit.width > (await shot.boundingBox()).width && fit.x >= 0 &&
+          fit.x + fit.width <= width + 1 && fit.y >= 0 && fit.y + fit.height <= 901, link);
+        if (width === 1280) await viewer.getByRole('button', {name: 'Увеличить 2×'}).click();
+        else await full.tap();
+        assert.ok(Math.abs((await full.boundingBox()).width - 2 * fit.width) < 1, link);
+        if (width === 1280) {
+          await page.keyboard.press('Escape');
+          assert.ok(await button.evaluate(node => node === document.activeElement), link);
+        } else {
+          await viewer.getByRole('button', {name: 'Вписать в экран'}).tap();
+          assert.ok(Math.abs((await full.boundingBox()).width - fit.width) < 1);
+          if (i === 1) await viewer.tap({position: {x: 2, y: 80}});
+          else await viewer.getByRole('button', {name: 'Закрыть ×'}).tap();
+        }
+        assert.equal(await viewer.count(), 0, link);
+        assert.equal(await page.evaluate(() => scrollY), top, link);
+      }
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
       assert.equal(overflow, false, link + ' overflows at ' + width);
       const table = page.locator('table[data-ratings]');
