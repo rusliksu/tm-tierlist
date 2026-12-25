@@ -9,7 +9,6 @@
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; background: #1a1a2e; color: #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; font-size: 16px; }
-.wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 64px; }
 .kicker { color: #9fb3d9; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
 h1 { margin: 6px 0 10px; font-size: 36px; line-height: 1.2; color: #e94560; }
 .subtitle { color: #c5d0e3; max-width: 820px; font-size: 17px; }
@@ -65,18 +64,8 @@ details.developer-reference summary:hover { color: #ff7b8e; }
 .developer-body table { width: 100%; border-collapse: collapse; margin: 12px 0 4px; font-size: 14px; }
 .developer-body th, .developer-body td { border-bottom: 1px solid #0f3460; padding: 8px 9px; text-align: left; vertical-align: top; }
 .developer-body th { color: #9fb3d9; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
-td.num, th.num { text-align: right; white-space: nowrap; }
-td.strong { color: #fff; font-weight: 700; }
-.muted { color: #8f9bb3; font-size: 12px; }
-.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
-.metric { background: #101b36; border: 1px solid #0f3460; border-radius: 8px; padding: 12px 14px; }
-.metric .label { color: #9fb3d9; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
-.metric .value { font-size: 21px; color: #fff; margin-top: 4px; }
-.metric .hint { color: #aeb8cc; font-size: 12px; margin-top: 4px; }
 .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 14px; }
-code { background: #0f1a33; padding: 1px 5px; border-radius: 4px; color: #ffd2d9; overflow-wrap: anywhere; }
-footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; }
-@media (max-width: 640px) { h1 { font-size: 29px; } h2 { font-size: 22px; } .wrap { padding: 20px 14px 48px; } section { padding: 17px; } }
+@media (max-width: 640px) { h1 { font-size: 29px; } h2 { font-size: 22px; } section { padding: 17px; } }
 </style>
 </head>
 <body class="guide-page" data-turn-scoring-guide="v1">
@@ -99,7 +88,7 @@ footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; 
     <div><dt>В кассе</dt><dd>33 M€</dd></div>
     <div><dt>Достижения</dt><dd>2 из 3</dd></div>
   </dl>
-  <details><summary>Разобрать ход</summary><p>Первым действием постройте город за 25 M€, вторым объявите «Мэра» за 8 M€. Если сначала сыграть другую карту, после постройки придётся передать ход. Соперник сможет забрать последние пять очков.</p></details>
+  <details><summary>Разобрать ход</summary><p>Первым действием постройте город за 25 M€, вторым объявите «Мэра» за 8 M€. Если сначала сыграть другую карту, после постройки придётся передать ход. Соперник сможет объявить «Мэра» раньше вас.</p></details>
 </aside>
 <div class="toc"><strong>Содержание</strong>
 <a href="#turn-options">Варианты хода</a>
@@ -114,23 +103,23 @@ footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; 
 <div class="option-grid">
 <article class="option-card" data-turn-option="project-card">
 <h3>Розыгрыш проекта</h3>
-<p>Сыграть карту проекта из руки, заплатив её стоимость. Карта сразу даёт эффект, а затем может приносить доход, ресурсы или действия.</p>
-<p class="when">Карта усиливает ваш план и вы можете позволить её оплатить.</p>
+<p>Оплатите и сыграйте карту проекта из руки. Карта сразу даёт эффект, а затем может приносить доход, ресурсы или действия.</p>
+<p class="when">После оплаты хватит денег на следующее действие?</p>
 </article>
 <article class="option-card" data-turn-option="milestone">
 <h3>Достижение</h3>
-<p>На Фарсиде три своих города позволяют объявить «Мэра». Выполните условие и первым объявите достижение. На это потратьте отдельное действие и 8 M€. Тогда вы получите 5 VP.</p>
+<p>На Фарсиде для «Мэра» нужно три своих города. Чтобы получить 5 очков, первым объявите достижение. На это нужны отдельное действие и 8 M€.</p>
 <p class="when">Вы уже близко к условию и можете успеть раньше соперников.</p>
 </article>
 <article class="option-card" data-turn-option="award">
 <h3>Награда</h3>
-<p>Первую награду финансируют за 8 M€, вторую за 14 M€, третью за 20 M€. В конце игры лидер получает 5 очков. Второе место приносит 2 очка только при трёх и более игроках. При ничьей за первое каждый лидер получает 5, второго места нет. При ничьей за второе каждый из них получает 2.</p>
+<p>Первую награду финансируют за 8 M€, вторую за 14 M€, третью за 20 M€. В конце игры лидер получает 5 очков. Второе место приносит 2 очка только при трёх и более игроках. При ничьей за первое каждый лидер получает 5, второго места нет. Если несколько игроков делят второе место, каждый из них получает 2 очка.</p>
 <p class="when">Сравните свои будущие очки с очками ближайшего соперника.</p>
 </article>
 <article class="option-card" data-turn-option="standard-project">
 <h3>Стандартный проект</h3>
 <p>Готовое действие за деньги: озеленение, город, астероид, океан и другие. Например, «Город» стоит 25 M€ и даёт место под озеленения.</p>
-<p class="when">Нужен быстрый темп, клетка на карте или кислород.</p>
+<p class="when">Сравните со стоимостью подходящей карты в руке.</p>
 </article>
 <article class="option-card" data-turn-option="colony-build">
 <h3>Основание колонии</h3>
@@ -148,7 +137,7 @@ footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; 
 <p class="when">Перед пасом проверьте, остались ли доступные действия.</p>
 </article>
 <article class="option-card" data-turn-option="greenery"><h3>Лес за растения</h3><p>Обычно восемь растений дают лес. По возможности разместите его рядом со своим жетоном. Пока кислород ниже 14%, повысьте его на шаг и получите ступень рейтинга.</p></article>
-<article class="option-card" data-turn-option="heat"><h3>Нагрев за тепло</h3><p>Обменяйте восемь тепла на шаг температуры. Достигнув −24 °C или −20 °C, поднимите производство тепла на 1. При 0 °C выложите океан, если они ещё остались.</p></article>
+<article class="option-card" data-turn-option="heat"><h3>Подъём температуры</h3><p>Обменяйте восемь тепла на шаг температуры. Достигнув −24 °C или −20 °C, поднимите производство тепла на 1. При 0 °C выложите океан, если они ещё остались.</p></article>
 </div>
 <p class="note">Достижения и награды видны с начала партии. В «Кризисе» можно также отправлять делегатов, а в «Колониях» строить и торговать.</p>
 </section>
@@ -167,7 +156,7 @@ footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; 
 <div class="rule-example"><strong>Пример:</strong> у соперника уже два города. Если он может построить третий и объявить «Мэра» за один ход, считайте достижение под угрозой. Если у него нет денег даже на объявление, можно успеть раньше.</div>
 </li>
 <li class="rule-card" data-rule="3">
-<h3><span class="rule-num">Правило 3</span> Награду финансируйте, когда уверены в призовом месте</h3>
+<h3><span class="rule-num">Правило 3</span> Сравните претендентов на награду</h3>
 <p>После финансирования вы ещё можете потерять лидерство. Вдвоём за второе место очков нет. Втроём важна и разница между первым и вторым местом.</p>
 <div class="rule-example"><strong>Пример:</strong> вы лидируете в «Учёном» с запасом, а игра близко к концу — награда почти ваша. Если же вы идёте четвёртым, 14 M€ лучше вложить в развитие.</div>
 </li>
@@ -235,96 +224,44 @@ footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; 
 </section>
 
 <details id="developer-reference" class="developer-reference">
-<summary>Как советник сравнивает ходы · расчёты и ограничения</summary>
+<summary>Памятка перед пасом · семь проверок</summary>
 <div class="developer-body">
-<div class="metric-grid">
-<div class="metric"><div class="label">Шкала</div><div class="value">1 M€ = 2 очка</div><div class="hint"><code>decisionScore = round(2 × valueMc)</code></div></div>
-<div class="metric"><div class="label">Достижение: базовый value</div><div class="value">5 VP − 8 M€</div><div class="hint">плюс отрицание при гонке</div></div>
-<div class="metric"><div class="label">Вероятность победы</div><div class="value">3p · калибрована</div><div class="hint">2p пока fail-closed</div></div>
-<div class="metric"><div class="label">Модель</div><div class="value" style="font-size:15px">state-win-v2-3p-ae9b231958</div><div class="hint">ECE 0,04 · LogLoss 0,97</div></div>
-</div>
-
-<section id="milestones" data-section="milestones">
-<h2>Вехи: техническая таблица</h2>
-<p>Ценность достижения — <strong>5 VP по текущей цене VP минус 8 M€</strong>; если соперник в одном шаге от той же достижения, добавляется отрицание: <code>max(0, 5 × vpValue − 8)</code>. Вариант доступен, только если достижение достигнута и хватает 8 M€.</p>
-<table data-table="milestones">
-<thead><tr><th>Сценарий</th><th>Цена VP</th><th>Гонка</th><th class="num">valueMc</th><th class="num">decisionScore</th></tr></thead>
-<tbody><tr data-category="milestone" data-contested="false" data-vp-value="2"><td>Ранняя игра <span class="muted">(gensLeft ≥ 6)</span></td><td>2 M€/VP</td><td>без гонки</td><td class="num">2</td><td class="num strong">4</td></tr>
-<tr data-category="milestone" data-contested="true" data-vp-value="2"><td>Ранняя игра <span class="muted">(gensLeft ≥ 6)</span></td><td>2 M€/VP</td><td>гонка: соперник в 1 шаге</td><td class="num">4</td><td class="num strong">8</td></tr>
-<tr data-category="milestone" data-contested="false" data-vp-value="5.5"><td>Середина <span class="muted">(gensLeft 3–5)</span></td><td>5,5 M€/VP</td><td>без гонки</td><td class="num">19,5</td><td class="num strong">39</td></tr>
-<tr data-category="milestone" data-contested="true" data-vp-value="5.5"><td>Середина <span class="muted">(gensLeft 3–5)</span></td><td>5,5 M€/VP</td><td>гонка: соперник в 1 шаге</td><td class="num">39</td><td class="num strong">78</td></tr>
-<tr data-category="milestone" data-contested="false" data-vp-value="10"><td>Поздняя игра <span class="muted">(gensLeft &lt; 3)</span></td><td>10 M€/VP</td><td>без гонки</td><td class="num">42</td><td class="num strong">84</td></tr>
-<tr data-category="milestone" data-contested="true" data-vp-value="10"><td>Поздняя игра <span class="muted">(gensLeft &lt; 3)</span></td><td>10 M€/VP</td><td>гонка: соперник в 1 шаге</td><td class="num">84</td><td class="num strong">168</td></tr></tbody>
-</table>
-<p class="note">В advisor и smartbot к вехе применяется публичный ΔP (списание 8 M€ и +5 milestonePoints) — см. раздел о вероятности победы.</p>
+<section id="milestones">
+<h3>Кто может объявить достижение?</h3>
+<p>Посмотрите на свободные места, деньги и выполненные условия. Даже с тремя городами «Мэр» может уйти другому игроку, пока вы копите 8 M€. Если не хватает одной монеты, продайте ненужную карту и сразу объявите достижение вторым действием.</p>
 </section>
-
-<section id="awards" data-section="awards">
-<h2>Награды: техническая таблица</h2>
-<p>Ожидаемые VP считаются по текущему месту: <strong>5 VP за 1-е</strong> или <strong>2 VP за 2-е</strong>. Стоимость слота — 8, 14 или 20 M€; таблица ниже дана при цене VP 5.5 M€. Уверенность <code>medium</code> выставляется при устойчивом лиде (запас ≥ 2), в поздней игре (generation ≥ 8) или при близком лидере в режиме низкого VP-бюджета.</p>
+<section id="awards">
+<h3>Насколько изменится отрыв?</h3>
+<p>При игре втроём вы обгоняете ближайшего соперника на одно очко. Что произойдёт, если вы оплатите ещё одну награду и положение в ней до конца игры не изменится?</p>
 <table data-table="awards">
-<thead><tr><th>Место</th><th class="num">Ожидаемые VP</th><th class="num">Слот</th><th class="num">valueMc</th><th class="num">decisionScore</th><th>confidence</th></tr></thead>
-<tbody><tr data-category="award" data-place="1" data-slot-cost="8"><td>1-е место</td><td class="num">5 VP</td><td class="num">8 M€</td><td class="num">19,5</td><td class="num strong">39</td><td>medium</td></tr>
-<tr data-category="award" data-place="1" data-slot-cost="14"><td>1-е место</td><td class="num">5 VP</td><td class="num">14 M€</td><td class="num">13,5</td><td class="num strong">27</td><td>medium</td></tr>
-<tr data-category="award" data-place="1" data-slot-cost="20"><td>1-е место</td><td class="num">5 VP</td><td class="num">20 M€</td><td class="num">7,5</td><td class="num strong">15</td><td>medium</td></tr>
-<tr data-category="award" data-place="2" data-slot-cost="8"><td>2-е место</td><td class="num">2 VP</td><td class="num">8 M€</td><td class="num">3</td><td class="num strong">6</td><td>medium</td></tr>
-<tr data-category="award" data-place="2" data-slot-cost="14"><td>2-е место</td><td class="num">2 VP</td><td class="num">14 M€</td><td class="num">-3</td><td class="num strong">-6</td><td>medium</td></tr>
-<tr data-category="award" data-place="2" data-slot-cost="20"><td>2-е место</td><td class="num">2 VP</td><td class="num">20 M€</td><td class="num">-9</td><td class="num strong">-18</td><td>medium</td></tr></tbody>
+<thead><tr><th>Места в награде</th><th>Ваши очки</th><th>Очки соперника</th><th>Новый отрыв</th></tr></thead>
+<tbody>
+<tr><td>Вы первый, соперник второй</td><td>5</td><td>2</td><td>+4</td></tr>
+<tr><td>Делите первое место</td><td>5</td><td>5</td><td>+1</td></tr>
+<tr><td>Вы второй, соперник первый</td><td>2</td><td>5</td><td>−2</td></tr>
+</tbody>
 </table>
-<p class="note">Финансирование награды не даёт немедленных VP: публичный ΔP учитывает только стоимость списания, поэтому gating награды опирается на детерминированный <code>decisionScore</code> и <code>confidence</code>.</p>
+<p>В последней строке вы уже проигрываете два очка. Проверьте и третьего игрока, прежде чем тратить деньги.</p>
 </section>
-
-<section id="standard-projects" data-section="standard-projects">
-<h2>Стандартные проекты: техническая таблица</h2>
-<p>Стандартный проект получает <code>valueMc = net</code> из общего расчёта SP; доступность передаётся отдельно (бюджет, сталь/титан, размещение). Если цены нет — <code>valueMc: null</code>, а не 0.</p>
-<table data-table="standard-projects">
-<thead><tr><th>Проект</th><th class="num">valueMc</th><th class="num">decisionScore</th><th>available</th><th>missing</th></tr></thead>
-<tbody><tr data-category="standard_project" data-type="standard_project:greenery"><td>Озеленение</td><td class="num">7</td><td class="num strong">14</td><td>доступен</td><td>—</td></tr><tr data-category="standard_project" data-type="standard_project:city"><td>Город</td><td class="num">4</td><td class="num strong">8</td><td>доступен</td><td>—</td></tr></tbody>
-</table>
-<p class="muted">В таблице — демонстрационные входы адаптера (Озеленение: net 7 M€, Город: net 4 M€), чтобы показать шкалу. Для живого состояния значения считает advisor.</p>
+<section id="standard-projects">
+<h3>Потянете ли вы два действия подряд?</h3>
+<p>Для стандартного озеленения и объявления «Садовода» заложите 23 + 8 = 31 M€. Если клетка рядом с двумя океанами, без других доплат хватит 27 M€. Сначала платите 23, затем получаете 4 за соседство, и в кассе ровно 8 M€.</p>
 </section>
-
-<section id="colonies" data-section="colonies">
-<h2>Колонии: техническая таблица</h2>
-<p>Стройка и торговля колонии нормализуются из <code>computeColonyAdvice</code>: <code>colony:build:&lt;name&gt;</code> и <code>colony:trade:&lt;name&gt;</code>, <code>valueMc = net</code>. Если рекомендация не передана — вариантов нет, а не нулевая оценка.</p>
-<table data-table="colonies">
-<thead><tr><th>Вариант</th><th class="num">valueMc</th><th class="num">decisionScore</th><th>available</th></tr></thead>
-<tbody><tr data-category="colony" data-option-id="colony:build:Luna"><td>colony:build:Luna</td><td class="num">12</td><td class="num strong">24</td><td>доступен</td></tr><tr data-category="colony" data-option-id="colony:trade:Luna"><td>colony:trade:Luna</td><td class="num">4</td><td class="num strong">8</td><td>доступен</td></tr></tbody>
-</table>
-<p class="muted">Демонстрационный вход: Luna build net 12 M€, trade net 4 M€.</p>
+<section id="colonies">
+<h3>Остался ли выгодный рейс?</h3>
+<p>Проверьте свободные флоты, доступные планшеты и оплату. Если на Луне можно взять 10 M€ за 9 M€, а там только колония лидера, вы получите одну монету чистыми и подарите лидеру две. Что откроет вам эта монета?</p>
 </section>
-
-<section id="actions" data-section="actions">
-<h2>Действия: техническая таблица</h2>
-<p>Существующая оценка действия переводится в единицы контракта: <code>score</code> 0–100 уже равен <code>decisionScore</code>, а <code>valueMc = score / 2</code>. Заблокированное действие остаётся в списке с <code>available:false</code> и причиной <code>blocked:…</code>.</p>
-<table data-table="actions">
-<thead><tr><th>Кандидат</th><th class="num">valueMc</th><th class="num">decisionScore</th></tr></thead>
-<tbody><tr data-category="action" data-option-id="action:demo-card-ability"><td>Условный пример действия</td><td class="num">25,5</td><td class="num strong">51</td></tr><tr data-category="action" data-option-id="action:demo-card-action"><td>Действие карты</td><td class="num">—</td><td class="num strong">—</td></tr></tbody>
-</table>
-<p class="muted">Примеры входа: готовый decisionScore 51 и score 60 (→ valueMc 30, decisionScore 60).</p>
+<section id="actions">
+<h3>Что осталось на синих картах?</h3>
+<p>Сначала найдите доступные действия, потом проверьте их цену. Если кислород уже на максимуме, обмен микробов на шаг кислорода не принесёт рейтинга. Посмотрите, не пригодятся ли ресурсы для награды «Эксцентрик».</p>
 </section>
-
-<section id="win-probability" data-section="win-probability">
-<h2>Вероятность победы и ΔP</h2>
-<p>Для 3 игроков подключена модель <code>state-win-v2</code>: она возвращает сумму вероятностей 1, не использует скрытые руки и падает в <code>unavailable</code>, если модель не прошла gate, число игроков не откалибровано или не хватает публичных признаков. Для 2 игроков модель пока недоступна.</p>
-<div class="metric-grid">
-<div class="metric"><div class="label">Holdout LogLoss</div><div class="value">0,97</div><div class="hint">uniform 1,1</div></div>
-<div class="metric"><div class="label">Holdout Brier</div><div class="value">0,58</div><div class="hint">uniform 0,66</div></div>
-<div class="metric"><div class="label">Top-1 accuracy</div><div class="value">0,53</div><div class="hint">uniform 0,37</div></div>
-<div class="metric"><div class="label">ECE</div><div class="value">0,04</div><div class="hint">≤ 0.18 по gate</div></div>
-</div>
-<p>Пример для публичного состояния 3p (generation 5, достижение Mayor, цена VP 5.5, модель state-win-v2-3p-ae9b231958):</p>
-<div class="metric-grid">
-<div class="metric" data-win-probability-player="blue"><div class="label">blue</div><div class="value">11,97%</div></div>
-<div class="metric" data-win-probability-player="green"><div class="label">green</div><div class="value">6,92%</div></div>
-<div class="metric" data-win-probability-player="red"><div class="label">red</div><div class="value">81,11%</div></div>
-</div>
-<p>Для достижения Mayor в этом примере калиброванный <code>winProbabilityDelta = +5,8 п.п.</code>. ΔP — изменение вероятности победы перспективного игрока в процентных пунктах после детерминированного публичного изменения состояния; для недетерминированных эффектов он остаётся <code>null</code>.</p>
+<section id="win-probability">
+<h3>Что будет, если партия закончится сейчас?</h3>
+<p>Представьте, что соперник закрывает последний параметр. Прибавьте растения из финального производства и проверьте, где ещё можно поставить лес. Если вы рассчитываете на следующее поколение, назовите конкретное препятствие, которое помешает сопернику закончить игру.</p>
 </section>
-
-<section id="tierlist" data-section="tierlist">
-<h2>Как это связано с tierlist</h2>
-<p>Tier-листы карт, корпораций, прелюдий и CEO ранжируют долгосрочное качество карт. Этот гайд показывает, как один и тот же <code>TurnScoringReportV1</code> оценивает решения текущего хода в пяти категориях и как они попадают в advisor, smartbot и диагностику.</p>
+<section id="tierlist">
+<h3>Есть ли время на сильную карту?</h3>
+<p>Рейтинг карты помогает при выборе из нескольких проектов. Перед пасом важнее остаток времени. Если действие даст первое животное сейчас, а второе только в следующем поколении, при близком финале рассчитывайте на одно.</p>
 </section>
 </div>
 </details>

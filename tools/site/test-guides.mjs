@@ -33,12 +33,14 @@ try {
         nodes.filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.hash));
       assert.deepEqual(broken, [], link);
       const text = await page.locator('body').textContent();
-      assert.doesNotMatch(text, /за первое выполнение условия|первый выполнивший условие|за первое, второе и третье место|demo-media-group|Действие карты — бесплатный бонус/i, link);
+      assert.doesNotMatch(text, /за первое выполнение условия|первый выполнивший условие|за первое, второе и третье место|при покупке карты от 20 M€|Действие карты — бесплатный бонус/i, link);
       if (link.endsWith('/turn-scoring-guide.html')) {
         assert.match(text, /отдельное действие и 8 M€/);
         assert.match(text, /Второе место приносит 2 очка только при трёх и более игроках/);
         assert.match(text, /раз за поколение/);
-        assert.equal(await page.locator('[data-category="action"]').getByText('Media Group').count(), 0);
+        assert.match(text, /«Медиа-холдинг» срабатывает сам/);
+        assert.equal(await page.locator('#awards tbody tr').count(), 3);
+        assert.doesNotMatch(text, /decisionScore|valueMc|Media Group/);
       }
       await page.locator('#developer-reference').evaluateAll(nodes => nodes.forEach(n => n.open = true));
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
