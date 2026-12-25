@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readdirSync} from 'node:fs';
 import {chromium} from 'playwright';
 
 const browser = await chromium.launch({headless: true});
@@ -11,14 +12,35 @@ try {
   });
   const base = process.env.SITE_BASE_URL;
   const {cards} = await (await page.request.get(base + '/wiki/wiki-data.json')).json();
-  for (const width of [1280, 390]) {
+  const chapters = readdirSync(new URL('../../apps/tm-site/src/', import.meta.url))
+    .filter(name => name.endsWith('-guide.html') || name === 'crisis-rules.html');
+  for (const width of [1280, 390, 320]) {
     await page.setViewportSize({width, height: 900});
     await page.goto(base + '/wiki/index.html');
     const links = await page.locator('#guides .guide-link').evaluateAll(nodes => nodes.map(n => n.href));
-    assert.equal(new Set(links).size, 14);
+    assert.deepEqual(links.map(link => new URL(link).pathname.slice(1)).sort(), chapters.sort());
     for (const link of links) {
       await page.goto(link);
       assert.equal(await page.locator('.cover-art').count(), 1);
+      const example = page.locator('.position');
+      assert.equal(await example.locator('dd').count(), 3, link);
+      await example.locator('summary').click();
+      assert.ok(await example.locator('details p').isVisible(), link);
+      const index = links.indexOf(link);
+      const neighbours = await page.locator('.chapter-nav a').evaluateAll(nodes => nodes.map(n => n.href));
+      assert.deepEqual(neighbours, [links.at(index - 1), links[(index + 1) % links.length]]);
+      const broken = await page.locator('a[href^="#"]').evaluateAll(nodes =>
+        nodes.filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.hash));
+      assert.deepEqual(broken, [], link);
+      const text = await page.locator('body').textContent();
+      assert.doesNotMatch(text, /за первое выполнение условия|первый выполнивший условие|за первое, второе и третье место|demo-media-group|Действие карты — бесплатный бонус/i, link);
+      if (link.endsWith('/turn-scoring-guide.html')) {
+        assert.match(text, /отдельное действие и 8 M€/);
+        assert.match(text, /Второе место приносит 2 очка только при трёх и более игроках/);
+        assert.match(text, /раз за поколение/);
+        assert.equal(await page.locator('[data-category="action"]').getByText('Media Group').count(), 0);
+      }
+      await page.locator('#developer-reference').evaluateAll(nodes => nodes.forEach(n => n.open = true));
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
       assert.equal(overflow, false, link + ' overflows at ' + width);
       const table = page.locator('table[data-ratings]');

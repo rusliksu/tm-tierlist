@@ -34,7 +34,7 @@ for (const label of ['Слабо', 'Нормально', 'Сильно']) {
   assert.ok(beginner.includes('>' + label + '<'), 'scale label missing: ' + label);
 }
 assert.ok(beginner.includes('data-glossary'), 'glossary must be in beginner part');
-assert.ok(details.includes('<summary>Для разработчиков и подробных расчётов: примеры корпораций и таблица</summary>'), 'developer details summary missing');
+assert.ok(details.includes('<summary>Справочник · примеры корпораций и таблица</summary>'), 'reference summary missing');
 assert.ok(details.includes('data-table="corporation-examples"'), 'corporation examples table must live in details');
 assert.equal((details.match(/data-corp="/g) || []).length, 9, 'examples table must list nine corporations');
 for (const fact of ['57 M€', '23 M€', '10 титана', '38 M€', '45 M€', '40 M€', '48 M€', '42 M€', '30 M€', '50 M€', 'КредиКор', 'ФобоЛог', 'Пойнт Луна', 'Посейдон', 'Аридор', 'Торгейт', 'Гелион', 'Гильдия Горняков', 'Полифемос']) {

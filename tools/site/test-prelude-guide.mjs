@@ -34,7 +34,7 @@ for (const label of ['Слабо', 'Нормально', 'Сильно']) {
   assert.ok(beginner.includes('>' + label + '<'), 'scale label missing: ' + label);
 }
 assert.ok(beginner.includes('data-glossary'), 'glossary must be in beginner part');
-assert.ok(details.includes('<summary>Для разработчиков и подробных расчётов: рейтинг прелюдий и разборы</summary>'), 'developer details summary missing');
+assert.ok(details.includes('<summary>Справочник · рейтинг прелюдий и разборы</summary>'), 'reference summary missing');
 assert.ok(details.includes('data-ratings="preludes"'), 'ratings table must live in developer details');
 assert.equal((details.match(/<tr data-card=/g) || []).length, 126, 'ratings table must keep all prelude rows');
 assert.ok(details.includes('guide-ratings.js'), 'ratings updater script must stay connected');

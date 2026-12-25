@@ -34,7 +34,7 @@ for (const label of ['Слабо', 'Нормально', 'Сильно']) {
   assert.ok(beginner.includes('>' + label + '<'), 'scale label missing: ' + label);
 }
 assert.ok(beginner.includes('data-glossary'), 'glossary must be in beginner part');
-assert.ok(details.includes('<summary>Для разработчиков и подробных расчётов: таблица колоний и разборы</summary>'), 'developer details summary missing');
+assert.ok(details.includes('<summary>Справочник · таблица колоний и разборы</summary>'), 'reference summary missing');
 assert.ok(details.includes('data-table="colonies-reference"'), 'colonies reference table must live in developer details');
 assert.equal((details.match(/data-colony="/g) || []).length, 11, 'colonies reference table must list eleven colonies');
 for (const id of ['colonies', 'trade', 'turmoil']) {
