@@ -83,8 +83,8 @@
     },
     {
       "path": "data/evaluations.json",
-      "bytes": 2985326,
-      "modified": "sha256:b332d17944bede01",
+      "bytes": 3008042,
+      "modified": "sha256:1ee3a61cde8d0a05",
       "publicSafe": true
     },
     {
@@ -2021,6 +2021,27 @@
       "relatedCards": [
         "Olympus Conference",
         "Deuterium Export"
+      ]
+    },
+    "Aristarchus": {
+      "name": "Aristarchus",
+      "score": 79,
+      "tier": "B",
+      "type": "corporation",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Аристарх",
+      "notesRu": {
+        "economy": "На старте 33 М€. Два выхода ровно в ноль дают суммарно ещё 20 М€, три — 30 М€.",
+        "reasoning": "Метки Венеры, Земли и Юпитера работают сразу. Для действия нужно оставить ровно 0 М€, поэтому заранее считайте оплату металлами и порядок покупок.",
+        "when_to_pick": "Берите с картами за планетные метки и набором цен, позволяющим обнулить счёт уже в первом поколении."
+      },
+      "relatedCards": [
+        "Miranda Resort",
+        "Terraforming Ganymede",
+        "Interplanetary Trade"
       ]
     },
     "Aristarchus Road Network": {
@@ -4667,6 +4688,26 @@
         "Urbanized Area"
       ]
     },
+    "Committee Representative": {
+      "name": "Committee Representative",
+      "score": 73,
+      "tier": "B",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 2,
+      "nameRu": "Представитель комитета",
+      "notesRu": {
+        "economy": "Два шага рейтинга стоят около 14 М€. Делегат экономит до 5 М€, бесплатное финансирование первой награды — ещё 8 М€.",
+        "reasoning": "Награду придётся выбрать до того, как соперники раскроют планы. Финансирование не гарантирует очков, зато доход от рейтинга идёт с первого поколения.",
+        "when_to_pick": "Берите, если стартовая рука уже даёт преимущество в доступной награде."
+      },
+      "relatedCards": [
+        "Mars Coalition",
+        "Septem Tribus"
+      ]
+    },
     "Committee to Form a Committee": {
       "name": "Committee to Form a Committee",
       "score": 48,
@@ -5052,6 +5093,27 @@
         "when_to_pick": "Если конкретная прибавка сразу решает проблему со следующим производством."
       },
       "relatedCards": []
+    },
+    "Corporate Alliance": {
+      "name": "Corporate Alliance",
+      "score": 76,
+      "tier": "B",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Корпоративный альянс",
+      "notesRu": {
+        "economy": "Производство 1 титана и 1 М€ стоит около 18 М€. Два делегата в «Единстве» дополнительно экономят до 10 М€.",
+        "reasoning": "Титан приносит пользу с первого производства, если есть куда его тратить. Два голоса помогают провести «Единство», но сами по себе не гарантируют победу партии.",
+        "when_to_pick": "Берите с дорогими космическими проектами. Без них титан может пролежать несколько поколений."
+      },
+      "relatedCards": [
+        "PhoboLog",
+        "Advanced Alloys",
+        "Manutech"
+      ]
     },
     "Corporate Archives": {
       "name": "Corporate Archives",
@@ -8773,6 +8835,26 @@
         "Kelp Farming"
       ]
     },
+    "Fortified Outpost": {
+      "name": "Fortified Outpost",
+      "score": 64,
+      "tier": "C",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 2,
+      "nameRu": "Укреплённый форпост",
+      "notesRu": {
+        "economy": "Город и лес дают две возможности собрать бонусы клеток. За размещение нужно заплатить 10 М€.",
+        "reasoning": "Соседний лес сразу даёт очко городу, собственное очко и шаг кислорода. Дальнейшая выгода зависит от места для новых лесов и оставшегося бюджета.",
+        "when_to_pick": "Берите, если после уплаты 10 М€ хватит денег на ключевой проект, а на поле есть две выгодные соседние клетки."
+      },
+      "relatedCards": [
+        "Tharsis Republic",
+        "EcoLine"
+      ]
+    },
     "Free City": {
       "name": "Free City",
       "score": 48,
@@ -10058,6 +10140,27 @@
       },
       "relatedCards": []
     },
+    "Green Mars Initiative": {
+      "name": "Green Mars Initiative",
+      "score": 66,
+      "tier": "C",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Инициатива «Зелёный Марс»",
+      "notesRu": {
+        "economy": "Лес даёт 1 ПО, шаг кислорода и бонус клетки. Два делегата в партии зелёных заменяют до 10 М€ расходов.",
+        "reasoning": "Первый лес закрепляет удобный участок для дальнейшей застройки. Дивиденды зависят от победы партии, а растительной метки у прелюдии нет.",
+        "when_to_pick": "Берите, если лес можно поставить у своего города или на клетку с растениями для следующего леса."
+      },
+      "relatedCards": [
+        "Tharsis Republic",
+        "EcoLine",
+        "Mars Coalition"
+      ]
+    },
     "Greenery Embellishment": {
       "name": "Greenery Embellishment",
       "score": 58,
@@ -10506,6 +10609,26 @@
         "Research Network",
         "Experimental Forest",
         "Acquired Space Agency"
+      ]
+    },
+    "Heat First Initiative": {
+      "name": "Heat First Initiative",
+      "score": 61,
+      "tier": "C",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 2,
+      "nameRu": "Инициатива «Сначала тепло»",
+      "notesRu": {
+        "economy": "Два шага температуры дают около 14 М€ ценности через рейтинг. Ещё два делегата идут к кельвинистам.",
+        "reasoning": "Ускоряет игру и приближает температурные требования проектов. Без таких проектов результат сильно зависит от борьбы за партию.",
+        "when_to_pick": "Берите под ранние карты с минимальной температурой или ради лидерства у кельвинистов."
+      },
+      "relatedCards": [
+        "Lake Marineris",
+        "Mars Coalition"
       ]
     },
     "Heat Trappers": {
@@ -11971,6 +12094,26 @@
       },
       "relatedCards": []
     },
+    "Intellectualist Movement": {
+      "name": "Intellectualist Movement",
+      "score": 54,
+      "tier": "D",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 2,
+      "nameRu": "Движение интеллектуалов",
+      "notesRu": {
+        "economy": "Три случайные карты стоят примерно 10–12 М€, два делегата у учёных экономят до 10 М€.",
+        "reasoning": "Можно сразу расширить выбор проектов, но денег и производства прелюдия не даёт. Делегаты у учёных не заменяют научные метки.",
+        "when_to_pick": "Берите при избытке стартовых денег и слабом выборе проектов, особенно если нужен лидер у учёных."
+      },
+      "relatedCards": [
+        "Septem Tribus",
+        "Political Alliance"
+      ]
+    },
     "Interplanetary Advertising Network": {
       "name": "Interplanetary Advertising Network",
       "score": 60,
@@ -12914,6 +13057,26 @@
         "Standard Technology",
         "CrediCor",
         "Tharsis Republic"
+      ]
+    },
+    "Labour Union": {
+      "name": "Labour Union",
+      "score": 77,
+      "tier": "B",
+      "type": "corporation",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 2,
+      "nameRu": "Профсоюз",
+      "notesRu": {
+        "economy": "На старте 55 М€. Три стандартных проекта экономят 12 М€, пять — 20 М€.",
+        "reasoning": "Дешёвые стандартные проекты помогают закрывать параметры и занимать поле. В фазу производства придётся сбросить всё сверх шести карт, поэтому копить дорогие проекты рискованно.",
+        "when_to_pick": "Берите для быстрой игры через стандартные проекты, если можете регулярно разыгрывать купленные карты."
+      },
+      "relatedCards": [
+        "Standard Technology",
+        "Rover Construction"
       ]
     },
     "Lagrange Observatory": {
@@ -14728,6 +14891,26 @@
       },
       "relatedCards": []
     },
+    "Mars Coalition": {
+      "name": "Mars Coalition",
+      "score": 70,
+      "tier": "B",
+      "type": "corporation",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 2,
+      "nameRu": "Марсианская коалиция",
+      "notesRu": {
+        "economy": "На старте 40 М€. Три дополнительных делегата из резерва заменяют до 15 М€ платных отправок.",
+        "reasoning": "Делегат каждый раунд помогает перехватывать лидерство. Когда доминирующая партия отличается от правящей, можно пользоваться и её политикой. При пустом резерве действие недоступно.",
+        "when_to_pick": "Берите, если собираетесь бороться за председательство или можете использовать сразу две политики."
+      },
+      "relatedCards": [
+        "Political Alliance",
+        "Corporate Alliance"
+      ]
+    },
     "Mars Direct": {
       "name": "Mars Direct",
       "score": 70,
@@ -15329,6 +15512,26 @@
       },
       "relatedCards": [
         "Research"
+      ]
+    },
+    "Martian Republic": {
+      "name": "Martian Republic",
+      "score": 56,
+      "tier": "C",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 2,
+      "nameRu": "Марсианская республика",
+      "notesRu": {
+        "economy": "Город стоит около 8 М€ до бонуса клетки. К нему идут 3 М€ и два делегата в партии «Марс прежде всего».",
+        "reasoning": "Город можно поставить у перспективных лесов. Меток города и строительства на самой прелюдии нет, поэтому для партийных выплат нужны другие карты.",
+        "when_to_pick": "Берите ради хорошего места под город, особенно если уже можете посадить рядом лес."
+      },
+      "relatedCards": [
+        "Tharsis Republic",
+        "Fortified Outpost"
       ]
     },
     "Martian Safari": {
@@ -18918,6 +19121,46 @@
         "Steelworks"
       ]
     },
+    "Perseverance Landing": {
+      "name": "Perseverance Landing",
+      "score": 58,
+      "tier": "C",
+      "type": "project",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 2,
+      "nameRu": "Посадка «Персеверанса»",
+      "notesRu": {
+        "economy": "С покупкой карта стоит 4 М€. Клетка с двумя единицами стали окупает эту сумму, если есть на что потратить сталь.",
+        "reasoning": "За 1 М€ получаете космическую метку и тайл. Рядом не должно быть ни одного тайла, поэтому поздно в игре подходящие места могут закончиться.",
+        "when_to_pick": "Берите, если видите свободную изолированную клетку с сильным бонусом или нужна дешёвая космическая метка."
+      },
+      "relatedCards": [
+        "Mining Guild",
+        "Space Station"
+      ]
+    },
+    "Perseverance Landing:ares": {
+      "name": "Perseverance Landing:ares",
+      "score": 59,
+      "tier": "C",
+      "type": "project",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 2,
+      "nameRu": "Посадка «Персеверанса» (Арес)",
+      "notesRu": {
+        "economy": "Цена с покупкой — 4 М€. Каждое последующее размещение рядом даёт строителю 1 М€.",
+        "reasoning": "Сначала нужна изолированная клетка. Соседство можно использовать при своей застройке, но получить эту монету могут и соперники.",
+        "when_to_pick": "Берите, когда можете занять хорошую изолированную клетку и сами застроить соседние участки."
+      },
+      "relatedCards": [
+        "Mining Guild",
+        "Terrain Acquisition"
+      ]
+    },
     "Personal Agenda": {
       "name": "Personal Agenda",
       "score": 74,
@@ -19958,6 +20201,26 @@
         "Terraforming Deal",
         "Terraforming Contract",
         "UNMI Contractor"
+      ]
+    },
+    "Preservationist Campaign": {
+      "name": "Preservationist Campaign",
+      "score": 48,
+      "tier": "D",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 2,
+      "nameRu": "Кампания за сохранение Марса",
+      "notesRu": {
+        "economy": "Из 18 М€ вычтите примерно 7 М€ за потерянный шаг рейтинга. Остальная ценность зависит от двух делегатов у красных.",
+        "reasoning": "Деньги доступны сразу, но потеря рейтинга снижает доход и отнимает очко. Лидерство у красных оправдывает размен лишь при подходящей политической ситуации.",
+        "when_to_pick": "Берите, если 18 М€ сразу запускают дорогой проект и вы планируете бороться за красных."
+      },
+      "relatedCards": [
+        "Mars Coalition",
+        "Political Alliance"
       ]
     },
     "Price Wars": {
@@ -25425,6 +25688,27 @@
         "Standard Technology"
       ]
     },
+    "Terrain Acquisition": {
+      "name": "Terrain Acquisition",
+      "score": 62,
+      "tier": "C",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Приобретение участков",
+      "notesRu": {
+        "economy": "Три карты строительства стоят примерно 10–12 М€. Четыре маркера сохраняют за вами участки, но не дают бонусов размещения.",
+        "reasoning": "Можно защитить места под города и леса или сохранить доступ к металлам. Чтобы забрать бонусы, придётся отдельно построить тайлы.",
+        "when_to_pick": "Берите с запасом стали и планом застройки нескольких конкретных клеток."
+      },
+      "relatedCards": [
+        "Mining Guild",
+        "Advanced Alloys",
+        "Tharsis Republic"
+      ]
+    },
     "Terrain Lease": {
       "name": "Terrain Lease",
       "score": 53,
@@ -25500,6 +25784,27 @@
         "when_to_pick": "Позже в игре, если у вас много меток зданий и выполнено условие партии."
       },
       "relatedCards": []
+    },
+    "Tharsis Prototype City": {
+      "name": "Tharsis Prototype City",
+      "score": 75,
+      "tier": "B",
+      "type": "prelude",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Опытный город Фарсиды",
+      "notesRu": {
+        "economy": "Город, производство 1 М€ и 1 энергии дают около 21 М€ до учёта трёх меток. Бонусы клетки не выдаются.",
+        "reasoning": "Метки энергии, строительства и города помогают выполнить ранние требования. Город лучше поставить там, где будут леса, сохранив богатую клетку под другой тайл.",
+        "when_to_pick": "Берите, когда первый проект требует производства энергии или в руке есть карты, считающие метки строительства."
+      },
+      "relatedCards": [
+        "Manutech",
+        "Tharsis Republic",
+        "Steelworks"
+      ]
     },
     "Tharsis Pumping Hub": {
       "name": "Tharsis Pumping Hub",
@@ -28494,12 +28799,12 @@
     }
   },
   "evaluationStats": {
-    "cards": 1367,
+    "cards": 1382,
     "tierCounts": {
       "A": 107,
-      "B": 361,
-      "C": 641,
-      "D": 242,
+      "B": 367,
+      "C": 648,
+      "D": 244,
       "F": 6,
       "S": 10
     },
@@ -28507,15 +28812,15 @@
       "active": 90,
       "automated": 121,
       "ceo": 37,
-      "corporation": 122,
+      "corporation": 125,
       "event": 61,
-      "prelude": 137,
-      "project": 799
+      "prelude": 147,
+      "project": 801
     },
     "timingProfileCards": 152,
-    "defaultPlaylineCards": 1367,
+    "defaultPlaylineCards": 1382,
     "cotdLinkedCards": 501,
-    "synergyRows": 1100
+    "synergyRows": 1115
   },
   "reportStats": {
     "totalReports": 67,
@@ -43771,8 +44076,8 @@
         {
           "path": "data/evaluations.json",
           "exists": true,
-          "bytes": 2985326,
-          "modified": "sha256:b332d17944bede01",
+          "bytes": 3008042,
+          "modified": "sha256:1ee3a61cde8d0a05",
           "publicSafe": true
         },
         {
@@ -44171,5 +44476,5 @@
     "privacyMode": "public-safe metadata only",
     "note": "This file is generated from canonical data, report metadata, npm scripts, and source metadata. Runtime logs and private game data are intentionally not embedded."
   },
-  "ratingsCommit": "b8dfd40efe9c3c05bfbbdf4a1a4ffa9ef91abd31"
+  "ratingsCommit": "1eaf4a2baf9f729e19b1172f9037fa9ff1e19e0b"
 }
