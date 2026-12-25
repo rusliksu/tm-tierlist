@@ -42,7 +42,7 @@ assert.ok(details.includes('guide-ratings.js'), 'ratings updater script must sta
 for (const id of ['mechanics', 'tierlist', 'synergies', 'draft', 'mistakes']) {
   assert.ok(guide.includes('id="' + id + '"'), 'legacy anchor must be preserved: ' + id);
 }
-for (const fact of ['21 M€', '30 M€', '42 M€', 'Проект Эдем', 'Биолаборатория', 'Пойнт Луна', 'Подконтрольный банк', 'ФобоЛог', 'Поставка снабжения', 'ЭкоЛайн', 'Экспериментальный лес', 'Посейдон', 'Ранняя колонизация']) {
+for (const fact of ['21 M€', '30 M€', '42 M€', 'Project Eden', 'Biolab', 'Point Luna', 'Allied Bank', 'PhoboLog', 'Supply Drop', 'EcoLine', 'Experimental Forest', 'Poseidon', 'Early Colonization']) {
   assert.ok(guide.includes(fact), 'prelude guide fact missing: ' + fact);
 }
 console.log('Prelude guide checks: OK (' + preludeCount + ' preludes)');

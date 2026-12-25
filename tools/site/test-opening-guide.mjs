@@ -36,7 +36,7 @@ for (const label of ['Слабо', 'Нормально', 'Сильно']) {
 assert.ok(beginner.includes('data-glossary'), 'glossary must be in beginner part');
 assert.ok(details.includes('<summary>Для разработчиков и подробных расчётов: таблицы и точные примеры</summary>'), 'developer details summary missing');
 assert.ok(details.includes('data-table="opening-budget"'), 'budget table must live in developer details');
-for (const fact of ['КредиКор', '57 M€', 'ФобоЛог', '23 M€', '10 титана', 'Пойнт Луна', '38 M€', 'Проект Эдем']) {
+for (const fact of ['CrediCor', '57 M€', 'PhoboLog', '23 M€', '10 титана', 'Point Luna', '38 M€', 'Project Eden']) {
   assert.ok(guide.includes(fact), 'opening example fact missing: ' + fact);
 }
 console.log('Opening guide checks: OK');

@@ -42,7 +42,7 @@ for (const id of ['model', 'minimum', 'formula', 'draft', 'synergy', 'winning', 
   assert.ok(guide.includes('id="' + id + '"'), 'legacy anchor must be preserved: ' + id);
 }
 assert.ok(guide.includes('reports/tm_meta_vk_doc_our_setups_2026-06-01.pdf'), 'full PDF link missing');
-for (const fact of ['8 M€', '5 очков', '3 M€', '14 M€', '17 M€', '18 M€', '23 M€', '25 M€', 'Пойнт Луна', 'Офис на Земле', 'Марсианского университета', 'Птиц']) {
+for (const fact of ['8 M€', '5 очков', '3 M€', '14 M€', '17 M€', '18 M€', '23 M€', '25 M€', 'Point Luna', 'Earth Office', 'Mars University', 'Birds']) {
   assert.ok(guide.includes(fact), 'meta-thinking fact missing: ' + fact);
 }
 console.log('Meta-thinking guide checks: OK');
