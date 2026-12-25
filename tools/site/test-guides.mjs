@@ -15,7 +15,7 @@ try {
     await page.setViewportSize({width, height: 900});
     await page.goto(base + '/wiki/index.html');
     const links = await page.locator('#guides .guide-link').evaluateAll(nodes => nodes.map(n => n.href));
-    assert.equal(new Set(links).size, 13);
+    assert.equal(new Set(links).size, 14);
     for (const link of links) {
       await page.goto(link);
       assert.equal(await page.locator('.cover-art').count(), 1);

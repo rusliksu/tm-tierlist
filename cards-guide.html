@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="sentry-client.js" defer></script>
+<title>Карты проектов — Покорение Марса</title>
+<meta name="description" content="Понятный гайд по картам проектов в Покорении Марса: какие бывают карты, 7 правил выбора с примерами, шкала и словарь.">
+<link rel="stylesheet" href="field-guide.css">
+<style>
+* { box-sizing: border-box; }
+.guide-page { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; }
+.guide-page .container { max-width: 1060px; }
+section { background: #16213e; border: 1px solid #0f3460; border-radius: 10px; padding: 22px; margin: 18px 0; }
+h2 { margin: 0 0 12px; color: #ffb47c; font-size: 25px; line-height: 1.25; }
+h3 { margin: 0 0 8px; color: #fff; font-size: 18px; }
+p { margin: 8px 0; color: #d3dcee; }
+.lead { font-size: 17px; color: #e6edf9; }
+.option-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 16px 0 6px; }
+.option-card { background: #101b36; border: 1px solid #1f3b6b; border-top: 3px solid #4cc9f0; border-radius: 8px; padding: 16px; }
+.option-card:nth-child(2) { border-top-color: #7bd88f; }
+.option-card:nth-child(3) { border-top-color: #ffd166; }
+.option-card:nth-child(4) { border-top-color: #b388ff; }
+.option-card:nth-child(5) { border-top-color: #ff9f68; }
+.option-card p { font-size: 15px; }
+.option-card .when { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #2b4c80; color: #b9c8e2; font-size: 14px; }
+.option-card .when strong { color: #ffd166; }
+.rule-list { list-style: none; margin: 16px 0 0; padding: 0; }
+.rule-card { background: #101b36; border-left: 4px solid #e94560; border-radius: 8px; padding: 16px 18px; margin: 0 0 14px; }
+.rule-card h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 18px; }
+.rule-card .rule-num { color: #ff7b8e; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.rule-card p { margin: 6px 0; font-size: 15px; }
+.rule-example { margin-top: 10px; background: #0b1428; border-radius: 6px; padding: 10px 12px; font-size: 15px; color: #d8e1f3; }
+.rule-example strong { color: #ffd166; }
+.scale-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+.scale-card { background: #101b36; border-radius: 8px; padding: 16px; border: 1px solid #1f3b6b; }
+.scale-card .badge { display: inline-block; font-weight: 700; font-size: 17px; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+.scale-weak { border-color: #6b2d3a; }
+.scale-weak .badge { background: #4a1f2b; color: #ff9eae; }
+.scale-normal { border-color: #1f4f6b; }
+.scale-normal .badge { background: #173a52; color: #7ad7f5; }
+.scale-strong { border-color: #2c5c3a; }
+.scale-strong .badge { background: #183d28; color: #96e6a7; }
+.scale-card p { font-size: 15px; }
+.scale-card .example { margin-top: 8px; color: #b9c8e2; font-size: 14px; }
+.note { background: #0f1a33; border-left: 3px solid #ffd166; padding: 12px 14px; border-radius: 4px; color: #dfe8f7; margin: 16px 0 0; font-size: 15px; }
+.note strong { color: #ffd166; }
+.glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px 22px; margin: 16px 0 0; }
+.term { background: #101b36; border: 1px solid #1f3b6b; border-radius: 8px; padding: 12px 14px; }
+.term dt { color: #fff; font-weight: 700; font-size: 15px; }
+.term dd { margin: 4px 0 0; color: #c5d0e3; font-size: 15px; }
+details.developer-reference { background: #111a30; border: 1px solid #0f3460; border-radius: 10px; padding: 16px 18px; margin: 22px 0 0; }
+details.developer-reference summary { cursor: pointer; color: #9fb3d9; font-weight: 700; font-size: 16px; }
+details.developer-reference summary:hover { color: #ff7b8e; }
+.developer-body { margin-top: 16px; padding-top: 16px; border-top: 1px solid #0f3460; overflow-x: auto; }
+.developer-body h3 { color: #ffb47c; margin: 18px 0 8px; }
+.developer-body table { width: 100%; border-collapse: collapse; margin: 12px 0 4px; font-size: 14px; }
+.developer-body th, .developer-body td { border-bottom: 1px solid #0f3460; padding: 8px 9px; text-align: left; vertical-align: top; }
+.developer-body th { color: #9fb3d9; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 14px; }
+.links a { color: #ffb47c; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; }
+@media (max-width: 640px) { h2 { font-size: 22px; } section { padding: 17px; } }
+</style>
+</head>
+<body class="guide-page" data-cards-guide="v1">
+<div class="container">
+
+<div class="back"><a href="wiki/index.html#guides">← Все руководства</a> · <a href="index.html">Тир-лист</a></div>
+<header class="guide-cover illustration-cards">
+  <div class="intro"><span class="kicker">Покорение Марса · гайд по картам</span>
+  <h1>Как выбирать карты проектов</h1>
+  <p class="subtitle">Разберём, какие бывают карты, когда они окупаются и что проверить до покупки. Простые правила и примеры без сложных формул.</p></div>
+  <div class="cover-art" aria-hidden="true"></div>
+</header>
+
+<div class="toc">
+<strong>Содержание</strong>
+<a href="#cards-options">1. Какие бывают карты</a>
+<a href="#cards-rules">2. Семь правил выбора карты</a>
+<a href="#cards-scale">3. Шкала: слабо, нормально, сильно</a>
+<a href="#cards-glossary">4. Словарь терминов</a>
+</div>
+
+<section id="cards-options" data-section="cards-options">
+<h2>1. Какие бывают карты</h2>
+<p class="lead">Карта проекта — это основное действие в игре: вы платите за неё деньги и получаете эффект. Карты отличаются тем, когда и как они помогают.</p>
+<div class="option-grid">
+<article class="option-card" data-cards-option="immediate">
+<h3>Быстрый эффект</h3>
+<p>Карта сразу даёт результат: деньги, ресурсы, клетку на поле или шаг температуры. Например, «Офис на Земле» за 1 M€ даёт скидку 3 M€ на карты с меткой Земли.</p>
+<p class="when"><strong>Когда думать:</strong> если эффект нужен прямо сейчас и цена окупается.</p>
+</article>
+<article class="option-card" data-cards-option="production">
+<h3>Производство и экономика</h3>
+<p>Карта повышает доход денег, стали, титана, растений или энергии. «Спонсоры» за 6 M€ поднимают денежное производство на 2.</p>
+<p class="when"><strong>Когда думать:</strong> в начале партии, когда впереди много производств.</p>
+</article>
+<article class="option-card" data-cards-option="discount">
+<h3>Скидки и метки</h3>
+<p>Карта удешевляет следующие розыгрыши или даёт метку и добор. «Катапульта на Земле» за 23 M€ снижает цену следующих карт на 2 M€ и даёт 2 VP.</p>
+<p class="when"><strong>Когда думать:</strong> если впереди несколько подходящих покупок.</p>
+</article>
+<article class="option-card" data-cards-option="storage">
+<h3>Ресурсы на карте</h3>
+<p>Карта копит животных, микробов или другие ресурсы, которые превращаются в очки или эффект. «Птицы» дают очки за животных, «Экологическая зона» — 1 VP за каждых двух животных.</p>
+<p class="when"><strong>Когда думать:</strong> если можете наполнять карту и у вас есть время.</p>
+</article>
+<article class="option-card" data-cards-option="requirements">
+<h3>Требования и события</h3>
+<p>Карта требует кислород, метку или производство, либо срабатывает за событие. «Птицы» требуют 13% кислорода и снижения производства растений на 2; «Аэроторможение» возвращает 3 M€ и 3 тепла за космическое событие.</p>
+<p class="when"><strong>Когда думать:</strong> если требование уже выполнено или вы готовы его выполнить.</p>
+</article>
+</div>
+<p class="note"><strong>Важно:</strong> на обычном драфте карта стоит 3 M€ плюс цена розыгрыша. Если карта досталась бесплатно или уже куплена, считайте только предстоящие расходы. Обязательные скидки и снижение производства тоже часть цены.</p>
+</section>
+
+<section id="cards-rules" data-section="cards-rules">
+<h2>2. Семь правил выбора карты</h2>
+<ol class="rule-list">
+<li class="rule-card" data-rule="1">
+<h3><span class="rule-num">Правило 1</span> Считайте цену карты вместе с покупкой</h3>
+<p>К цене розыгрыша прибавляйте 3 M€ за покупку. Если карта уже у вас, считайте только предстоящие расходы и ресурсы.</p>
+<div class="rule-example"><strong>Пример:</strong> «Спонсоры» стоят 6 M€ и поднимают денежное производство на 2; с покупкой это 9 M€. После четырёх производств вернётся 8 M€, после пяти — 10 M€.</div>
+</li>
+<li class="rule-card" data-rule="2">
+<h3><span class="rule-num">Правило 2</span> Смотрите, когда карта окупится</h3>
+<p>Одни карты возвращают деньги сразу, другие — через несколько производств, третьи приносят очки только в конце. Считайте, успеет ли эффект сработать.</p>
+<div class="rule-example"><strong>Пример:</strong> «Птицы» стоят 10 M€ и требуют 13% кислорода и снижения производства растений на 2. С покупкой это 13 M€. Если успели трижды добавить по животному, три очка обойдутся в 13 M€; при одном действии цена каждого очка втрое выше.</div>
+</li>
+<li class="rule-card" data-rule="3">
+<h3><span class="rule-num">Правило 3</span> Сначала играйте скидки и добор</h3>
+<p>Карты, которые удешевляют следующие розыгрыши или дают новые карты, лучше выпускать раньше. Иначе скидка может не поместиться в стоимость проекта.</p>
+<div class="rule-example"><strong>Пример:</strong> «Офис на Земле» стоит 1 M€ и удешевляет розыгрыш метки Земли на 3 M€; с покупкой — 4 M€. Две полные скидки принесут 6 M€. Если второй проект стоит всего 1 M€, вся скидка на нём не поместится.</div>
+</li>
+<li class="rule-card" data-rule="4">
+<h3><span class="rule-num">Правило 4</span> Проверяйте требования до покупки</h3>
+<p>Карта с требованием может пролежать в руке полпартии. Назовите ожидаемое поколение розыгрыша и проверьте, кто и как может изменить условие.</p>
+<div class="rule-example"><strong>Пример:</strong> при нынешних 6% кислорода до «Птиц» нужно ещё семь шагов. Проверьте производство растений у всех игроков и то, куда чаще направляют действие мирового правительства.</div>
+</li>
+<li class="rule-card" data-rule="5">
+<h3><span class="rule-num">Правило 5</span> Не покупайте карты без плана</h3>
+<p>Выбранную карту можно не покупать. Если забрали её только ради того, чтобы она не досталась сопернику, 3 M€ тратить необязательно.</p>
+<div class="rule-example"><strong>Пример:</strong> восемь бесплатно полученных карт и восемь купленных отличаются на 24 M€. Четыре купленные и несыгранные карты стоят 12 M€, а продажа патентов вернёт только 4 M€ — разница равна цене достижения.</div>
+</li>
+<li class="rule-card" data-rule="6">
+<h3><span class="rule-num">Правило 6</span> Ресурсы на карте нужно наполнять</h3>
+<p>Карта с животными, микробами или аэростатами приносит пользу только тогда, когда на неё попадают ресурсы. Заранее проверьте, чем будете её наполнять.</p>
+<div class="rule-example"><strong>Пример:</strong> «Экологическая зона» реагирует на растения и животных; сама по себе метка микроба её не пополняет. «Грибок для сверхнизких температур» добавляет два микроба на «Поедателей реголита», а те тратят их на шаг кислорода — нужны оба действия и место на шкале.</div>
+</li>
+<li class="rule-card" data-rule="7">
+<h3><span class="rule-num">Правило 7</span> Сравнивайте карту с альтернативой</h3>
+<p>Сравните карту со стандартным проектом и с другой картой в руке. Иногда скидка на будущее хуже, чем очки или клетка прямо сейчас.</p>
+<div class="rule-example"><strong>Пример:</strong> «Катапульта на Земле» стоит 23 M€, снижает цену следующих карт на 2 M€ и даёт 2 VP. С покупкой это 26 M€, или тринадцать полных скидок до возврата всей суммы. «Антигравитация» добавляет ещё 2 M€ скидки: на четырёх проектах достаточной стоимости две скидки вместе сэкономят 16 M€.</div>
+</li>
+</ol>
+</section>
+
+<section id="cards-scale" data-section="cards-scale">
+<h2>3. Шкала: слабо, нормально, сильно</h2>
+<p>Оценивайте карту по тому, что она даёт в вашей партии: успеет ли окупиться, есть ли чем наполнить её ресурсы и что вы не сыграете вместо неё.</p>
+<div class="scale-grid">
+<div class="scale-card scale-weak" data-scale-level="weak">
+<span class="badge">Слабо</span>
+<p>Карта не успевает окупиться: требование не выполнено, ресурсы некуда класть или скидка не используется.</p>
+<p class="example"><strong>Пример:</strong> купить «Птиц» за 13 M€ с покупкой, когда сможете добавить только одно животное: цена очка втрое выше.</p>
+</div>
+<div class="scale-card scale-normal" data-scale-level="normal">
+<span class="badge">Нормально</span>
+<p>Понятная польза: карта окупается за несколько производств, даёт нужную скидку, метку или клетку.</p>
+<p class="example"><strong>Пример:</strong> «Спонсоры» за 6 M€ (+2 к денежному производству) — после четырёх производств возвращается 8 M€.</p>
+</div>
+<div class="scale-card scale-strong" data-scale-level="strong">
+<span class="badge">Сильно</span>
+<p>Карта запускает движок или сразу решает задачу в вашу пользу.</p>
+<p class="example"><strong>Пример:</strong> «Катапульта на Земле»: скидка 2 M€ на следующие карты и 2 VP. «Офис на Земле» с двумя полными скидками окупает покупку.</p>
+</div>
+</div>
+<p class="note"><strong>Сравнивайте альтернативы.</strong> Если карта кажется «нормальной», проверьте, не лучше ли в этот ход стандартный проект или другая карта из руки. Полный рейтинг — в <a href="output/tierlist_projects_ru.html">тир-листе проектных карт</a>.</p>
+</section>
+
+<section id="cards-glossary" data-section="cards-glossary">
+<h2>4. Словарь терминов</h2>
+<dl class="glossary" data-glossary>
+<div class="term"><dt>Карта проекта</dt><dd>Карта, которую вы играете из руки, оплачивая её стоимость. После розыгрыша она остаётся у вас и работает дальше.</dd></div>
+<div class="term"><dt>Покупка карты</dt><dd>Выбор карты из драфта. На обычном драфте стоит 3 M€.</dd></div>
+<div class="term"><dt>Стоимость розыгрыша</dt><dd>Сумма, которую нужно заплатить, чтобы сыграть карту. Иногда её можно оплатить ресурсами или уменьшить скидкой.</dd></div>
+<div class="term"><dt>Метка (tag)</dt><dd>Значок на карте, например «Земля», «Космос», «Строительство» или «Наука».</dd></div>
+<div class="term"><dt>Требование</dt><dd>Условие карты: кислород, температура, метка, производство или ресурс.</dd></div>
+<div class="term"><dt>Быстрый эффект</dt><dd>Результат, который срабатывает сразу при розыгрыше: деньги, клетка, ресурсы или шаг шкалы.</dd></div>
+<div class="term"><dt>Постоянный эффект</dt><dd>Способность карты, которая работает и после розыгрыша: скидка, доход или бонус за метки.</dd></div>
+<div class="term"><dt>Действие карты</dt><dd>Способность уже сыгранной карты, которую можно использовать в ход.</dd></div>
+<div class="term"><dt>Ресурсы на карте</dt><dd>Животные, микробы, аэростаты или другие жетоны, которые копятся на карте и дают очки или эффект.</dd></div>
+<div class="term"><dt>Скидка</dt><dd>Уменьшение цены следующих карт или стандартных проектов. Обычно действует только на подходящие карты.</dd></div>
+<div class="term"><dt>Окупаемость</dt><dd>Сколько производств, действий или покупок нужно, чтобы карта вернула вложенные деньги.</dd></div>
+<div class="term"><dt>VP (победные очки)</dt><dd>Очки, которые определяют победителя в конце партии.</dd></div>
+</dl>
+</section>
+
+<details id="developer-reference" class="developer-reference">
+<summary>Для разработчиков и подробных расчётов: примеры карт и таблица</summary>
+<div class="developer-body">
+<p class="note">Ниже — проверенные примеры карт из разборов и оценок тир-листа. Для обучения игре этот блок не обязателен; полный рейтинг — в тир-листе проектных карт.</p>
+<table data-table="card-examples">
+<thead><tr><th>Карта</th><th>Что делает</th><th>На что смотреть</th></tr></thead>
+<tbody>
+<tr data-card-example="sponsors"><td>Спонсоры</td><td>6 M€; +2 к денежному производству; с покупкой 9 M€.</td><td>После четырёх производств возвращается 8 M€, после пяти — 10 M€.</td></tr>
+<tr data-card-example="earth-office"><td>Офис на Земле</td><td>1 M€; скидка 3 M€ на карты с меткой Земли; с покупкой 4 M€.</td><td>Две полные скидки — 6 M€; если проект стоит 1 M€, скидка не помещается.</td></tr>
+<tr data-card-example="birds"><td>Птицы</td><td>10 M€; требует 13% кислорода и снижения производства растений на 2; животные дают VP.</td><td>Три животных и покупка — 13 M€ за 3 VP; при одном действии цена очка втрое выше.</td></tr>
+<tr data-card-example="earth-catapult"><td>Катапульта на Земле</td><td>23 M€; скидка 2 M€ на следующие карты; 2 VP.</td><td>С покупкой 26 M€; 13 полных скидок для возврата; «Антигравитация» добавляет ещё 2 M€.</td></tr>
+<tr data-card-example="greenhouses"><td>Теплицы</td><td>6 M€; по растению за каждый город в игре.</td><td>Может закрыть нехватку растения для леса.</td></tr>
+<tr data-card-example="ecological-zone"><td>Экологическая зона</td><td>Реагирует на растения и животных; 1 VP за каждых двух животных.</td><td>Сама по себе метка микроба её не пополняет.</td></tr>
+<tr data-card-example="fungus-regolith"><td>Грибок для сверхнизких температур + Поедатели реголита</td><td>Добавляют микробы и тратят их на шаг кислорода.</td><td>Нужны оба действия и место на шкале; проверьте цену одного шага.</td></tr>
+<tr data-card-example="mars-university"><td>Марсианский университет</td><td>Обмен карты при розыгрыше научной метки.</td><td>Проверьте, есть ли в руке ненужные карты для обмена.</td></tr>
+<tr data-card-example="olympus-conference"><td>Конференция на Олимпе</td><td>Копит научный ресурс и обменивает на карту при следующей научной метке.</td><td>Заранее проверьте, какие карты готовы обменять.</td></tr>
+<tr data-card-example="media-aerobraking"><td>Медиа-холдинг + Аэроторможение</td><td>3 M€ за событие; 3 M€ и 3 тепла за космическое событие.</td><td>Вместе 6 M€ и 3 тепла; сначала приготовьте полную сумму платежа.</td></tr>
+</tbody>
+</table>
+<p><a href="output/tierlist_projects_ru.html">Полный тир-лист проектных карт на русском</a> · <a href="output/tierlist_projects.html">English project cards tier list</a></p>
+</div>
+</details>
+
+<section id="next" data-section="next">
+<h2>Что дальше</h2>
+<p>Когда карта выбрана, проверьте, как она вписывается в стартовую руку и прелюдии. Если сомневаетесь — сравните её со стандартным проектом или другой картой из руки.</p>
+<div class="links">
+<a href="strategy-guide.html">Базовая стратегия</a>
+<a href="opening-guide.html">Первая раздача: корпорация и рука</a>
+<a href="prelude-guide.html">Как выбрать прелюдии</a>
+<a href="output/tierlist_projects_ru.html">Тир-лист проектных карт</a>
+<a href="wiki/index.html#guides">Все руководства</a>
+<a href="index.html">← К рейтингу карт</a>
+</div>
+</section>
+
+<footer>
+<p>Гайд для новичка. Примеры карт и таблица — в сворачиваемом блоке «Для разработчиков и подробных расчётов».</p>
+</footer>
+
+</div>
+</body>
+</html>
