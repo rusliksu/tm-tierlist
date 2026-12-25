@@ -4,12 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Terraforming Mars — Что делать в свой ход</title>
-<meta name="description" content="Понятный гайд для новичка: какие бывают ходы в Terraforming Mars, 7 правил выбора, простая шкала и словарь терминов.">
+<meta name="description" content="У вас одно или два действия. Сначала найдите то, которое соперник может у вас отнять. Как успеть объявить «Мэра»?">
+<link rel="stylesheet" href="field-guide.css">
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; background: #1a1a2e; color: #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; font-size: 16px; }
-.wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 64px; }
-header { border-bottom: 2px solid #0f3460; padding-bottom: 22px; margin-bottom: 24px; }
 .kicker { color: #9fb3d9; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
 h1 { margin: 6px 0 10px; font-size: 36px; line-height: 1.2; color: #e94560; }
 .subtitle { color: #c5d0e3; max-width: 820px; font-size: 17px; }
@@ -65,70 +64,82 @@ details.developer-reference summary:hover { color: #ff7b8e; }
 .developer-body table { width: 100%; border-collapse: collapse; margin: 12px 0 4px; font-size: 14px; }
 .developer-body th, .developer-body td { border-bottom: 1px solid #0f3460; padding: 8px 9px; text-align: left; vertical-align: top; }
 .developer-body th { color: #9fb3d9; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
-td.num, th.num { text-align: right; white-space: nowrap; }
-td.strong { color: #fff; font-weight: 700; }
-.muted { color: #8f9bb3; font-size: 12px; }
-.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
-.metric { background: #101b36; border: 1px solid #0f3460; border-radius: 8px; padding: 12px 14px; }
-.metric .label { color: #9fb3d9; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
-.metric .value { font-size: 21px; color: #fff; margin-top: 4px; }
-.metric .hint { color: #aeb8cc; font-size: 12px; margin-top: 4px; }
 .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 14px; }
-code { background: #0f1a33; padding: 1px 5px; border-radius: 4px; color: #ffd2d9; overflow-wrap: anywhere; }
-footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; }
-@media (max-width: 640px) { h1 { font-size: 29px; } h2 { font-size: 22px; } .wrap { padding: 20px 14px 48px; } section { padding: 17px; } }
+@media (max-width: 640px) { h1 { font-size: 29px; } h2 { font-size: 22px; } section { padding: 17px; } }
 </style>
 </head>
-<body data-turn-scoring-guide="v1">
-<div class="wrap">
-<nav><a href="index.html">← Назад к тир-листам</a> · <a href="strategy-guide.html#milestones">Стратегия: вехи и награды</a> · <a href="colonies-guide.html">Гайд по колониям</a></nav>
-<header>
-<div class="kicker">Terraforming Mars · понятный гайд для новичка</div>
-<h1>Что делать в свой ход</h1>
-<p class="subtitle">Сначала разберём, какие вообще бывают варианты хода, потом — 7 простых правил с примерами. В конце есть шкала «слабо / нормально / сильно», словарь терминов и отдельный блок для разработчиков.</p>
+<body class="guide-page" data-turn-scoring-guide="v1">
+<div class="container">
+<div class="back"><a href="wiki/index.html#guides">← Все руководства</a> · <a href="index.html">Тир-лист</a></div>
+<header class="guide-cover illustration-turn">
+  <div class="intro"><span class="kicker">Покорение Марса · 05 / 15</span><h1>Что делать в свой ход</h1>
+  <p class="subtitle">У вас одно или два действия. Сначала найдите то, которое соперник может у вас отнять.</p></div>
+  <div class="cover-art" aria-hidden="true"></div>
 </header>
+
+<aside class="position" aria-labelledby="position-title">
+  <div class="situation">
+    <strong>За игровым столом</strong>
+    <h2 id="position-title">Как успеть объявить «Мэра»?</h2>
+    <p>На Фарсиде осталось место для одного достижения. У соперника уже три города. Ваш ход начинается, и есть свободная клетка для города.</p>
+  </div>
+  <dl class="stock">
+    <div><dt>Ваши города</dt><dd>2 из 3</dd></div>
+    <div><dt>В кассе</dt><dd>33 M€</dd></div>
+    <div><dt>Достижения</dt><dd>2 из 3</dd></div>
+  </dl>
+  <details><summary>Разобрать ход</summary><p>Первым действием постройте город за 25 M€, вторым объявите «Мэра» за 8 M€. Если сначала сыграть другую карту, после постройки придётся передать ход. Соперник сможет объявить «Мэра» раньше вас.</p></details>
+</aside>
+<div class="toc"><strong>Содержание</strong>
+<a href="#turn-options">Варианты хода</a>
+<a href="#rules">Как выбрать действие</a>
+<a href="#scale">Сравнение ходов</a>
+<a href="#glossary">Словарь</a>
+</div>
 
 <section id="turn-options" data-section="turn-options">
 <h2>1. Какие бывают варианты хода</h2>
-<p class="lead">В свой ход вы обычно выбираете один из семи типов действий. Не нужно держать в голове формулы: сначала поймите, что именно вы делаете и зачем.</p>
+<p class="lead">В свой ход выполните одно или два действия и передайте ход либо сразу спасуйте. Можно ограничиться одним действием и вернуться к игре позже. Если вы пасуете, до следующего поколения обычных действий больше не будет.</p>
 <div class="option-grid">
 <article class="option-card" data-turn-option="project-card">
 <h3>Розыгрыш проекта</h3>
-<p>Сыграть карту проекта из руки, заплатив её стоимость. Карта сразу даёт эффект, а затем может приносить доход, ресурсы или действия.</p>
-<p class="when"><strong>Когда думать:</strong> если карта усиливает ваш план и вы можете позволить её оплатить.</p>
+<p>Оплатите и сыграйте карту проекта из руки. Карта сразу даёт эффект, а затем может приносить доход, ресурсы или действия.</p>
+<p class="when">После оплаты хватит денег на следующее действие?</p>
 </article>
 <article class="option-card" data-turn-option="milestone">
-<h3>Веха</h3>
-<p>Первый игрок, который выполнил условие, забирает <strong>5 VP</strong>. Например, веха «Мэр» даётся за 3 города. Веха достаётся один раз.</p>
-<p class="when"><strong>Когда думать:</strong> если вы уже близко к условию и можете успеть раньше соперников.</p>
+<h3>Достижение</h3>
+<p>На Фарсиде для «Мэра» нужно три своих города. Чтобы получить 5 очков, первым объявите достижение. На это нужны отдельное действие и 8 M€.</p>
+<p class="when">Вы уже близко к условию и можете успеть раньше соперников.</p>
 </article>
 <article class="option-card" data-turn-option="award">
 <h3>Награда</h3>
-<p>Награда присуждается в конце партии: <strong>5 VP за 1-е место</strong> и <strong>2 VP за 2-е</strong>. Чтобы она появилась в игре, кто-то должен её профинансировать — это стоит 8, 14 или 20 M€.</p>
-<p class="when"><strong>Когда думать:</strong> если вы уверены, что останетесь в призовой двойке.</p>
+<p>Первую награду финансируют за 8 M€, вторую за 14 M€, третью за 20 M€. В конце игры лидер получает 5 очков. Второе место приносит 2 очка только при трёх и более игроках. При ничьей за первое каждый лидер получает 5, второго места нет. Если несколько игроков делят второе место, каждый из них получает 2 очка.</p>
+<p class="when">Сравните свои будущие очки с очками ближайшего соперника.</p>
 </article>
 <article class="option-card" data-turn-option="standard-project">
 <h3>Стандартный проект</h3>
 <p>Готовое действие за деньги: озеленение, город, астероид, океан и другие. Например, «Город» стоит 25 M€ и даёт место под озеленения.</p>
-<p class="when"><strong>Когда думать:</strong> когда нужен быстрый темп, клетка на карте или кислород.</p>
+<p class="when">Сравните со стоимостью подходящей карты в руке.</p>
 </article>
 <article class="option-card" data-turn-option="colony-build">
 <h3>Основание колонии</h3>
-<p>Если вы играете с дополнением «Колонии», можно поставить свою колонию на Луну или другую планету. Она даёт бонус при основании и постоянную выгоду на всю партию.</p>
-<p class="when"><strong>Когда думать:</strong> когда нужно вложиться в доход на всю партию.</p>
+<p>За 17 M€ постройте колонию на свободном месте активного планшета. Вы сразу получите бонус постройки, а при каждой торговле с планшетом — бонус владельца.</p>
+<p class="when">Нужно вложиться в доход на всю партию.</p>
 </article>
 <article class="option-card" data-turn-option="colony-trade">
 <h3>Торговля</h3>
-<p>В том же дополнении можно отправить торговый флот на колонию и получить её разовый бонус. Это быстрый способ добыть нужный ресурс.</p>
-<p class="when"><strong>Когда думать:</strong> когда ресурс нужен прямо сейчас, а строить колонию дорого или долго.</p>
+<p>Отправьте свободный флот на активный планшет, где ещё нет флота. Обычно рейс стоит 9 M€, три энергии или три титана. Своей колонии там может и не быть.</p>
+<p class="when">Ресурс нужен прямо сейчас, а строить колонию дорого или долго.</p>
 </article>
 <article class="option-card" data-turn-option="action">
 <h3>Действие карты</h3>
-<p>Способность на карте, которую можно использовать в ход: получить ресурс, разместить тайл или продвинуть проект. Часто это ваш главный «бесплатный» темп.</p>
-<p class="when"><strong>Когда думать:</strong> если действие каждый раунд приближает вас к цели.</p>
+<p>Уже сыгранная карта со стрелкой позволяет выполнить действие обычно раз за поколение. Сначала заплатите всё, что указано слева от стрелки, затем получите результат справа.</p>
+<p class="when">Перед пасом проверьте, остались ли доступные действия.</p>
 </article>
+<article class="option-card" data-turn-option="greenery"><h3>Лес за растения</h3><p>Обычно восемь растений дают лес. По возможности разместите его рядом со своим жетоном. Пока кислород ниже 14%, повысьте его на шаг и получите ступень рейтинга.</p></article>
+<article class="option-card" data-turn-option="heat"><h3>Подъём температуры</h3><p>Обменяйте восемь тепла на шаг температуры. Достигнув −24 °C или −20 °C, поднимите производство тепла на 1. При 0 °C выложите океан, если они ещё остались.</p></article>
 </div>
-<p class="note"><strong>Важно:</strong> не все варианты доступны в каждой партии. Вехи и награды открываются по мере игры, колонии есть только в соответствующем дополнении, а действия — только на уже сыгранных картах. Розыгрыш проекта — это игра новой карты из руки, а действие карты — способность карты, которая уже лежит перед вами.</p>
+<p class="note">Достижения и награды видны с начала партии. В «Кризисе» можно также отправлять делегатов, а в «Колониях» строить и торговать.</p>
 </section>
 
 <section id="rules" data-section="rules">
@@ -136,45 +147,45 @@ footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; 
 <ol class="rule-list">
 <li class="rule-card" data-rule="1">
 <h3><span class="rule-num">Правило 1</span> Сначала смотрите, что даёт VP прямо сейчас</h3>
-<p>Веха или надёжное место в награде дают очки сразу или почти сразу. Сравните это с тем, что вы получите от карты или проекта только через несколько раундов.</p>
-<div class="rule-example"><strong>Пример:</strong> вы построили третий город и можете взять «Мэра». Это 5 VP. Если отложить веху, её может забрать соперник, а 5 VP потом придётся догонять.</div>
+<p>Достижение после объявления останется вашим. Лидерство в награде ещё может измениться. Проверьте, что соперник способен сделать за два действия.</p>
+<div class="rule-example"><strong>Пример:</strong> вы построили третий город и можете взять «Мэра». Это 5 VP. Если отложить достижение, его может забрать соперник, а 5 VP потом придётся догонять.</div>
 </li>
 <li class="rule-card" data-rule="2">
-<h3><span class="rule-num">Правило 2</span> Берите веху, только если вы впереди гонки</h3>
-<p>Веха достаётся одному — первому, кто выполнит условие. Если до условия далеко, а соперник уже в одном шаге, гонка почти наверняка проиграна.</p>
-<div class="rule-example"><strong>Пример:</strong> у соперника 2 города из 3 для «Мэра», у вас — 1. Не тратьте деньги на ускорение этого плана: лучше развивайте экономику.</div>
+<h3><span class="rule-num">Правило 2</span> Считайте действия до объявления</h3>
+<p>Первым выполнить условие недостаточно. Нужно ещё сохранить 8 M€ и действие для объявления.</p>
+<div class="rule-example"><strong>Пример:</strong> у соперника уже два города. Если он может построить третий и объявить «Мэра» за один ход, считайте достижение под угрозой. Если у него нет денег даже на объявление, можно успеть раньше.</div>
 </li>
 <li class="rule-card" data-rule="3">
-<h3><span class="rule-num">Правило 3</span> Награду финансируйте, когда уверены в призовом месте</h3>
-<p>Финансирование стоит 8, 14 или 20 M€ и не даёт VP сразу. Сначала проверьте, хватит ли вам ресурсов удержаться в топ-2 до конца партии.</p>
+<h3><span class="rule-num">Правило 3</span> Сравните претендентов на награду</h3>
+<p>После финансирования вы ещё можете потерять лидерство. Вдвоём за второе место очков нет. Втроём важна и разница между первым и вторым местом.</p>
 <div class="rule-example"><strong>Пример:</strong> вы лидируете в «Учёном» с запасом, а игра близко к концу — награда почти ваша. Если же вы идёте четвёртым, 14 M€ лучше вложить в развитие.</div>
 </li>
 <li class="rule-card" data-rule="4">
 <h3><span class="rule-num">Правило 4</span> Стандартный проект — это покупка темпа за деньги</h3>
 <p>Озеленение и город полезны, когда нужно занять клетку, поднять кислород или получить VP прямо сейчас. Но стандартные проекты дорогие: тратьте на них только свободные деньги.</p>
-<div class="rule-example"><strong>Пример:</strong> озеленение за 23 M€ даёт 1 VP и шаг кислорода (а значит, и рост TR). Это хороший ход, если деньги есть и есть куда поставить тайл. Если денег в обрез, та же сумма может сильнее помочь развитию производства.</div>
+<div class="rule-example"><strong>Пример:</strong> озеленение за 23 M€ даёт 1 VP за лес. Если кислород ещё растёт, вы получите и ступень рейтинга. Это хороший ход, если деньги есть и есть куда поставить тайл. Если денег в обрез, та же сумма может сильнее помочь развитию производства.</div>
 </li>
 <li class="rule-card" data-rule="5">
 <h3><span class="rule-num">Правило 5</span> Колония: стройка — вдолгую, торговля — здесь и сейчас</h3>
-<p>Основание колонии даёт доступ к ресурсу на всю партию, а торговля — разовую выгоду. Сравните цену сейчас и пользу через несколько раундов.</p>
-<div class="rule-example"><strong>Пример:</strong> в демо-расчёте постройка колонии даёт 12 M€ чистой выгоды, а одна торговля — 4 M€. Нужна стабильность — стройте; не хватает ресурса на важный ход — торгуйте.</div>
+<p>Сравните разовый груз с тем, сколько раз до конца игры вы ещё получите бонус владельца.</p>
+<div class="rule-example">На Луне груз в 10 M€ при оплате 9 M€ даёт 1 M€ чистыми. Со своей колонией получите ещё 2 M€. Каждому другому владельцу тоже достанутся 2 M€.</div>
 </li>
 <li class="rule-card" data-rule="6">
-<h3><span class="rule-num">Правило 6</span> Действие карты — бесплатный бонус, если у вас есть план</h3>
-<p>Действие карты — это способность уже лежащей перед вами карты (синяя стрелка), а не розыгрыш новой карты из руки. Проверьте, что действие приближает вас к цели, а не просто копит ресурсы.</p>
-<div class="rule-example"><strong>Пример:</strong> карта каждый ход даёт ресурс, который вам нужен для производства — используйте её. Если действие даёт ресурс, которого у вас и так в избытке, лучше сыграть другую карту.</div>
+<h3><span class="rule-num">Правило 6</span> Проверьте цену действия карты</h3>
+<p>На «Regolith Eaters» можно добавить микроба или потратить двух микробов на шаг кислорода. Выберите один вариант. Обычно следующее действие этой карты доступно лишь в следующем поколении.</p>
+<div class="rule-example">«Media Group» срабатывает сам после каждого вашего события и приносит 3 M€. Для такого эффекта отдельное действие не требуется.</div>
 </li>
 <li class="rule-card" data-rule="7">
 <h3><span class="rule-num">Правило 7</span> Не гонитесь за мелким выигрышем в ущерб плану</h3>
-<p>Иногда спокойный ход без яркого эффекта лучше «красивого», но ломающего экономику. Смотрите на цель: производство, темп терраформирования или набор VP.</p>
-<div class="rule-example"><strong>Пример:</strong> ход даёт небольшой шанс на победу, но забирает все деньги — это слабый ход, если на следующий ход вы не сможете сделать важное действие. Надёжный движок обычно сильнее погони за одной вехой.</div>
+<p>Сначала отложите деньги на следующий важный ход. Остаток можно потратить на улучшение позиции.</p>
+<div class="rule-example">У вас 10 M€ и возможность объявить достижение. Если потратить 6 M€ на «Sponsors», на объявление останется только 4 M€. Проверьте, кто успеет раньше вас.</div>
 </li>
 </ol>
 </section>
 
 <section id="scale" data-section="scale">
-<h2>3. Шкала: слабо, нормально, сильно</h2>
-<p>В advisor каждый ход получает числовую оценку. Для обучения не нужно запоминать формулу — достаточно сравнивать ходы по трём уровням.</p>
+<h2>3. Как сравнить варианты</h2>
+<p>Представьте, что после вашего хода соперник займёт лучшую клетку. Какой из доступных вариантов всё ещё будет выгоден?</p>
 <div class="scale-grid">
 <div class="scale-card scale-weak" data-scale-level="weak">
 <span class="badge">Слабо</span>
@@ -184,12 +195,12 @@ footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; 
 <div class="scale-card scale-normal" data-scale-level="normal">
 <span class="badge">Нормально</span>
 <p>Разумный ход: есть понятная польза, но ситуация не переламывается.</p>
-<p class="example"><strong>Пример:</strong> взять веху, условие которой уже выполнено; сыграть карту, которая развивает экономику.</p>
+<p class="example"><strong>Пример:</strong> взять достижение, условие которого уже выполнено; сыграть карту, которая развивает экономику.</p>
 </div>
 <div class="scale-card scale-strong" data-scale-level="strong">
 <span class="badge">Сильно</span>
 <p>Заметно улучшает позицию сейчас или запускает движок на всю игру.</p>
-<p class="example"><strong>Пример:</strong> забрать веху за 5 VP, к которой вы уже готовы; удачно основать колонию; вовремя сыграть ключевую карту.</p>
+<p class="example"><strong>Пример:</strong> забрать достижение за 5 VP, к которому вы уже готовы; удачно основать колонию; вовремя сыграть ключевую карту.</p>
 </div>
 </div>
 <p class="note"><strong>Сравнивайте варианты между собой.</strong> Если все ходы кажутся «нормальными», выбирайте тот, который сильнее двигает ваш план: деньги, производство или очки.</p>
@@ -201,127 +212,76 @@ footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; 
 <div class="term"><dt>M€ (мегакредиты)</dt><dd>Основные деньги игры. Ими платят за карты, стандартные проекты, награды и колонии.</dd></div>
 <div class="term"><dt>VP (победные очки)</dt><dd>Очки, которые определяют победителя в конце партии.</dd></div>
 <div class="term"><dt>TR (рейтинг терраформирования)</dt><dd>Базовый рейтинг игрока. Растёт при терраформировании Марса и приносит доход каждый раунд.</dd></div>
-<div class="term"><dt>Веха</dt><dd>Бонус 5 VP за первое выполнение условия. Каждая веха достаётся один раз.</dd></div>
-<div class="term"><dt>Награда</dt><dd>Итоговый бонус 5 VP за 1-е место и 2 VP за 2-е. Сначала награду нужно профинансировать.</dd></div>
+<div class="term"><dt>Достижение</dt><dd>Выполните условие и первым объявите его отдельным действием за 8 M€, чтобы получить 5 очков.</dd></div>
+<div class="term"><dt>Награда</dt><dd>Первое место даёт 5 очков. Второе даёт 2 только при трёх и более игроках. При ничьей за первое каждый лидер получает 5, второго места нет. Сначала награду нужно профинансировать.</dd></div>
 <div class="term"><dt>Стандартный проект</dt><dd>Готовое действие за деньги: город, озеленение, астероид, океан и другие.</dd></div>
-<div class="term"><dt>Розыгрыш проекта</dt><dd>Сыграть карту из руки, заплатив её стоимость. После этого карта остаётся у вас и работает дальше.</dd></div>
-<div class="term"><dt>Колония</dt><dd>Поселение на Луне или другой планете в дополнении «Колонии». Колонию основывают, а затем торгуют с ней.</dd></div>
-<div class="term"><dt>Торговый флот</dt><dd>В дополнении «Колонии» — фишка, которой вы торгуете с колонией и получаете её разовый бонус.</dd></div>
+<div class="term"><dt>Розыгрыш проекта</dt><dd>Сыграть карту из руки, заплатив её стоимость. Событие после розыгрыша обычно переворачивают. Постоянные эффекты и действия указаны на синих картах.</dd></div>
+<div class="term"><dt>Колония</dt><dd>Поселение на Луне или другой планете в дополнении «Колонии». Можно торговать и без своей колонии.</dd></div>
+<div class="term"><dt>Торговый флот</dt><dd>В дополнении «Колонии» — фишка, которой вы получаете груз по текущей позиции маркера.</dd></div>
 <div class="term"><dt>Темп</dt><dd>Скорость, с которой вы растёте и приближаетесь к победе.</dd></div>
 <div class="term"><dt>Движок</dt><dd>Набор карт и производств, который каждый раунд приносит ресурсы или доход.</dd></div>
-<div class="term"><dt>Вероятность победы и ΔP</dt><dd>Оценка шансов игрока и её изменение после хода в процентных пунктах. Для игры не обязательна — это подсказка advisor.</dd></div>
-<div class="term"><dt>decisionScore и valueMc</dt><dd>Технические оценки хода: decisionScore — числовая оценка, valueMc — та же ценность в M€. Новичку их знать не нужно.</dd></div>
 </dl>
 </section>
 
 <details id="developer-reference" class="developer-reference">
-<summary>Для разработчиков: технические таблицы и модель</summary>
+<summary>Памятка перед пасом · семь проверок</summary>
 <div class="developer-body">
-<p class="note">Ниже — исходные данные <code>TurnScoringReportV1</code>, адаптеров и калиброванной модели вероятности победы. Для обучения игре этот блок не нужен.</p>
-<div class="metric-grid">
-<div class="metric"><div class="label">Шкала</div><div class="value">1 M€ = 2 очка</div><div class="hint"><code>decisionScore = round(2 × valueMc)</code></div></div>
-<div class="metric"><div class="label">Веха: базовый value</div><div class="value">5 VP − 8 M€</div><div class="hint">плюс отрицание при гонке</div></div>
-<div class="metric"><div class="label">Вероятность победы</div><div class="value">3p · калибрована</div><div class="hint">2p пока fail-closed</div></div>
-<div class="metric"><div class="label">Модель</div><div class="value" style="font-size:15px">state-win-v2-3p-ae9b231958</div><div class="hint">ECE 0,04 · LogLoss 0,97</div></div>
-</div>
-
-<section id="milestones" data-section="milestones">
-<h2>Вехи: техническая таблица</h2>
-<p>Ценность вехи — <strong>5 VP по текущей цене VP минус 8 M€</strong>; если соперник в одном шаге от той же вехи, добавляется отрицание: <code>max(0, 5 × vpValue − 8)</code>. Вариант доступен, только если веха достигнута и хватает 8 M€.</p>
-<table data-table="milestones">
-<thead><tr><th>Сценарий</th><th>Цена VP</th><th>Гонка</th><th class="num">valueMc</th><th class="num">decisionScore</th></tr></thead>
-<tbody><tr data-category="milestone" data-contested="false" data-vp-value="2"><td>Ранняя игра <span class="muted">(gensLeft ≥ 6)</span></td><td>2 M€/VP</td><td>без гонки</td><td class="num">2</td><td class="num strong">4</td></tr>
-<tr data-category="milestone" data-contested="true" data-vp-value="2"><td>Ранняя игра <span class="muted">(gensLeft ≥ 6)</span></td><td>2 M€/VP</td><td>гонка: соперник в 1 шаге</td><td class="num">4</td><td class="num strong">8</td></tr>
-<tr data-category="milestone" data-contested="false" data-vp-value="5.5"><td>Середина <span class="muted">(gensLeft 3–5)</span></td><td>5,5 M€/VP</td><td>без гонки</td><td class="num">19,5</td><td class="num strong">39</td></tr>
-<tr data-category="milestone" data-contested="true" data-vp-value="5.5"><td>Середина <span class="muted">(gensLeft 3–5)</span></td><td>5,5 M€/VP</td><td>гонка: соперник в 1 шаге</td><td class="num">39</td><td class="num strong">78</td></tr>
-<tr data-category="milestone" data-contested="false" data-vp-value="10"><td>Поздняя игра <span class="muted">(gensLeft &lt; 3)</span></td><td>10 M€/VP</td><td>без гонки</td><td class="num">42</td><td class="num strong">84</td></tr>
-<tr data-category="milestone" data-contested="true" data-vp-value="10"><td>Поздняя игра <span class="muted">(gensLeft &lt; 3)</span></td><td>10 M€/VP</td><td>гонка: соперник в 1 шаге</td><td class="num">84</td><td class="num strong">168</td></tr></tbody>
-</table>
-<p class="note">В advisor и smartbot к вехе применяется публичный ΔP (списание 8 M€ и +5 milestonePoints) — см. раздел о вероятности победы.</p>
+<section id="milestones">
+<h3>Кто может объявить достижение?</h3>
+<p>Посмотрите на свободные места, деньги и выполненные условия. Даже с тремя городами «Мэр» может уйти другому игроку, пока вы копите 8 M€. Если не хватает одной монеты, продайте ненужную карту и сразу объявите достижение вторым действием.</p>
 </section>
-
-<section id="awards" data-section="awards">
-<h2>Награды: техническая таблица</h2>
-<p>Ожидаемые VP считаются по текущему месту: <strong>5 VP за 1-е</strong> или <strong>2 VP за 2-е</strong>. Стоимость слота — 8, 14 или 20 M€; таблица ниже дана при цене VP 5.5 M€. Уверенность <code>medium</code> выставляется при устойчивом лиде (запас ≥ 2), в поздней игре (generation ≥ 8) или при близком лидере в режиме низкого VP-бюджета.</p>
+<section id="awards">
+<h3>Насколько изменится отрыв?</h3>
+<p>При игре втроём вы обгоняете ближайшего соперника на одно очко. Что произойдёт, если вы оплатите ещё одну награду и положение в ней до конца игры не изменится?</p>
 <table data-table="awards">
-<thead><tr><th>Место</th><th class="num">Ожидаемые VP</th><th class="num">Слот</th><th class="num">valueMc</th><th class="num">decisionScore</th><th>confidence</th></tr></thead>
-<tbody><tr data-category="award" data-place="1" data-slot-cost="8"><td>1-е место</td><td class="num">5 VP</td><td class="num">8 M€</td><td class="num">19,5</td><td class="num strong">39</td><td>medium</td></tr>
-<tr data-category="award" data-place="1" data-slot-cost="14"><td>1-е место</td><td class="num">5 VP</td><td class="num">14 M€</td><td class="num">13,5</td><td class="num strong">27</td><td>medium</td></tr>
-<tr data-category="award" data-place="1" data-slot-cost="20"><td>1-е место</td><td class="num">5 VP</td><td class="num">20 M€</td><td class="num">7,5</td><td class="num strong">15</td><td>medium</td></tr>
-<tr data-category="award" data-place="2" data-slot-cost="8"><td>2-е место</td><td class="num">2 VP</td><td class="num">8 M€</td><td class="num">3</td><td class="num strong">6</td><td>medium</td></tr>
-<tr data-category="award" data-place="2" data-slot-cost="14"><td>2-е место</td><td class="num">2 VP</td><td class="num">14 M€</td><td class="num">-3</td><td class="num strong">-6</td><td>medium</td></tr>
-<tr data-category="award" data-place="2" data-slot-cost="20"><td>2-е место</td><td class="num">2 VP</td><td class="num">20 M€</td><td class="num">-9</td><td class="num strong">-18</td><td>medium</td></tr></tbody>
+<thead><tr><th>Места в награде</th><th>Ваши очки</th><th>Очки соперника</th><th>Новый отрыв</th></tr></thead>
+<tbody>
+<tr><td>Вы первый, соперник второй</td><td>5</td><td>2</td><td>+4</td></tr>
+<tr><td>Делите первое место</td><td>5</td><td>5</td><td>+1</td></tr>
+<tr><td>Вы второй, соперник первый</td><td>2</td><td>5</td><td>−2</td></tr>
+</tbody>
 </table>
-<p class="note">Финансирование награды не даёт немедленных VP: публичный ΔP учитывает только стоимость списания, поэтому gating награды опирается на детерминированный <code>decisionScore</code> и <code>confidence</code>.</p>
+<p>В последней строке вы уже проигрываете два очка. Проверьте и третьего игрока, прежде чем тратить деньги.</p>
 </section>
-
-<section id="standard-projects" data-section="standard-projects">
-<h2>Стандартные проекты: техническая таблица</h2>
-<p>Стандартный проект получает <code>valueMc = net</code> из общего расчёта SP; доступность передаётся отдельно (бюджет, сталь/титан, размещение). Если цены нет — <code>valueMc: null</code>, а не 0.</p>
-<table data-table="standard-projects">
-<thead><tr><th>Проект</th><th class="num">valueMc</th><th class="num">decisionScore</th><th>available</th><th>missing</th></tr></thead>
-<tbody><tr data-category="standard_project" data-type="standard_project:greenery"><td>Озеленение</td><td class="num">7</td><td class="num strong">14</td><td>доступен</td><td>—</td></tr><tr data-category="standard_project" data-type="standard_project:city"><td>Город</td><td class="num">4</td><td class="num strong">8</td><td>доступен</td><td>—</td></tr></tbody>
-</table>
-<p class="muted">В таблице — демонстрационные входы адаптера (Озеленение: net 7 M€, Город: net 4 M€), чтобы показать шкалу. Для живого состояния значения считает advisor.</p>
+<section id="standard-projects">
+<h3>Потянете ли вы два действия подряд?</h3>
+<p>Для стандартного озеленения и объявления «Садовода» заложите 23 + 8 = 31 M€. Если клетка рядом с двумя океанами, без других доплат хватит 27 M€. Сначала платите 23, затем получаете 4 за соседство, и в кассе ровно 8 M€.</p>
 </section>
-
-<section id="colonies" data-section="colonies">
-<h2>Колонии: техническая таблица</h2>
-<p>Стройка и торговля колонии нормализуются из <code>computeColonyAdvice</code>: <code>colony:build:&lt;name&gt;</code> и <code>colony:trade:&lt;name&gt;</code>, <code>valueMc = net</code>. Если рекомендация не передана — вариантов нет, а не нулевая оценка.</p>
-<table data-table="colonies">
-<thead><tr><th>Вариант</th><th class="num">valueMc</th><th class="num">decisionScore</th><th>available</th></tr></thead>
-<tbody><tr data-category="colony" data-option-id="colony:build:Luna"><td>colony:build:Luna</td><td class="num">12</td><td class="num strong">24</td><td>доступен</td></tr><tr data-category="colony" data-option-id="colony:trade:Luna"><td>colony:trade:Luna</td><td class="num">4</td><td class="num strong">8</td><td>доступен</td></tr></tbody>
-</table>
-<p class="muted">Демонстрационный вход: Luna build net 12 M€, trade net 4 M€.</p>
+<section id="colonies">
+<h3>Остался ли выгодный рейс?</h3>
+<p>Проверьте свободные флоты, доступные планшеты и оплату. Если на Луне можно взять 10 M€ за 9 M€, а там только колония лидера, вы получите одну монету чистыми и подарите лидеру две. Что откроет вам эта монета?</p>
 </section>
-
-<section id="actions" data-section="actions">
-<h2>Действия: техническая таблица</h2>
-<p>Существующая оценка действия переводится в единицы контракта: <code>score</code> 0–100 уже равен <code>decisionScore</code>, а <code>valueMc = score / 2</code>. Заблокированное действие остаётся в списке с <code>available:false</code> и причиной <code>blocked:…</code>.</p>
-<table data-table="actions">
-<thead><tr><th>Кандидат</th><th class="num">valueMc</th><th class="num">decisionScore</th></tr></thead>
-<tbody><tr data-category="action" data-option-id="action:demo-media-group"><td>Media Group</td><td class="num">25,5</td><td class="num strong">51</td></tr><tr data-category="action" data-option-id="action:demo-card-action"><td>Действие карты</td><td class="num">—</td><td class="num strong">—</td></tr></tbody>
-</table>
-<p class="muted">Примеры входа: готовый decisionScore 51 и score 60 (→ valueMc 30, decisionScore 60).</p>
+<section id="actions">
+<h3>Что осталось на синих картах?</h3>
+<p>Сначала найдите доступные действия, потом проверьте их цену. Если кислород уже на максимуме, обмен микробов на шаг кислорода не принесёт рейтинга. Посмотрите, не пригодятся ли ресурсы для награды «Эксцентрик».</p>
 </section>
-
-<section id="win-probability" data-section="win-probability">
-<h2>Вероятность победы и ΔP</h2>
-<p>Для 3 игроков подключена модель <code>state-win-v2</code>: она возвращает сумму вероятностей 1, не использует скрытые руки и падает в <code>unavailable</code>, если модель не прошла gate, число игроков не откалибровано или не хватает публичных признаков. Для 2 игроков модель пока недоступна.</p>
-<div class="metric-grid">
-<div class="metric"><div class="label">Holdout LogLoss</div><div class="value">0,97</div><div class="hint">uniform 1,1</div></div>
-<div class="metric"><div class="label">Holdout Brier</div><div class="value">0,58</div><div class="hint">uniform 0,66</div></div>
-<div class="metric"><div class="label">Top-1 accuracy</div><div class="value">0,53</div><div class="hint">uniform 0,37</div></div>
-<div class="metric"><div class="label">ECE</div><div class="value">0,04</div><div class="hint">≤ 0.18 по gate</div></div>
-</div>
-<p>Пример для публичного состояния 3p (generation 5, веха Mayor, цена VP 5.5, модель state-win-v2-3p-ae9b231958):</p>
-<div class="metric-grid">
-<div class="metric" data-win-probability-player="blue"><div class="label">blue</div><div class="value">11,97%</div></div>
-<div class="metric" data-win-probability-player="green"><div class="label">green</div><div class="value">6,92%</div></div>
-<div class="metric" data-win-probability-player="red"><div class="label">red</div><div class="value">81,11%</div></div>
-</div>
-<p>Для вехи Mayor в этом примере калиброванный <code>winProbabilityDelta = +5,8 п.п.</code>. ΔP — изменение вероятности победы перспективного игрока в процентных пунктах после детерминированного публичного изменения состояния; для недетерминированных эффектов он остаётся <code>null</code>.</p>
+<section id="win-probability">
+<h3>Что будет, если партия закончится сейчас?</h3>
+<p>Представьте, что соперник закрывает последний параметр. Прибавьте растения из финального производства и проверьте, где ещё можно поставить лес. Если вы рассчитываете на следующее поколение, назовите конкретное препятствие, которое помешает сопернику закончить игру.</p>
 </section>
-
-<section id="tierlist" data-section="tierlist">
-<h2>Как это связано с tierlist</h2>
-<p>Tier-листы карт, корпораций, прелюдий и CEO ранжируют долгосрочное качество карт. Этот гайд показывает, как один и тот же <code>TurnScoringReportV1</code> оценивает решения текущего хода в пяти категориях и как они попадают в advisor, smartbot и диагностику.</p>
+<section id="tierlist">
+<h3>Есть ли время на сильную карту?</h3>
+<p>Рейтинг карты помогает при выборе из нескольких проектов. Перед пасом важнее остаток времени. Если действие даст первое животное сейчас, а второе только в следующем поколении, при близком финале рассчитывайте на одно.</p>
 </section>
 </div>
 </details>
 
 <section id="more" data-section="more">
-<h2>Куда идти дальше</h2>
-<p>Теперь можно перейти к стратегии и разобрать конкретные типы карт. Если что-то в партии идёт не так — начните с правил выше и сравните два-три доступных хода.</p>
+<h2>Когда хватит одного действия</h2>
+<p>Если важная клетка свободна и соперник может её занять, соедините два действия в одном ходу. Если спешки нет, ограничьтесь одним. Например, продайте ненужную карту и посмотрите, где соперник поставит океан. Так вы сможете выбрать место для своего леса с учётом нового побережья.</p>
 <div class="links">
+<a href="https://www.youtube.com/watch?v=QCiwH7EjXfs&amp;t=1323s">Видео на английском · одно действие или два, с 22:03</a>
 <a href="index.html">Все тир-листы</a>
-<a href="strategy-guide.html#milestones">Стратегия: вехи и награды</a>
+<a href="strategy-guide.html#milestones">Стратегия: достижения и награды</a>
 <a href="strategy-guide.html#standard">Стратегия: стандартные проекты</a>
 <a href="colonies-guide.html">Гайд по колониям</a>
 </div>
 </section>
 
-<footer>Гайд для новичка. Технические детали — в сворачиваемом блоке «Для разработчиков». <br>Сгенерировано из общих модулей скоринга и калиброванной модели <code>state-win-v2</code>.</footer>
+<nav class="chapter-nav" aria-label="Другие главы">
+  <a href="cards-guide.html"><small>← Назад</small>Карты проектов</a>
+  <a href="maps-guide.html"><small>Дальше →</small>Игра на поле</a>
+</nav>
 </div>
 </body>
 </html>

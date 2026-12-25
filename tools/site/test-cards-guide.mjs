@@ -34,7 +34,7 @@ for (const label of ['Слабо', 'Нормально', 'Сильно']) {
   assert.ok(beginner.includes('>' + label + '<'), 'scale label missing: ' + label);
 }
 assert.ok(beginner.includes('data-glossary'), 'glossary must be in beginner part');
-assert.ok(details.includes('<summary>Для разработчиков и подробных расчётов: примеры карт и таблица</summary>'), 'developer details summary missing');
+assert.ok(details.includes('<summary>Справочник · примеры карт и таблица</summary>'), 'reference summary missing');
 assert.ok(details.includes('data-table="card-examples"'), 'card examples table must live in details');
 assert.equal((details.match(/data-card-example="/g) || []).length, 10, 'examples table must list ten card examples');
 for (const fact of ['Sponsors', '6 M€', '9 M€', 'Earth Office', '1 M€', '3 M€', '4 M€', 'Birds', '10 M€', '13% кислорода', 'Earth Catapult', '23 M€', '26 M€', 'Greenhouses', 'Ecological Zone', 'Extreme-Cold Fungus', 'Regolith Eaters', 'Mars University', 'Olympus Conference', 'Media Group', 'Optimal Aerobraking']) {

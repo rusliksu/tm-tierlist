@@ -34,7 +34,7 @@ for (const label of ['Слабо', 'Нормально', 'Сильно']) {
   assert.ok(beginner.includes('>' + label + '<'), 'scale label missing: ' + label);
 }
 assert.ok(beginner.includes('data-glossary'), 'glossary must be in beginner part');
-assert.ok(details.includes('<summary>Для разработчиков и подробных расчётов: механика Венеры, карты и корпорации</summary>'), 'developer details summary missing');
+assert.ok(details.includes('<summary>Справочник · механика Венеры, карты и корпорации</summary>'), 'reference summary missing');
 for (const id of ['mechanics', 'floaters', 'corps', 'cards', 'strategy', 'wgt', 'trap', 'mistakes']) {
   assert.ok(guide.includes('id="' + id + '"'), 'legacy anchor must be preserved: ' + id);
 }

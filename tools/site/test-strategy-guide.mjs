@@ -34,7 +34,7 @@ for (const label of ['Слабо', 'Нормально', 'Сильно']) {
   assert.ok(beginner.includes('>' + label + '<'), 'scale label missing: ' + label);
 }
 assert.ok(beginner.includes('data-glossary'), 'glossary must be in beginner part');
-assert.ok(details.includes('<summary>Для разработчиков и подробных расчётов: таблицы и старые разборы</summary>'), 'developer details summary missing');
+assert.ok(details.includes('<summary>Справочник · производство, проекты и подсчёт очков</summary>'), 'reference summary missing');
 assert.ok(details.includes('data-table="production"') && details.includes('data-table="standard-projects"'), 'reference tables must live in developer details');
 assert.equal((details.match(/data-table="production"[^]*?<\/table>/)?.[0].match(/<tr>/g) || []).length >= 7, true);
 for (const id of ['draft', 'milestones', 'standard', 'engine', 'cards', 'scoring', 'multipliers', 'combos', 'gamelength', 'mistakes', 'colonies', 'tiles']) {

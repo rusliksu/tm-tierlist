@@ -36,7 +36,7 @@ for (const label of ['Слабо', 'Нормально', 'Сильно']) {
   assert.ok(beginner.includes('>' + label + '<'), 'scale label missing: ' + label);
 }
 assert.ok(beginner.includes('data-glossary'), 'glossary must be in beginner part');
-assert.ok(details.includes('<summary>Для разработчиков и подробных расчётов: все шкалы, награды, корпорации, прелюдии и данные</summary>'), 'developer details summary missing');
+assert.ok(details.includes('<summary>Справочник · все шкалы, награды, корпорации, прелюдии и данные</summary>'), 'reference summary missing');
 for (const id of ['tracks', 'priorities', 'corps', 'preludes', 'tags', 'data', 'wgt', 'mistakes']) {
   assert.ok(guide.includes('id="' + id + '"'), 'legacy anchor must be preserved: ' + id);
 }
