@@ -253,7 +253,17 @@ body.guide-page .container { max-width: 1040px; }
     .guide-page .container > section { padding-block: 12px; }
 }
 
-.neighbours { max-width: 430px; margin: 20px auto; text-align: center; }
-.neighbours svg { display: block; width: 100%; }
-.neighbours text { text-anchor: middle; font: 600 12px system-ui, sans-serif; fill: #fff; }
-.neighbours figcaption { margin-top: 10px; font-size: 15px; color: #b7cfda; }
+.neighbours {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 16px;
+    margin: 20px 0;
+    padding: clamp(12px, 2vw, 22px);
+    background: #142335;
+    border-radius: 12px;
+}
+.neighbours strong { display: block; margin-bottom: 8px; color: #ffca8d; }
+.neighbours img { display: block; width: 100%; border-radius: 8px; }
+.neighbours figcaption { grid-column: 1 / -1; color: #dae6ee; }
+.neighbours b { color: #9ad8ff; }
+.neighbours b + b { color: #ffada6; }

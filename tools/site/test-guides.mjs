@@ -38,11 +38,18 @@ try {
         assert.match(text, /отдельное действие и 8 M€/);
         assert.match(text, /Второе место приносит 2 очка только при трёх и более игроках/);
         assert.match(text, /раз за поколение/);
-        assert.match(text, /«Медиа-холдинг» срабатывает сам/);
+        assert.match(text, /«Media Group» срабатывает сам/);
         assert.equal(await page.locator('#awards tbody tr').count(), 3);
-        assert.doesNotMatch(text, /decisionScore|valueMc|Media Group/);
+        assert.doesNotMatch(text, /decisionScore|valueMc|demo-media-group/);
       }
       await page.locator('#developer-reference').evaluateAll(nodes => nodes.forEach(n => n.open = true));
+      if (link.endsWith('/maps-guide.html')) {
+        const screenshots = page.locator('.neighbours img');
+        assert.equal(await screenshots.count(), 2);
+        await screenshots.evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())));
+        assert.ok(await screenshots.evaluateAll(nodes => nodes.every(img =>
+          img.naturalWidth > 0 && img.clientWidth <= img.parentElement.clientWidth)));
+      }
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
       assert.equal(overflow, false, link + ' overflows at ' + width);
       const table = page.locator('table[data-ratings]');

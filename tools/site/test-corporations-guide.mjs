@@ -37,7 +37,7 @@ assert.ok(beginner.includes('data-glossary'), 'glossary must be in beginner part
 assert.ok(details.includes('<summary>Справочник · примеры корпораций и таблица</summary>'), 'reference summary missing');
 assert.ok(details.includes('data-table="corporation-examples"'), 'corporation examples table must live in details');
 assert.equal((details.match(/data-corp="/g) || []).length, 9, 'examples table must list nine corporations');
-for (const fact of ['57 M€', '23 M€', '10 титана', '38 M€', '45 M€', '40 M€', '48 M€', '42 M€', '30 M€', '50 M€', 'КредиКор', 'ФобоЛог', 'Пойнт Луна', 'Посейдон', 'Аридор', 'Торгейт', 'Гелион', 'Гильдия Горняков', 'Полифемос']) {
+for (const fact of ['57 M€', '23 M€', '10 титана', '38 M€', '45 M€', '40 M€', '48 M€', '42 M€', '30 M€', '50 M€', 'CrediCor', 'PhoboLog', 'Point Luna', 'Poseidon', 'Aridor', 'Thorgate', 'Helion', 'Mining Guild', 'Polyphemos']) {
   assert.ok(guide.includes(fact), 'corporations fact missing: ' + fact);
 }
 assert.ok(guide.includes('output/tierlist_corporations_ru.html'), 'corporation tier list link missing');

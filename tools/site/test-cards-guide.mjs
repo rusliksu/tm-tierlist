@@ -37,7 +37,7 @@ assert.ok(beginner.includes('data-glossary'), 'glossary must be in beginner part
 assert.ok(details.includes('<summary>Справочник · примеры карт и таблица</summary>'), 'reference summary missing');
 assert.ok(details.includes('data-table="card-examples"'), 'card examples table must live in details');
 assert.equal((details.match(/data-card-example="/g) || []).length, 10, 'examples table must list ten card examples');
-for (const fact of ['Спонсоры', '6 M€', '9 M€', 'Офис на Земле', '1 M€', '3 M€', '4 M€', 'Птицы', '10 M€', '13% кислорода', 'Катапульта на Земле', '23 M€', '26 M€', 'Теплицы', 'Экологическая зона', 'Грибок для сверхнизких температур', 'Поедатели реголита', 'Марсианский университет', 'Конференция на Олимпе', 'Медиа-холдинг', 'Аэроторможение']) {
+for (const fact of ['Sponsors', '6 M€', '9 M€', 'Earth Office', '1 M€', '3 M€', '4 M€', 'Birds', '10 M€', '13% кислорода', 'Earth Catapult', '23 M€', '26 M€', 'Greenhouses', 'Ecological Zone', 'Extreme-Cold Fungus', 'Regolith Eaters', 'Mars University', 'Olympus Conference', 'Media Group', 'Optimal Aerobraking']) {
   assert.ok(guide.includes(fact), 'cards fact missing: ' + fact);
 }
 assert.ok(guide.includes('output/tierlist_projects_ru.html'), 'projects tier list link missing');

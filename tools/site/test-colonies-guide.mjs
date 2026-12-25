@@ -40,7 +40,7 @@ assert.equal((details.match(/data-colony="/g) || []).length, 11, 'colonies refer
 for (const id of ['colonies', 'trade', 'turmoil']) {
   assert.ok(guide.includes('id="' + id + '"'), 'inbound anchor must be preserved: ' + id);
 }
-for (const fact of ['17 M€', '9 M€', '3 энергии', '3 титана', 'Луна', 'Плутон', 'Ганимед', 'Тритон', 'Церера', 'Каллисто', 'Ио', 'Европа', 'Миранда', 'Энцелад', 'Титан', '«Посейдон»', '«Аридор»', '«Полифемос»', '«ФобоЛог»', '«Единства»']) {
+for (const fact of ['17 M€', '9 M€', '3 энергии', '3 титана', 'Луна', 'Плутон', 'Ганимед', 'Тритон', 'Церера', 'Каллисто', 'Ио', 'Европа', 'Миранда', 'Энцелад', 'Титан', '«Poseidon»', '«Aridor»', '«Polyphemos»', '«PhoboLog»', '«Единства»']) {
   assert.ok(guide.includes(fact), 'colonies fact missing: ' + fact);
 }
 console.log('Colonies guide checks: OK');

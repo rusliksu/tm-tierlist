@@ -40,7 +40,7 @@ assert.ok(details.includes('<summary>Справочник · все шкалы, 
 for (const id of ['tracks', 'priorities', 'corps', 'preludes', 'tags', 'data', 'wgt', 'mistakes']) {
   assert.ok(guide.includes('id="' + id + '"'), 'legacy anchor must be preserved: ' + id);
 }
-for (const fact of ['Земля', 'Марс', 'Юпитер', 'Венера', 'Луна', '40 M€', 'шаг 3', 'Растение', 'Лес', '3 M€', '6 M€', 'Марс Мэтс', 'Марс Директ', 'Хабитат Марте', 'Стиларис', 'Полярис', 'Мобильная база Гагарин', 'Рингком', 'Эмбиент', 'Робин Хаулингс', 'Био-Сол', 'Одиссей', 'Подготовка экипажа', 'Венера вперёд!', 'Опытные марсиане', 'Дизайн-компания', 'Обзорная миссия', 'Аурорай', 'СолБанк', 'Коллегиум Коперник', '16 M€', 'Лунная дорога', 'Лунная шахта', 'Универсальная метка', 'Лидер по меткам']) {
+for (const fact of ['Земля', 'Марс', 'Юпитер', 'Венера', 'Луна', '40 M€', 'шаг 3', 'Растение', 'Лес', '3 M€', '6 M€', 'Mars Maths', 'Mars Direct', 'Habitat Marte', 'Steelaris', 'Polaris', 'Gagarin Mobile Base', 'Ringcom', 'Ambient', 'Robin Haulings', 'Bio-Sol', 'Odyssey', 'Crew Training', 'Venus First', 'Experienced Martians', 'Design Company', 'Survey Mission', 'Aurorai', 'SolBank', 'Collegium Copernicus', '16 M€', 'Лунная дорога', 'Лунная шахта', 'Универсальная метка', 'Лидер по меткам']) {
   assert.ok(guide.includes(fact), 'pathfinders fact missing: ' + fact);
 }
 console.log('Pathfinders guide checks: OK');
