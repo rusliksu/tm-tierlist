@@ -5,79 +5,201 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="sentry-client.js" defer></script>
 <title>Как выбрать прелюдии — Покорение Марса</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #1a1a2e; color: #e0e0e0; line-height: 1.6; }
-  .container { max-width: 900px; margin: 0 auto; padding: 20px; }
-  h1 { color: #ff6b35; text-align: center; font-size: 2em; margin: 30px 0 10px; }
-  .subtitle { text-align: center; color: #888; margin-bottom: 30px; font-size: 1.1em; }
-  h2 { color: #c4a35a; border-bottom: 2px solid #333; padding-bottom: 8px; margin: 30px 0 15px; font-size: 1.4em; }
-  h3 { color: #8ecae6; margin: 20px 0 10px; }
-  h4 { color: #aaa; margin: 15px 0 8px; }
-  p { margin: 8px 0; }
-  ul, ol { margin: 8px 0 8px 24px; }
-  li { margin: 4px 0; }
-  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.95em; }
-  th { background: #16213e; color: #c4a35a; padding: 8px 10px; text-align: left; border: 1px solid #333; }
-  td { padding: 8px 10px; border: 1px solid #333; background: #0f1a2e; }
-  .party { border-radius: 8px; padding: 15px; margin: 12px 0; border-left: 4px solid; }
-  .mars-first { border-color: #e63946; background: #1a1015; }
-  .scientists { border-color: #f1faee; background: #0f1a1e; }
-  .unity { border-color: #457b9d; background: #0f1520; }
-  .greens { border-color: #2a9d8f; background: #0f1a18; }
-  .reds { border-color: #e76f51; background: #1a1010; }
-  .kelvinists { border-color: #f4a261; background: #1a1510; }
-  .party-name { font-size: 1.1em; font-weight: bold; margin-bottom: 8px; }
-  .tip { background: #16213e; border-radius: 8px; padding: 12px 15px; margin: 10px 0; border-left: 3px solid #ff6b35; }
-  .warning { background: #2a1015; border-left-color: #e63946; }
-  .good { background: #0f1a18; border-left-color: #2a9d8f; }
-  .nav { background: #16213e; border-radius: 8px; padding: 15px; margin: 20px 0; }
-  .nav a { color: #8ecae6; text-decoration: none; margin-right: 15px; }
-  .nav a:hover { color: #ff6b35; }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; font-weight: bold; }
-  .badge-s { background: #ff4444; color: white; }
-  .badge-a { background: #ff8844; color: white; }
-  .badge-b { background: #ddcc44; color: #333; }
-  .badge-c { background: #88cc44; color: #333; }
-  .badge-d { background: #888; color: white; }
-  .badge-f { background: #555; color: white; }
-  .toc { background: #16213e; border-radius: 8px; padding: 15px 25px; margin: 20px 0; }
-  .toc a { color: #8ecae6; text-decoration: none; display: block; padding: 3px 0; }
-  .toc a:hover { color: #ff6b35; }
-  .back { text-align: center; margin: 20px 0; }
-  .back a { color: #888; text-decoration: none; }
-  .back a:hover { color: #ff6b35; }
-  footer { text-align: center; color: #555; margin: 40px 0 20px; font-size: 0.85em; }
-  @media (max-width: 600px) { .container { padding: 10px; } table { font-size: 0.85em; } }
-</style>
+<meta name="description" content="Понятный гайд по прелюдиям в Покорении Марса: какие бывают прелюдии, 7 правил выбора пары с примерами, шкала, словарь и рейтинг.">
 <link rel="stylesheet" href="field-guide.css">
+<style>
+* { box-sizing: border-box; }
+.guide-page { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; }
+.guide-page .container { max-width: 1060px; }
+section { background: #16213e; border: 1px solid #0f3460; border-radius: 10px; padding: 22px; margin: 18px 0; }
+h2 { margin: 0 0 12px; color: #ffb47c; font-size: 25px; line-height: 1.25; }
+h3 { margin: 0 0 8px; color: #fff; font-size: 18px; }
+p { margin: 8px 0; color: #d3dcee; }
+.lead { font-size: 17px; color: #e6edf9; }
+.option-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 16px 0 6px; }
+.option-card { background: #101b36; border: 1px solid #1f3b6b; border-top: 3px solid #4cc9f0; border-radius: 8px; padding: 16px; }
+.option-card:nth-child(2) { border-top-color: #7bd88f; }
+.option-card:nth-child(3) { border-top-color: #ffd166; }
+.option-card:nth-child(4) { border-top-color: #b388ff; }
+.option-card p { font-size: 15px; }
+.option-card .when { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #2b4c80; color: #b9c8e2; font-size: 14px; }
+.option-card .when strong { color: #ffd166; }
+.rule-list { list-style: none; margin: 16px 0 0; padding: 0; }
+.rule-card { background: #101b36; border-left: 4px solid #e94560; border-radius: 8px; padding: 16px 18px; margin: 0 0 14px; }
+.rule-card h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 18px; }
+.rule-card .rule-num { color: #ff7b8e; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.rule-card p { margin: 6px 0; font-size: 15px; }
+.rule-example { margin-top: 10px; background: #0b1428; border-radius: 6px; padding: 10px 12px; font-size: 15px; color: #d8e1f3; }
+.rule-example strong { color: #ffd166; }
+.scale-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+.scale-card { background: #101b36; border-radius: 8px; padding: 16px; border: 1px solid #1f3b6b; }
+.scale-card .badge { display: inline-block; font-weight: 700; font-size: 17px; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+.scale-weak { border-color: #6b2d3a; }
+.scale-weak .badge { background: #4a1f2b; color: #ff9eae; }
+.scale-normal { border-color: #1f4f6b; }
+.scale-normal .badge { background: #173a52; color: #7ad7f5; }
+.scale-strong { border-color: #2c5c3a; }
+.scale-strong .badge { background: #183d28; color: #96e6a7; }
+.scale-card p { font-size: 15px; }
+.scale-card .example { margin-top: 8px; color: #b9c8e2; font-size: 14px; }
+.note { background: #0f1a33; border-left: 3px solid #ffd166; padding: 12px 14px; border-radius: 4px; color: #dfe8f7; margin: 16px 0 0; font-size: 15px; }
+.note strong { color: #ffd166; }
+.glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px 22px; margin: 16px 0 0; }
+.term { background: #101b36; border: 1px solid #1f3b6b; border-radius: 8px; padding: 12px 14px; }
+.term dt { color: #fff; font-weight: 700; font-size: 15px; }
+.term dd { margin: 4px 0 0; color: #c5d0e3; font-size: 15px; }
+details.developer-reference { background: #111a30; border: 1px solid #0f3460; border-radius: 10px; padding: 16px 18px; margin: 22px 0 0; }
+details.developer-reference summary { cursor: pointer; color: #9fb3d9; font-weight: 700; font-size: 16px; }
+details.developer-reference summary:hover { color: #ff7b8e; }
+.developer-body { margin-top: 16px; padding-top: 16px; border-top: 1px solid #0f3460; overflow-x: auto; }
+.developer-body h3 { color: #ffb47c; margin: 18px 0 8px; }
+.developer-body table { width: 100%; border-collapse: collapse; margin: 12px 0 4px; font-size: 14px; }
+.developer-body th, .developer-body td { border-bottom: 1px solid #0f3460; padding: 8px 9px; text-align: left; vertical-align: top; }
+.developer-body th { color: #9fb3d9; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.tip { background: #0f1a33; border-left: 3px solid #ffd166; padding: 12px 14px; border-radius: 4px; color: #dfe8f7; margin: 14px 0 0; font-size: 15px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 14px; }
+.links a { color: #ffb47c; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; }
+@media (max-width: 640px) { h2 { font-size: 22px; } section { padding: 17px; } }
+</style>
 </head>
-<body class="guide-page">
+<body class="guide-page" data-prelude-guide="v1">
 <div class="container">
 
 <div class="back"><a href="wiki/index.html#guides">← Все руководства</a> · <a href="index.html">Тир-лист</a></div>
 <header class="guide-cover illustration-prelude">
   <div class="intro"><span class="kicker">Покорение Марса · 02 / 12</span>
   <h1>Как выбрать прелюдии</h1>
-<p class="subtitle">Сравниваем пары прелюдий по деньгам, меткам и доступным действиям.</p></div>
+  <p class="subtitle">Разберём две прелюдии из четырёх по шагам: какие бывают, как сравнить пару и что проверить перед подтверждением. Без сложных формул.</p></div>
   <div class="cover-art" aria-hidden="true"></div>
 </header>
 
 <div class="toc">
 <strong>Содержание</strong>
-<a href="#mechanics">1. Что дают прелюдии</a>
-<a href="#tierlist">2. Рейтинг прелюдий</a>
-<a href="#synergies">3. Сочетания с корпорациями</a>
-<a href="#draft">4. Как сравнить две пары</a>
-<a href="#mistakes">5. Проверка перед подтверждением</a>
+<a href="#prelude-options">1. Какие бывают прелюдии</a>
+<a href="#prelude-rules">2. Семь правил выбора</a>
+<a href="#prelude-scale">3. Шкала: слабо, нормально, сильно</a>
+<a href="#prelude-glossary">4. Словарь терминов</a>
 </div>
 
-<h2 id="mechanics">1. Что дают прелюдии</h2>
-<p>При обычной раздаче выберите две прелюдии из четырёх вместе с корпорацией и стартовыми проектами. За сам выбор прелюдий платить не нужно. Расходы из их текста придётся покрыть при розыгрыше.</p>
-<p>После покупки стартовых проектов разыграйте прелюдии в выбранном порядке. Деньги и ресурсы доступны сразу, а прибавку к производству вы обычно получите в конце поколения. Метки разыгранных прелюдий уже помогают выполнять требования.</p>
-<div class="tip">«Ранняя колонизация» даёт три энергии сразу. «Энергоснабжение» поднимает производство энергии на три. Для торговли в первом поколении разница решающая.</div>
+<section id="prelude-options" data-section="prelude-options">
+<h2>1. Какие бывают прелюдии</h2>
+<p class="lead">Прелюдия — стартовая карта-бонус. При обычной раздаче вы выбираете две из четырёх вместе с корпорацией и стартовыми проектами. За сам выбор платить не нужно, но расходы из текста карты придётся покрыть при розыгрыше.</p>
+<div class="option-grid">
+<article class="option-card" data-prelude-option="money">
+<h3>Деньги сейчас</h3>
+<p>«Субсидия» даёт <strong>21 M€</strong>, «Ссуда» — <strong>30 M€</strong>, но снижает денежное производство на 2. Деньги можно потратить в первом ходу.</p>
+<p class="when"><strong>Когда думать:</strong> если не хватает на карту, колонию или проект прямо сейчас.</p>
+</article>
+<article class="option-card" data-prelude-option="production">
+<h3>Производство на будущее</h3>
+<p>«Энергоснабжение» поднимает производство энергии на 3. Другие прелюдии добавляют производство денег, растений или стали. Прибавка обычно приходит в конце поколения.</p>
+<p class="when"><strong>Когда думать:</strong> если деньги на первый ход есть, а доход нужен на всю партию.</p>
+</article>
+<article class="option-card" data-prelude-option="resources">
+<h3>Ресурсы и карты</h3>
+<p>«Поставка снабжения» даёт три титана, «Биолаборатория» — карты, «Экспериментальный лес» — лес и две карты с меткой растения.</p>
+<p class="when"><strong>Когда думать:</strong> если нужен ресурс под конкретный проект или карта для плана.</p>
+</article>
+<article class="option-card" data-prelude-option="board">
+<h3>Клетки, колонии и метки</h3>
+<p>«Ранняя колонизация» даёт колонию и три энергии, «Проект Эдем» — океан, город и лес, «Огромный аквифер» — два океана. Метки прелюдий помогают выполнять требования.</p>
+<p class="when"><strong>Когда думать:</strong> если корпорация или проект требуют метку, клетку или колонию.</p>
+</article>
+</div>
+<p class="note"><strong>Важно:</strong> после покупки стартовых проектов разыграйте прелюдии в выбранном порядке. Деньги и ресурсы доступны сразу, прибавка к производству обычно приходит в конце поколения, а метки разыгранных прелюдий уже работают.</p>
+</section>
 
-<h2 id="tierlist">2. Рейтинг прелюдий</h2>
+<section id="prelude-rules" data-section="prelude-rules">
+<h2>2. Семь правил выбора</h2>
+<ol class="rule-list">
+<li class="rule-card" data-rule="1">
+<h3><span class="rule-num">Правило 1</span> Сравнивайте пару прелюдий, а не отдельные карты</h3>
+<p>Для каждой пары назовите два первых действия. Если одно из них держится только на случайной карте, придумайте запасной ход.</p>
+<div class="rule-example"><strong>Пример:</strong> одна прелюдия даёт деньги, вторая — метку или клетку для корпорации. Вместе они должны складываться в понятный первый ход, а не просто «обе хорошие».</div>
+</li>
+<li class="rule-card" data-rule="2">
+<h3><span class="rule-num">Правило 2</span> Считайте деньги сейчас и производство потом</h3>
+<p>Деньги можно потратить сразу, а производство приносит доход постепенно. Сравните, что важнее для первых действий.</p>
+<div class="rule-example"><strong>Пример:</strong> «Субсидия» даёт 21 M€, «Ссуда» — 30 M€ ценой двух ступеней денежного производства. Через четыре производства от разницы в 9 M€ останется 1 M€, после пятого «Субсидия» выйдет вперёд. Берите ссуду, если лишние 9 M€ работают с первого хода.</div>
+</li>
+<li class="rule-card" data-rule="3">
+<h3><span class="rule-num">Правило 3</span> Сначала закройте обязательные платежи и сбросы</h3>
+<p>У некоторых прелюдий есть расходы или условия. Проверьте, что вы можете их выполнить и не остаться без денег на первый ход.</p>
+<div class="rule-example"><strong>Пример:</strong> «Проект Эдем» даёт океан, город и лес, но требует сбросить три карты. Сыграйте «Биолабораторию» (она даёт карты) первой, затем выбирайте сброс. «Слияние» требует заплатить 42 M€ — заранее проверьте бюджет.</div>
+</li>
+<li class="rule-card" data-rule="4">
+<h3><span class="rule-num">Правило 4</span> Метки и эффекты должны работать на вашу корпорацию</h3>
+<p>Метка прелюдии может дать корпорации карту или скидку, а ресурс — закрыть её план. Проверьте, что бонус не лежит без дела.</p>
+<div class="rule-example"><strong>Пример:</strong> «Пойнт Луна» + «Подконтрольный банк»: за метку Земли вы возьмёте карту, а деньги помогут в первом ходу. «ФобоЛог» + «Поставка снабжения»: три титана полезны, если есть космические проекты; иначе прелюдия с добором двух таких карт может решить более важную задачу.</div>
+</li>
+<li class="rule-card" data-rule="5">
+<h3><span class="rule-num">Правило 5</span> Клетки и ресурсы кладите туда, где они дадут бонус</h3>
+<p>Клетка на поле может принести растения или деньги за соседство. Ресурс стоит ценить по тому, сколько он экономит или даёт сразу.</p>
+<div class="rule-example"><strong>Пример:</strong> «ЭкоЛайн» + «Экспериментальный лес»: при размещении леса постарайтесь получить растения. Прибавьте их к стартовому запасу и посчитайте, как скоро сможете разместить второй лес.</div>
+</li>
+<li class="rule-card" data-rule="6">
+<h3><span class="rule-num">Правило 6</span> Проверьте поле и колонии до подтверждения</h3>
+<p>Два океана в соседних областях иногда приносят больше пользы, чем разрозненные бонусы. Если ждёте доход от колонии, проверьте, кто и чем будет туда летать.</p>
+<div class="rule-example"><strong>Пример:</strong> «Посейдон» + «Ранняя колонизация»: выберите две разные колонии до начала игры. Одну займёте прелюдией, вторую — первым действием корпорации. Подготовьте замену, если соперник опередит вас.</div>
+</li>
+<li class="rule-card" data-rule="7">
+<h3><span class="rule-num">Правило 7</span> Разыгрывайте в правильном порядке</h3>
+<p>Деньги и ресурсы доступны сразу, прибавка к производству обычно приходит в конце поколения, а метки работают с момента розыгрыша. Если прелюдия даёт карты, она может изменить выбор следующей.</p>
+<div class="rule-example"><strong>Пример:</strong> «Удвоение» повторяет только прямой эффект прелюдии, без второго комплекта меток и постоянных способностей. Две «Бизнес-империи» дадут 12 ступеней денежного производства, но заплатить нужно 12 M€.</div>
+</li>
+</ol>
+</section>
+
+<section id="prelude-scale" data-section="prelude-scale">
+<h2>3. Шкала: слабо, нормально, сильно</h2>
+<p>Оценивайте пару прелюдий целиком: что она даёт в первом ходу, что — через несколько поколений и нет ли обязательных расходов, которые ломают бюджет.</p>
+<div class="scale-grid">
+<div class="scale-card scale-weak" data-scale-level="weak">
+<span class="badge">Слабо</span>
+<p>Пара даёт ресурсы или метки, которые некуда применить, или забирает деньги на платежи, оставляя без первого хода.</p>
+<p class="example"><strong>Пример:</strong> «ФобоЛог» без космических проектов получает «Поставку снабжения» с титаном, который лежит без дела; или «Ссуда» с 30 M€, когда деньги не на что потратить в первом ходу.</p>
+</div>
+<div class="scale-card scale-normal" data-scale-level="normal">
+<span class="badge">Нормально</span>
+<p>Понятная польза и нет дыры в бюджете: прелюдии дают деньги, метки или ресурс под первые действия.</p>
+<p class="example"><strong>Пример:</strong> «Подконтрольный банк» и прелюдия с меткой Земли для «Пойнт Луны»: карта за метку и деньги на первое действие.</p>
+</div>
+<div class="scale-card scale-strong" data-scale-level="strong">
+<span class="badge">Сильно</span>
+<p>Пара складывается в конкретные сильные первые действия и усиливает корпорацию.</p>
+<p class="example"><strong>Пример:</strong> «Посейдон» + «Ранняя колонизация»: две колонии — одну ставите прелюдией, вторую первым действием. Или «ЭкоЛайн» + «Экспериментальный лес» с растениями под второй лес.</p>
+</div>
+</div>
+<p class="note"><strong>Проверьте на первом ходе.</strong> Для каждой пары разыграйте в уме первый ход. Когда обе пары дают нужные метки, сравните остаток денег и готовность ко второму поколению.</p>
+</section>
+
+<section id="prelude-glossary" data-section="prelude-glossary">
+<h2>4. Словарь терминов</h2>
+<dl class="glossary" data-glossary>
+<div class="term"><dt>Прелюдия</dt><dd>Стартовая карта-бонус. Вы выбираете две прелюдии из четырёх перед первым ходом.</dd></div>
+<div class="term"><dt>Пара прелюдий</dt><dd>Две выбранные прелюдии, которые разыгрываются вместе с корпорацией и стартовыми проектами.</dd></div>
+<div class="term"><dt>Корпорация</dt><dd>Карта, с которой начинается партия. Её способности могут зависеть от меток и требований.</dd></div>
+<div class="term"><dt>Метка (tag)</dt><dd>Значок на карте, например «Земля», «Космос», «Растения». Некоторые способности учитывают метки.</dd></div>
+<div class="term"><dt>Требование</dt><dd>Условие карты или корпорации: например, наличие метки или определённого производства.</dd></div>
+<div class="term"><dt>Производство</dt><dd>Доход денег или ресурсов, который вы получаете в конце поколения.</dd></div>
+<div class="term"><dt>TR (рейтинг терраформирования)</dt><dd>Базовый рейтинг игрока. Растёт при терраформировании и приносит доход каждый раунд.</dd></div>
+<div class="term"><dt>Ресурсы</dt><dd>Деньги, растения, сталь, титан, энергия, тепло и другие запасы, которыми оплачивают проекты и эффекты.</dd></div>
+<div class="term"><dt>Клетка (тайл)</dt><dd>Участок на карте Марса или Луны. На клетку можно поставить океан, город, лес или другой тайл.</dd></div>
+<div class="term"><dt>Обязательный платёж</dt><dd>Расход, который нужно оплатить, чтобы разыграть прелюдию или выполнить её условие.</dd></div>
+<div class="term"><dt>Сброс карты</dt><dd>Карта из руки, которую нужно выбросить по эффекту. Например, «Проект Эдем» требует сбросить три карты.</dd></div>
+<div class="term"><dt>Удвоение</dt><dd>Эффект, который повторяет только прямой эффект уже сыгранной прелюдии; метки и постоянные способности не копируются.</dd></div>
+</dl>
+</section>
+
+<details id="developer-reference" class="developer-reference">
+<summary>Для разработчиков и подробных расчётов: рейтинг прелюдий и разборы</summary>
+<div class="developer-body">
+<p class="note">Ниже — полный рейтинг прелюдий из разных наборов и подробные разборы из прежней версии гайда. Для обучения игре этот блок не обязателен.</p>
+
+<section id="tierlist" data-section="tierlist">
+<h3>Рейтинг прелюдий</h3>
 <p>В таблице собраны прелюдии из разных наборов. Баллы отражают оценку для игры втроём с дополнениями и мировым правительством. Подсказки выделяют главные условия выбора и не заменяют полный текст карты.</p>
 <table data-ratings="preludes">
 <thead><tr><th>Прелюдия</th><th>Оценка</th><th>На что обратить внимание</th></tr></thead>
@@ -211,30 +333,53 @@
 </tbody>
 </table>
 <script src="guide-ratings.js" defer></script>
+</section>
 
-<h2 id="synergies">3. Сочетания с корпорациями</h2>
-<strong>«Пойнт Луна» и «Подконтрольный банк».</strong> За метку Земли вы возьмёте карту. Если вторая прелюдия предлагает сыграть проект с руки, сначала посмотрите, что пришло.
-<strong>«ФобоЛог» и «Поставка снабжения».</strong> Ещё три титана пригодятся, если есть на что потратить уже имеющиеся десять. Когда космических проектов нет, прелюдия с добором двух таких карт может решить более важную задачу.
-<strong>«ЭкоЛайн» и «Экспериментальный лес».</strong> При размещении леса постарайтесь получить растения. Прибавьте их к стартовому запасу и посчитайте, как скоро сможете разместить второй лес.
-<strong>«Посейдон» и «Ранняя колонизация».</strong> Выберите две разные колонии до начала игры. Одну займёте прелюдией, вторую — первым действием корпорации. Подготовьте замену на случай, если соперник опередит вас.
+<section id="mechanics" data-section="mechanics">
+<h3>Что дают прелюдии: подробно</h3>
+<p>При обычной раздаче выберите две прелюдии из четырёх вместе с корпорацией и стартовыми проектами. За сам выбор прелюдий платить не нужно. Расходы из их текста придётся покрыть при розыгрыше.</p>
+<p>После покупки стартовых проектов разыграйте прелюдии в выбранном порядке. Деньги и ресурсы доступны сразу, а прибавку к производству вы обычно получите в конце поколения. Метки разыгранных прелюдий уже помогают выполнять требования.</p>
+<div class="tip">«Ранняя колонизация» даёт три энергии сразу. «Энергоснабжение» поднимает производство энергии на три. Для торговли в первом поколении разница решающая.</div>
+</section>
 
-<h2 id="draft">4. Как сравнить две пары</h2>
-<h3>Сейчас или позже</h3>
-<p>«Субсидия» даёт 21 М€, «Ссуда» — 30 М€ ценой двух ступеней денежного производства. Через четыре производства от разницы в 9 М€ останется 1 М€, после пятого «Субсидия» выйдет вперёд. Берите ссуду, если лишние 9 М€ работают с первого хода.</p>
-<h3>Что именно копирует «Удвоение»</h3>
-<p>Сначала сыграйте исходную прелюдию. Повторяется её прямой эффект. Второго комплекта меток и постоянных способностей вы не получаете. Две «Бизнес-империи» дадут 12 ступеней денежного производства, но заплатить нужно 12 М€.</p>
-<h3>Как оценить «Слияние»</h3>
-<p>Из четырёх корпораций предстоит выбрать одну. После её розыгрыша заплатите 42 М€. Прибавьте её стартовые деньги к остатку первой корпорации и вычтите платёж. Хватит ли на ваши проекты, если вторая способность начнёт приносить пользу лишь позже?</p>
+<section id="synergies" data-section="synergies">
+<h3>Сочетания с корпорациями</h3>
+<p><strong>«Пойнт Луна» и «Подконтрольный банк».</strong> За метку Земли вы возьмёте карту. Если вторая прелюдия предлагает сыграть проект с руки, сначала посмотрите, что пришло.</p>
+<p><strong>«ФобоЛог» и «Поставка снабжения».</strong> Ещё три титана пригодятся, если есть на что потратить уже имеющиеся десять. Когда космических проектов нет, прелюдия с добором двух таких карт может решить более важную задачу.</p>
+<p><strong>«ЭкоЛайн» и «Экспериментальный лес».</strong> При размещении леса постарайтесь получить растения. Прибавьте их к стартовому запасу и посчитайте, как скоро сможете разместить второй лес.</p>
+<p><strong>«Посейдон» и «Ранняя колонизация».</strong> Выберите две разные колонии до начала игры. Одну займёте прелюдией, вторую — первым действием корпорации. Подготовьте замену на случай, если соперник опередит вас.</p>
+</section>
 
-<h2 id="mistakes">5. Проверка перед подтверждением</h2>
+<section id="draft" data-section="draft">
+<h3>Как сравнить две пары</h3>
+<p><strong>Сейчас или позже.</strong> «Субсидия» даёт 21 M€, «Ссуда» — 30 M€ ценой двух ступеней денежного производства. Через четыре производства от разницы в 9 M€ останется 1 M€, после пятого «Субсидия» выйдет вперёд. Берите ссуду, если лишние 9 M€ работают с первого хода.</p>
+<p><strong>Что именно копирует «Удвоение».</strong> Сначала сыграйте исходную прелюдию. Повторяется её прямой эффект. Второго комплекта меток и постоянных способностей вы не получаете. Две «Бизнес-империи» дадут 12 ступеней денежного производства, но заплатить нужно 12 M€.</p>
+<p><strong>Как оценить «Слияние».</strong> Из четырёх корпораций предстоит выбрать одну. После её розыгрыша заплатите 42 M€. Прибавьте её стартовые деньги к остатку первой корпорации и вычтите платёж. Хватит ли на ваши проекты, если вторая способность начнёт приносить пользу лишь позже?</p>
+</section>
+
+<section id="mistakes" data-section="mistakes">
+<h3>Проверка перед подтверждением</h3>
 <p>Сложите обязательные платежи и зарезервируйте карты для сброса. Для «Проекта Эдем» с «Биолабораторией» выгодно сначала взять три карты. Если сыграть прелюдии в обратном порядке, под сброс могут попасть нужные проекты.</p>
 <p>Посмотрите на поле и колонии. Два океана в соседних областях иногда приносят больше пользы, чем разрозненные бонусы. Если ждёте доход от колонии, проверьте, кто и чем будет туда летать.</p>
 <div class="tip">Для каждой пары разыграйте в уме первый ход. Когда обе пары дают нужные метки, сравните остаток денег и готовность ко второму поколению.</div>
+</section>
+</div>
+</details>
+
+<section id="next" data-section="next">
+<h2>Что дальше</h2>
+<p>Когда прелюдии выбраны, переходите к стратегии и выбору директоров. Если сомневаетесь в паре — мысленно разыграйте первый ход и сравните остаток денег.</p>
+<div class="links">
+<a href="strategy-guide.html">Следующая глава: стратегия →</a>
+<a href="opening-guide.html">Примеры стартовых рук</a>
+<a href="ceo-guide.html">Директора</a>
+<a href="wiki/index.html#guides">Все руководства</a>
+<a href="index.html">← К рейтингу карт</a>
+</div>
+</section>
 
 <footer>
-<p><a href="strategy-guide.html">Следующая глава →</a></p>
-<p><a href="opening-guide.html">Примеры стартовых рук</a> · <a href="ceo-guide.html">Директора</a></p>
-<p><a href="index.html">← К рейтингу карт</a></p>
+<p>Гайд для новичка. Рейтинг прелюдий и подробные разборы — в сворачиваемом блоке «Для разработчиков и подробных расчётов».</p>
 </footer>
 
 </div>
