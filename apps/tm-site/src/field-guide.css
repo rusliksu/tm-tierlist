@@ -80,6 +80,16 @@
     --x: 0.25%;
     --y: 0.125%;
 }
+.illustration-corporations, .guide-link[href="../corporations-guide.html"] {
+    --illustration: url("images/guides/missions.webp");
+    --x: 0.25%;
+    --y: 0.125%;
+}
+.illustration-cards, .guide-link[href="../cards-guide.html"] {
+    --illustration: url("images/guides/worlds.webp");
+    --x: 0.25%;
+    --y: 0.125%;
+}
 .illustration-colonies, .guide-link[href="../colonies-guide.html"] {
     --illustration: url("images/guides/worlds.webp");
     --x: 99.75%;
