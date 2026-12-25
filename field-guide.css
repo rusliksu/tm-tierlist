@@ -267,3 +267,29 @@ body.guide-page .container { max-width: 1040px; }
 .neighbours figcaption { grid-column: 1 / -1; color: #dae6ee; }
 .neighbours b { color: #9ad8ff; }
 .neighbours b + b { color: #ffada6; }
+
+.position .game-scene {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 0;
+    padding: clamp(12px, 2vw, 22px);
+    background: #0c1c27;
+    border-radius: 12px;
+}
+.game-scene img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 360px);
+    max-height: 252px;
+    border-radius: 7px;
+}
+.game-scene figcaption {
+    flex: 1 1 250px;
+    color: #dae6ee;
+    line-height: 1.55;
+}

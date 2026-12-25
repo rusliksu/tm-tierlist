@@ -43,13 +43,17 @@ try {
         assert.doesNotMatch(text, /decisionScore|valueMc|demo-media-group/);
       }
       await page.locator('#developer-reference').evaluateAll(nodes => nodes.forEach(n => n.open = true));
-      if (link.endsWith('/maps-guide.html')) {
-        const screenshots = page.locator('.neighbours img');
-        assert.equal(await screenshots.count(), 2);
-        await screenshots.evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())));
-        assert.ok(await screenshots.evaluateAll(nodes => nodes.every(img =>
-          img.naturalWidth > 0 && img.clientWidth <= img.parentElement.clientWidth)));
-      }
+      const scene = page.locator('.game-scene, .neighbours');
+      assert.equal(await scene.count(), 1, link);
+      const screenshots = scene.locator('img');
+      const paired = /\/(maps|colonies|corporations|prelude)-guide\.html$/.test(link);
+      assert.equal(await screenshots.count(), paired ? 2 : 1, link);
+      await screenshots.evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())));
+      assert.ok(await screenshots.evaluateAll(nodes => nodes.every(img =>
+        img.alt.trim() && img.clientWidth > 0 && img.clientWidth <= img.parentElement.clientWidth &&
+        img.naturalWidth === Number(img.getAttribute('width')) &&
+        img.naturalHeight === Number(img.getAttribute('height')))), link);
+      assert.ok(await scene.locator('figcaption').isVisible(), link);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
       assert.equal(overflow, false, link + ' overflows at ' + width);
       const table = page.locator('table[data-ratings]');
