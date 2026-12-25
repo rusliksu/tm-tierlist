@@ -1,16 +1,16 @@
 {
   "sourceRepo": "rusliksu/tm-advisor",
-  "sourceCommit": "b8dfd40efe9c3c05bfbbdf4a1a4ffa9ef91abd31",
+  "sourceCommit": "1eaf4a2baf9f729e19b1172f9037fa9ff1e19e0b",
   "inputs": {
-    "data/evaluations.json": "b332d17944bede01f5ac748f7d3a9f7af1f10019be695919a347ed67b56e8656",
-    "data/card_index.json": "6dbfdc3b0e1b8b384e9ade76c37a0500b20d2eb1aec5aa2dc9cfb2dc2c8c1b0b",
+    "data/evaluations.json": "1ee3a61cde8d0a05d48cb340c18dae6e0c476b4fd80bfd5a01609b98bfd896cb",
+    "data/card_index.json": "092e29224050e4a392322c810cef5d73aff733c772497c96eb0339eaced73ca8",
     "data/ceo_cards.json": "90ade6336544f50ec6496abd96ed18acec70c903708462716896fe9d145fb5f8",
-    "data/card_names_ru.json": "65976565da4a3dc85cbbedec96fe4a50119f406ff1340a73e2d26ca561eea30a",
+    "data/card_names_ru.json": "219eadcbdf24bd8f277b0c64ecdf82af820ba66c5df72980cf1fa795d1661177",
     "data/image_mapping.json": "f58a3e85423c11b849c6f742eb82ce63dee4e511ba16cd5acba63b7afdcf744e",
     "scripts/generate_visual_tierlist.py": "69d3f13507a56dd41fd7830501bc29e3d85a6370450e63a4798a7d5387095a00",
     "tools/site/wiki/card-index.js": "a4014883ba0286294f0692063f2cc18f89a02d444c18deca4496537e9e0e3018"
   },
-  "evaluationsSha256": "b332d17944bede01f5ac748f7d3a9f7af1f10019be695919a347ed67b56e8656",
+  "evaluationsSha256": "1ee3a61cde8d0a05d48cb340c18dae6e0c476b4fd80bfd5a01609b98bfd896cb",
   "sourceSiteCommit": "e2e76bc40433d557c32b35121e744cc970e0ea23",
   "preservedWikiEvidence": {
     "Quantum Extractor": {
@@ -196,20 +196,20 @@
   },
   "categories": {
     "all": {
-      "count": 1367,
-      "scoreTierSha256": "5dd10bab67f42d268daafc01705d9f040ceb9be3b8ffd97b4409b46069e3fc49"
+      "count": 1382,
+      "scoreTierSha256": "9b1c3cf14685869550edfb174fa462d990979721034a1fdde81cff2320d14495"
     },
     "corporations": {
-      "count": 122,
-      "scoreTierSha256": "721f7a0ad55d4ed0772c45e44e7b28a68a01fb5f4e899d91fcca1954863a9456"
+      "count": 125,
+      "scoreTierSha256": "23d5e65971085712ce84c5e5d1afccc27f78ee5bddc04a736f0f9640cbc9c8bb"
     },
     "preludes": {
-      "count": 137,
-      "scoreTierSha256": "7cfc6b690125b0b6e04619864b060403cf9798b9c9761cb4c773ec274b0187f7"
+      "count": 147,
+      "scoreTierSha256": "aa7db78998e83b57bea1b4568f434225dd41ebe6b84bbb9a87fa8e4385dddb75"
     },
     "projects": {
-      "count": 1071,
-      "scoreTierSha256": "414407caac97b6f68495bc0e1f029d67b5d9b6c24d95af2c6df3b75d36206736"
+      "count": 1073,
+      "scoreTierSha256": "a89c3aba03b53c4480ea29f1155631851fd536e2c0d03935f0b46680036d2070"
     },
     "ceos": {
       "count": 37,
