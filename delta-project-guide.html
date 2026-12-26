@@ -5,54 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="sentry-client.js" defer></script>
 <title>Проект «Дельта» — Покорение Марса</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #1a1a2e; color: #e0e0e0; line-height: 1.6; }
-  .container { max-width: 980px; margin: 0 auto; padding: 20px; }
-  h1 { color: #ff6b35; text-align: center; font-size: 2em; margin: 30px 0 10px; }
-  .subtitle { text-align: center; color: #aaa; margin-bottom: 30px; font-size: 1.08em; }
-  h2 { color: #c4a35a; border-bottom: 2px solid #333; padding-bottom: 8px; margin: 32px 0 15px; font-size: 1.4em; }
-  h3 { color: #8ecae6; margin: 20px 0 10px; }
-  p { margin: 8px 0; }
-  ul, ol { margin: 8px 0 8px 24px; }
-  li { margin: 4px 0; }
-  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.95em; }
-  th { background: #16213e; color: #c4a35a; padding: 8px 10px; text-align: left; border: 1px solid #333; }
-  td { padding: 8px 10px; border: 1px solid #333; background: #0f1a2e; vertical-align: top; }
-  a { color: #8ecae6; }
-  .back { text-align: center; margin: 20px 0; }
-  .back a { color: #888; text-decoration: none; }
-  .back a:hover { color: #ff6b35; }
-  .toc { background: #16213e; border-radius: 8px; padding: 15px 25px; margin: 20px 0; }
-  .toc a { color: #8ecae6; text-decoration: none; display: block; padding: 3px 0; }
-  .toc a:hover { color: #ff6b35; }
-  .tip { background: #16213e; border-radius: 8px; padding: 12px 15px; margin: 10px 0; border-left: 3px solid #ff6b35; }
-  .good { background: #0f1a18; border-left-color: #2a9d8f; }
-  .warning { background: #2a1015; border-left-color: #e63946; }
-  .figure { margin: 18px 0; background: #0f1a2e; border: 1px solid #2f4d69; border-radius: 8px; padding: 14px; }
-  .figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
-  .figure figcaption { color: #aaa; font-size: 0.9em; margin-top: 8px; text-align: center; }
-  .rule-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
-  .rule-card { background: #0f1a2e; border: 1px solid #293f57; border-radius: 8px; padding: 14px; }
-  .rule-card strong { display: block; color: #ffb36b; margin-bottom: 5px; }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; font-weight: bold; }
-  .badge-a { background: #ff8844; color: white; }
-  .badge-b { background: #ddcc44; color: #222; }
-  .badge-c { background: #88cc44; color: #222; }
-  .badge-d { background: #888; color: white; }
-  .vp { color: #ffcf4a; font-weight: bold; }
-  .formula { background: #1a1015; border-left: 3px solid #e76f51; border-radius: 8px; padding: 12px 15px; margin: 12px 0; }
-  footer { text-align: center; color: #555; margin: 40px 0 20px; font-size: 0.85em; }
-  @media (max-width: 700px) {
-    .container { padding: 10px; }
-    table { font-size: 0.85em; }
-    .rule-grid { grid-template-columns: 1fr; }
-  }
-</style>
+<meta name="description" content="Понятный гайд по проекту «Дельта» в Покорении Марса: движение по шкале, метки, остановки, награды и финал. 7 правил с примерами, шкала и словарь.">
 <link rel="stylesheet" href="field-guide.css">
+<style>
+* { box-sizing: border-box; }
+.guide-page { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; }
+.guide-page .container { max-width: 1060px; }
+section { background: #16213e; border: 1px solid #0f3460; border-radius: 10px; padding: 22px; margin: 18px 0; }
+h2 { margin: 0 0 12px; color: #9cc7ff; font-size: 25px; line-height: 1.25; }
+h3 { margin: 0 0 8px; color: #fff; font-size: 18px; }
+p { margin: 8px 0; color: #d3dcee; }
+.lead { font-size: 17px; color: #e6edf9; }
+.option-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 16px 0 6px; }
+.option-card { background: #101b36; border: 1px solid #1f3b6b; border-top: 3px solid #4cc9f0; border-radius: 8px; padding: 16px; }
+.option-card:nth-child(2) { border-top-color: #7bd88f; }
+.option-card:nth-child(3) { border-top-color: #ffd166; }
+.option-card:nth-child(4) { border-top-color: #b388ff; }
+.option-card:nth-child(5) { border-top-color: #ff9f68; }
+.option-card p { font-size: 15px; }
+.option-card .when { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #2b4c80; color: #b9c8e2; font-size: 14px; }
+.option-card .when strong { color: #ffd166; }
+.rule-list { list-style: none; margin: 16px 0 0; padding: 0; }
+.rule-card { background: #101b36; border-left: 4px solid #4cc9f0; border-radius: 8px; padding: 16px 18px; margin: 0 0 14px; }
+.rule-card h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 18px; }
+.rule-card .rule-num { color: #9cc7ff; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.rule-card p { margin: 6px 0; font-size: 15px; }
+.rule-example { margin-top: 10px; background: #0b1428; border-radius: 6px; padding: 10px 12px; font-size: 15px; color: #d8e1f3; }
+.rule-example strong { color: #ffd166; }
+.scale-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+.scale-card { background: #101b36; border-radius: 8px; padding: 16px; border: 1px solid #1f3b6b; }
+.scale-card .badge { display: inline-block; font-weight: 700; font-size: 17px; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+.scale-weak { border-color: #6b2d3a; }
+.scale-weak .badge { background: #4a1f2b; color: #ff9eae; }
+.scale-normal { border-color: #1f4f6b; }
+.scale-normal .badge { background: #173a52; color: #7ad7f5; }
+.scale-strong { border-color: #2c5c3a; }
+.scale-strong .badge { background: #183d28; color: #96e6a7; }
+.scale-card p { font-size: 15px; }
+.scale-card .example { margin-top: 8px; color: #b9c8e2; font-size: 14px; }
+.note { background: #0f1a33; border-left: 3px solid #ffd166; padding: 12px 14px; border-radius: 4px; color: #dfe8f7; margin: 16px 0 0; font-size: 15px; }
+.note strong { color: #ffd166; }
+.glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px 22px; margin: 16px 0 0; }
+.term { background: #101b36; border: 1px solid #1f3b6b; border-radius: 8px; padding: 12px 14px; }
+.term dt { color: #fff; font-weight: 700; font-size: 15px; }
+.term dd { margin: 4px 0 0; color: #c5d0e3; font-size: 15px; }
+details.developer-reference { background: #111a30; border: 1px solid #0f3460; border-radius: 10px; padding: 16px 18px; margin: 22px 0 0; }
+details.developer-reference summary { cursor: pointer; color: #9fb3d9; font-weight: 700; font-size: 16px; }
+details.developer-reference summary:hover { color: #9cc7ff; }
+.developer-body { margin-top: 16px; padding-top: 16px; border-top: 1px solid #0f3460; overflow-x: auto; }
+.developer-body h3 { color: #9cc7ff; margin: 18px 0 8px; }
+.developer-body p { font-size: 15px; }
+.developer-body table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 14px; }
+.developer-body th, .developer-body td { border: 1px solid #2b4c80; padding: 8px 10px; text-align: left; vertical-align: top; }
+.developer-body th { background: #0f3460; color: #fff; }
+.developer-body tr:nth-child(even) td { background: #101b36; }
+.developer-body figure { margin: 14px 0; }
+.developer-body figure img { max-width: 100%; height: auto; border-radius: 8px; }
+.tip { background: #0f1a33; border-left: 3px solid #ffd166; padding: 12px 14px; border-radius: 4px; color: #dfe8f7; margin: 14px 0 0; font-size: 15px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 14px; }
+.links a { color: #9cc7ff; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+footer { margin-top: 26px; color: #7f8aa3; font-size: 12px; text-align: center; }
+@media (max-width: 640px) { h2 { font-size: 22px; } section { padding: 17px; } }
+</style>
 <script src="guide-zoom.js" defer></script>
 </head>
-<body class="guide-page">
+<body class="guide-page" data-delta-project-guide="v1">
 <div class="container">
 
 <div class="back"><a href="wiki/index.html#guides">← Все руководства</a> · <a href="index.html">Тир-лист</a></div>
@@ -83,22 +101,141 @@
 
 <div class="toc">
 <strong>Содержание</strong>
-<a href="#overview">1. Что меняется в партии</a>
-<a href="#visual">2. Шкала и памятка</a>
-<a href="#rules">3. Как проверить доступность хода</a>
-<a href="#track">4. Все остановки</a>
-<a href="#meta">5. Как оценивать карты</a>
-<a href="#timing">6. Когда стоит подождать</a>
-<a href="#synergy">7. Сочетания с другими картами</a>
-<a href="#sources">8. Правила и материалы</a>
+<a href="#delta-options">1. Какие бывают решения в «Дельте»</a>
+<a href="#delta-rules">2. Семь правил для шкалы</a>
+<a href="#delta-scale">3. Шкала: слабо, нормально, сильно</a>
+<a href="#delta-glossary">4. Словарь терминов</a>
 </div>
 
-<h2 id="overview">1. Что меняется в партии</h2>
-<p>«Дельта» — любительское дополнение, подготовленное к открытому чемпионату Нидерландов 2026 года. При включённой опции каждый игрок получает карту проекта и начинает на нулевой позиции. Карта выдаётся отдельно и не занимает место одной из выбранных прелюдий.</p>
-<p>На общей шкале у каждого свой маркер. За единицу энергии вы проходите одно деление. Можно пройти несколько делений за одно действие, если хватает меток.</p>
-<div class="tip">Награду приносит только конечная клетка. Сначала выберите, что хотите получить, затем решите, сколько энергии потратить.</div>
+<section id="delta-options" data-section="delta-options">
+<h2>1. Какие бывают решения в «Дельте»</h2>
+<p class="lead">«Дельта» — любительское дополнение к открытому чемпионату Нидерландов 2026 года. Каждый получает карту Delta Project отдельно от прелюдий и ставит маркер на старт.</p>
+<div class="option-grid">
+<article class="option-card" data-delta-option="movement">
+<h3>Как двигать маркер</h3>
+<p>Обычно раз в поколение вы можете выполнить действие Delta Project. Каждый шаг вперёд стоит одну энергию. Награду даёт только конечная клетка.</p>
+<p class="when"><strong>Когда думать:</strong> если выбираете, на сколько клеток прыгнуть и что получить на остановке.</p>
+</article>
+<article class="option-card" data-delta-option="requirements">
+<h3>Какие метки нужны</h3>
+<p>Значки на шкале — требования, а не награды. Проверьте все метки с начала шкалы до цели. Каждая универсальная метка заменяет одну недостающую. Для клеток 10 и 11 нужны все девять типов с учётом замен.</p>
+<p class="when"><strong>Когда думать:</strong> если проверяете, доступна ли выбранная остановка.</p>
+</article>
+<article class="option-card" data-delta-option="stops">
+<h3>Остановки шкалы</h3>
+<p>Всего 12 клеток — от 0 до 11. В начале шкалы можно получить ресурсы, производство или карты, дальше — постоянные метки, животных и повтор действия, а на клетках 10 и 11 — 2 или 5 очков в конце партии.</p>
+<p class="when"><strong>Когда думать:</strong> если выбираете, что забрать сейчас, а что оставить на финал.</p>
+</article>
+<article class="option-card" data-delta-option="timing">
+<h3>Когда готовиться заранее</h3>
+<p>На клетке 6 считают ваши метки растений. На клетке 7 можно повторить уже использованное в этом поколении действие карты, если вы по-прежнему можете его выполнить и оплатить.</p>
+<p class="when"><strong>Когда думать:</strong> если до нужной остановки осталось одно-два деления.</p>
+</article>
+<article class="option-card" data-delta-option="endgame">
+<h3>Финал и энергия</h3>
+<p>На каждой из клеток 10 и 11 есть одно место. Если 10 занята, с 9 можно пройти на свободную 11 за две энергии.</p>
+<p class="when"><strong>Когда думать:</strong> если партия близка к концу или вы сравниваете шаг с торговлей за энергию.</p>
+</article>
+</div>
+<p class="note"><strong>Помните:</strong> «Дельта» не заменяет обычные действия. Движение по шкале — отдельная возможность карты проекта, и награду вы получаете только за ту клетку, где остановились.</p>
+</section>
 
-<h2 id="visual">2. Шкала и памятка</h2>
+<section id="delta-rules" data-section="delta-rules">
+<h2>2. Семь правил для шкалы</h2>
+<ol class="rule-list">
+<li class="rule-card" data-rule="1">
+<h3><span class="rule-num">Правило 1</span> Награду приносит только конечная клетка</h3>
+<p>Сначала выберите, что хотите получить, затем решите, сколько энергии потратить. Промежуточные награды при прыжке через несколько клеток не выдаются.</p>
+<div class="rule-example"><strong>Пример:</strong> у вас есть строительство, энергия и универсальная метка. С нуля за три энергии можно дойти до Земли. Универсальная метка заменит Землю. Вы получите две ступени денежного производства, но пропустите и ресурсы, и прибавку к производству энергии.</div>
+</li>
+<li class="rule-card" data-rule="2">
+<h3><span class="rule-num">Правило 2</span> Проверяйте все метки до выбранной клетки</h3>
+<p>Выберите конечную клетку и проверьте все метки с начала шкалы до неё включительно. Каждая универсальная метка заменяет одну недостающую.</p>
+<div class="rule-example"><strong>Пример:</strong> проект с метками строительства и энергии открывает сразу два деления. Вторая строительная метка сама по себе дальше не продвинет.</div>
+</li>
+<li class="rule-card" data-rule="3">
+<h3><span class="rule-num">Правило 3</span> На последних клетках нужны все девять типов меток</h3>
+<p>Для двух последних клеток нужны все девять типов меток с учётом замен.</p>
+<div class="rule-example"><strong>Пример:</strong> на каждой из двух последних клеток помещается только один маркер. Если клетка 10 занята, с позиции 9 можно сразу дойти до свободной клетки 11 за две энергии. При переходе с 10 на 11 итог меняется с двух очков на пять; они не складываются.</div>
+</li>
+<li class="rule-card" data-rule="4">
+<h3><span class="rule-num">Правило 4</span> Сравнивайте награду с производством и финальными очками</h3>
+<p>Ранняя остановка может дать ресурс или производство, а поздняя — очки в конце партии. Сравните, что успеет сработать до финала.</p>
+<div class="rule-example"><strong>Пример:</strong> в начале полезно остановиться на второй клетке и поднять производство энергии. Если впереди только одно производство, сравните эту прибавку с двумя растениями на первой клетке: иногда именно они дают последний лес.</div>
+</li>
+<li class="rule-card" data-rule="5">
+<h3><span class="rule-num">Правило 5</span> Готовьте действие для седьмой клетки</h3>
+<p>На седьмой клетке сначала понадобится уже использованное в этом поколении действие карты. Выполните его до движения и оставьте ресурсы для повторной оплаты.</p>
+<div class="rule-example"><strong>Пример:</strong>после первого использования действия за 2 энергии оставьте ещё 3: одну на шаг с 6 на 7 и две на повтор.</div>
+</li>
+<li class="rule-card" data-rule="6">
+<h3><span class="rule-num">Правило 6</span> Считайте свои метки растений для шестой клетки</h3>
+<p>На шестой клетке подсчитайте метки растений только у себя. Если следующая карта добавит ещё одну метку и доведёт запас до восьми растений, сыграйте её перед движением.</p>
+<div class="rule-example"><strong>Пример:</strong>у вас 5 растений и две метки растений. Сыграйте карту с третьей меткой до движения. На клетке 6 вы получите 3 растения — теперь их 8, хватит на озеленение.</div>
+</li>
+<li class="rule-card" data-rule="7">
+<h3><span class="rule-num">Правило 7</span> Держите запас энергии и следите за соперниками</h3>
+<p>Свежая прибавка к производству поступает в конце поколения. Для немедленного движения нужен запас энергии. На последних клетках проверьте маркеры, метки и запасы энергии соперников.</p>
+<div class="rule-example"><strong>Пример:</strong> «Power Plant» даёт обе первые метки и производство энергии. Свежая прибавка к производству поступит в конце поколения; для немедленного движения нужен запас энергии. Если соперник за ход может занять клетку на пять очков, остановка за животными может стоить вам первого места в гонке.</div>
+</li>
+</ol>
+</section>
+
+<section id="delta-scale" data-section="delta-scale">
+<h2>3. Шкала: слабо, нормально, сильно</h2>
+<p>Оценивайте ход по тому, приносит ли конечная клетка нужную награду, хватает ли меток и не отдаёте ли вы финальные очки сопернику.</p>
+<div class="scale-grid">
+<div class="scale-card scale-weak" data-scale-level="weak">
+<span class="badge">Слабо</span>
+<p>Потратить энергию на клетку, чья награда не нужна, или не проверить доступность меток.</p>
+<p class="example"><strong>Пример:</strong>в последнем поколении вы выбрали производство энергии. Когда энергия поступит, действий уже не останется.</p>
+</div>
+<div class="scale-card scale-normal" data-scale-level="normal">
+<span class="badge">Нормально</span>
+<p>Остановка даёт нужный ресурс или метку сейчас и не ломает план.</p>
+<p class="example"><strong>Пример:</strong>в начале партии вы подняли производство энергии на второй клетке. В следующем поколении будет чем оплатить шаг.</p>
+</div>
+<div class="scale-card scale-strong" data-scale-level="strong">
+<span class="badge">Сильно</span>
+<p>Вы успеваете занять выгодную клетку раньше соперника.</p>
+<p class="example"><strong>Пример:</strong>вы на клетке 8, все метки собраны, есть 3 энергии. Два животных на вашей карте дадут 2 очка. Если соперник вот-вот займёт свободную клетку 11, пройдите прямо на неё за 5 очков.</p>
+</div>
+</div>
+<p class="note"><strong>Не забывайте:</strong> награда за клетку 10 и клетку 11 не складывается. Если маркер перешёл с 10 на 11, итог меняется с двух очков на пять.</p>
+</section>
+
+<section id="delta-glossary" data-section="delta-glossary">
+<h2>4. Словарь терминов</h2>
+<dl class="glossary" data-glossary>
+<div class="term"><dt>Дельта</dt><dd>Любительское дополнение с общей шкалой и личными маркерами игроков.</dd></div>
+<div class="term"><dt>Маркер</dt><dd>Фишка игрока на шкале «Дельты». Показывает текущую позицию и куда можно двигаться дальше.</dd></div>
+<div class="term"><dt>Шкала «Дельта»</dt><dd>Общая дорожка из 12 клеток — от 0 до 11. Новые требования есть только на клетках 1–9.</dd></div>
+<div class="term"><dt>Метка (tag)</dt><dd>Значок на карте или клетке шкалы, например строительство, энергия или космос.</dd></div>
+<div class="term"><dt>Универсальная метка</dt><dd>Метка, которая заменяет одну недостающую метку при проверке доступности клетки.</dd></div>
+<div class="term"><dt>Энергия</dt><dd>Ресурс, которым оплачивают движение по шкале: одна единица за одну клетку.</dd></div>
+<div class="term"><dt>Производство</dt><dd>Постоянная прибавка ресурса. Свежая прибавка начинает работать в конце поколения.</dd></div>
+<div class="term"><dt>Клетка (остановка)</dt><dd>Позиция на шкале, где останавливается маркер. Награду приносит только конечная клетка.</dd></div>
+<div class="term"><dt>Повтор действия</dt><dd>Награда седьмой клетки: можно снова выполнить уже использованное в этом поколении действие карты.</dd></div>
+<div class="term"><dt>Метка растения</dt><dd>Метка карты с растением. На шестой клетке приносит по растению за каждую свою метку растения.</dd></div>
+<div class="term"><dt>Животное</dt><dd>Ресурс на карте. На девятой клетке можно добавить двух животных на подходящую карту.</dd></div>
+<div class="term"><dt>Очки в конце партии</dt><dd>Награда клеток 10 и 11: 2 или 5 очков, если маркер остался на соответствующей клетке.</dd></div>
+</dl>
+</section>
+
+<details id="developer-reference" class="developer-reference">
+<summary>Для разработчиков и подробных расчётов: шкала, остановки, памятка и правила «Дельты»</summary>
+<div class="developer-body">
+<p class="note">Ниже — подробные разборы и полная таблица остановок из прежней версии гайда. Для обучения игре этот блок не обязателен.</p>
+
+<section id="overview" data-section="overview">
+<h3>Что меняется в партии</h3>
+<p>«Дельта» — любительское дополнение, подготовленное к открытому чемпионату Нидерландов 2026 года. При включённой опции каждый игрок получает карту проекта и начинает на нулевой позиции. Карта выдаётся отдельно и не занимает место одной из выбранных прелюдий.</p>
+<p>В базовом варианте у каждого один маркер. Epsilon Dample даёт второй маркер. По умолчанию шаг вперёд стоит одну энергию, а с Delta Works вместо энергии можно тратить сталь.</p>
+<div class="tip">Награду приносит только конечная клетка. Сначала выберите, что хотите получить, затем решите, сколько энергии потратить.</div>
+</section>
+
+<section id="visual" data-section="visual">
+<h3>Шкала и памятка</h3>
 <figure class="figure">
 <img src="images/delta-project/delta-project-explainer.png" alt="Памятка по движению и наградам проекта «Дельта»">
 <figcaption>Порядок меток и наград. Русские пояснения приведены в таблице ниже.</figcaption>
@@ -107,15 +244,19 @@
 <img src="images/delta-project/delta-project-board-live.png" alt="Шкала «Дельты» в сетевой партии с маркерами игроков">
 <figcaption>Сверху указаны метки, в центре стоят маркеры игроков, снизу показаны награды.</figcaption>
 </figure>
+</section>
 
-<h2 id="rules">3. Как проверить доступность хода</h2>
-<p>В базовом варианте «Дельты» выберите конечную клетку. Проверьте все метки с начала шкалы до неё включительно. Каждая универсальная метка заменяет одну недостающую. Для двух последних клеток нужны все девять типов меток с учётом замен.</p>
-<p>Для обычного движения вперёд вычтите текущую позицию из целевой и заплатите столько энергии. Передвиньте маркер и получите одну награду. Обычное действие карты доступно раз в поколение.</p>
-<strong>Пример.</strong> У вас есть строительство, энергия и универсальная метка. С нуля за три энергии можно дойти до Земли. Универсальная метка заменит Землю. Вы получите две ступени денежного производства, но пропустите и ресурсы, и прибавку к производству энергии.
+<section id="rules" data-section="rules">
+<h3>Как проверить доступность хода</h3>
+<p>Выберите конечную клетку. Проверьте все метки с начала шкалы до неё включительно. Каждая универсальная метка заменяет одну недостающую. Для двух последних клеток нужны все девять типов меток с учётом замен.</p>
+<p>Вычтите текущую позицию из целевой и заплатите столько энергии. Передвиньте маркер и получите одну награду. Обычное действие карты доступно раз в поколение.</p>
+<p><strong>Пример.</strong> У вас есть строительство, энергия и универсальная метка. С нуля за три энергии можно дойти до Земли. Универсальная метка заменит Землю. Вы получите две ступени денежного производства, но пропустите и ресурсы, и прибавку к производству энергии.</p>
+</section>
 
-<h2 id="track">4. Все остановки</h2>
+<section id="track" data-section="track">
+<h3>Все остановки</h3>
 <table>
-<tr><th>Позиция</th><th>Новая метка</th><th>Награда за остановку</th></tr>
+<tr><th>Позиция</th><th>Требуемая метка</th><th>Награда за остановку</th></tr>
 <tr><td>0</td><td>Нет</td><td>Старт</td></tr>
 <tr><td>1</td><td>Строительство</td><td>2 стали или 2 растения</td></tr>
 <tr><td>2</td><td>Энергия</td><td>Увеличьте производство энергии или тепла на 1</td></tr>
@@ -130,36 +271,57 @@
 <tr><td>11</td><td>Нет</td><td>5 очков в конце партии</td></tr>
 </table>
 <p>На каждой из двух последних клеток помещается только один маркер. Если клетка 10 занята, с позиции 9 можно сразу дойти до свободной клетки 11 за две энергии. При переходе с 10 на 11 итог меняется с двух очков на пять. Они не складываются.</p>
+</section>
 
-<h2 id="meta">5. Как оценивать карты</h2>
-<strong>Энергия.</strong> В начале полезно остановиться на второй клетке и поднять производство энергии. Если впереди только одно производство, сравните эту прибавку с двумя растениями на первой клетке. Иногда именно они дают последний лес.
-<strong>Метки.</strong> Проверьте первый пробел в цепочке. Проект с метками строительства и энергии открывает сразу два деления. Вторая строительная метка сама по себе дальше не продвинет.
-<strong>Добор.</strong> Если рука опустела, пятая клетка даёт выбор из четырёх проектов. Проверьте, остались ли деньги на розыгрыш. В конце партии две новые карты могут уступить двум животным на девятой клетке.
+<section id="meta" data-section="meta">
+<h3>Как оценивать карты</h3>
+<p><strong>Энергия.</strong> В начале полезно остановиться на второй клетке и поднять производство энергии. Если впереди только одно производство, сравните эту прибавку с двумя растениями на первой клетке. Иногда именно они дают последний лес.</p>
+<p><strong>Метки.</strong> Проверьте первый пробел в цепочке. Проект с метками строительства и энергии открывает сразу два деления. Вторая строительная метка сама по себе дальше не продвинет.</p>
+<p><strong>Добор.</strong> Если рука опустела, пятая клетка даёт выбор из четырёх проектов. Проверьте, остались ли деньги на розыгрыш. В конце партии две новые карты могут уступить двум животным на девятой клетке.</p>
+</section>
 
-<h2 id="timing">6. Когда стоит подождать</h2>
+<section id="timing" data-section="timing">
+<h3>Когда стоит подождать</h3>
 <p>На седьмой клетке сначала понадобится уже использованное действие. Сыграйте его до движения и оставьте ресурсы для повторной оплаты. Если действие оплачивается энергией, учтите и сам переход.</p>
 <p>На шестой клетке подсчитайте метки растений только у себя. Если следующая карта добавит ещё одну метку и доведёт запас до восьми растений, сыграйте её перед движением.</p>
 <div class="tip">На последних клетках проверьте маркеры, метки и запасы энергии соперников. Если за ход они могут занять клетку на пять очков, остановка за животными может стоить вам первого места в гонке.</div>
+</section>
 
-<h2 id="synergy">7. Сочетания с другими картами</h2>
+<section id="synergy" data-section="synergy">
+<h3>Сочетания с другими картами</h3>
 <p>«Power Plant» даёт обе первые метки и производство энергии. Свежая прибавка к производству поступит в конце поколения. Для немедленного движения нужен запас энергии.</p>
 <p>Если играете с колониями, три энергии могут оплатить либо три шага, либо торговлю. Допустим, перелёт на Ганимед даст последние растения для леса рядом с двумя вашими городами. Сравните эти очки с тем, сколько раз сработает денежное производство с третьей клетки.</p>
+</section>
 
-<h2 id="sources">8. Правила и материалы</h2>
+<section id="sources" data-section="sources">
+<h3>Правила и материалы</h3>
 <ul>
 <li><a href="https://terraformingmars.nl/delta-project/">Страница организаторов чемпионата</a> с правилами и комплектом для печати.</li>
 <li><a href="https://github.com/terraforming-mars/terraforming-mars/wiki/Delta-Project">Описание сетевой версии</a> с пояснениями к шкале и совместимости дополнений.</li>
 </ul>
+</section>
+</div>
+</details>
+
+<section id="next" data-section="next">
+<h2>Что дальше</h2>
+<p>Перед движением выберите конечную клетку и проверьте все метки до неё. Если до финала осталось мало времени, сравните раннюю награду с двумя или пятью очками на последних клетках.</p>
+<div class="links">
+<a href="opening-guide.html">Старт партии</a>
+<a href="colonies-guide.html#trade">Как оценить торговлю за энергию</a>
+<a href="wiki/index.html#guides">Все руководства</a>
+<a href="index.html">← К рейтингу карт</a>
+</div>
+</section>
 
 <footer>
-<p><a href="colonies-guide.html#trade">Как оценить торговлю за энергию</a></p>
-<p><a href="index.html">← К рейтингу карт</a></p>
+<p>Гайд для новичка. Таблица остановок и подробные разборы — в сворачиваемом блоке «Для разработчиков и подробных расчётов».</p>
 </footer>
-
 <nav class="chapter-nav" aria-label="Другие главы">
   <a href="pathfinders-guide.html"><small>← Назад</small>Планетарные шкалы</a>
   <a href="opening-guide.html"><small>Дальше →</small>Первая раздача</a>
 </nav>
+
 </div>
 </body>
 </html>
