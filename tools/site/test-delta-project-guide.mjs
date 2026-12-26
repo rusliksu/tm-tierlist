@@ -147,4 +147,6 @@ assert.match(allPlain, /Ганимед/);
 assert.match(allPlain, /Порядок меток и наград/);
 assert.match(allPlain, /Сверху указаны метки, в центре стоят маркеры игроков/);
 
+assert.doesNotMatch(guide, /<\/strong>[^\s<]/, 'text after </strong> must start with a space');
+
 console.log('Delta-project guide checks: OK');
