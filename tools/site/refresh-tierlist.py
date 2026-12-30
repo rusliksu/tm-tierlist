@@ -14,7 +14,8 @@ from russian_notes import FIELDS, pending, read_notes
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "apps/tm-site/src"
-INPUTS = ("data/evaluations.json", "data/card_index.json", "data/ceo_cards.json",
+REVIEWED_CARDS = "data/fanmade-revisions/orbital-v1.json"
+INPUTS = ("data/evaluations.json", "data/card_index.json", "data/ceo_cards.json", REVIEWED_CARDS,
           "data/card_names_ru.json", "data/image_mapping.json", "scripts/generate_visual_tierlist.py",
           "tools/site/wiki/card-index.js")
 
@@ -103,6 +104,20 @@ def main():
     spec.loader.exec_module(generator)
     generator.LANG_RU = True
     evaluations, card_index, image_mapping, names_ru = generator.load_data()
+    # The unversioned index is shared with older game servers. Match the two
+    # freshly calibrated entries to their reviewed edition on this static site.
+    reviewed = json.loads((advisor / REVIEWED_CARDS).read_text(encoding="utf-8"))
+    for fact in reviewed["cards"]:
+        name = fact["name"]
+        rating = evaluations[name]
+        if (rating["catalog_calibration"]["rulesRevision"] != fact["rulesRevision"] or
+                rating["provenance"]["sourceRevision"] != reviewed["sourceRevision"] or
+                card_index[name]["id"] != fact["cardNumber"]):
+            raise ValueError(f"Card edition differs from the rating for {name}")
+        card_index[name] = {**card_index[name],
+                            "tags": [tag.title() for tag in fact["tags"]],
+                            "description": " ".join(filter(None, [fact.get("description"), *fact["renderText"]])),
+                            "description_ru": rating["description_ru"]}
     notes = read_notes()
     stale = dict(pending(notes, evaluations))
     if stale:
@@ -152,6 +167,11 @@ def main():
                         card["card_type"] = metadata.get(card["name"], {}).get("type", card_type) if card_type == "project" else card_type
             page_art = {card["name"]: catalog_art[card["name"]] for group in tiers.values()
                         for card in group if card["name"] in catalog_art}
+            if russian:
+                for name, image in page_art.items():
+                    localized = Path(image).with_suffix(".ru.webp")
+                    if (ROOT / localized).is_file():
+                        page_art[name] = localized.as_posix()
             generated = generator.generate_html(category, tiers, {**image_mapping, **page_art},
                                                 generator.build_cross_page_map(evaluations, card_index))
             rows_pattern = r'<div class="container">.*?(?=<div class="modal-overlay")'

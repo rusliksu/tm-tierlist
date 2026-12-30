@@ -86,6 +86,18 @@ def main():
             modal = assignment(text, "cardsData")
             images = assignment(text, "modalImagePaths")
             coords = assignment(text, "spriteConfig")["coords"]
+            if category in ("all", "projects"):
+                garden, squad = modal["Flying Garden"], modal["Ace Veteran Squad"]
+                assert garden["name_ru"] == "Летающий сад", f"Missing garden translation: {filename}"
+                assert squad["name_ru"] == "Эскадрилья опытных асов", f"Missing squad translation: {filename}"
+                assert garden["tags"] == ["Space", "Plant"], f"Outdated garden tags: {filename}"
+                assert "adjacent to any off-world city" in garden["description"]
+                assert "рядом с городом вне Марса" in garden["description_ru"]
+                assert "titanium production 1 step" in squad["description"]
+                assert "производству титана" in squad["description_ru"]
+                for name in ("Flying Garden", "Ace Veteran Squad"):
+                    assert images[name].endswith(".ru.webp") == bool(suffix), f"Wrong artwork language: {filename}"
+                    assert f'src="{images[name]}"' in text, f"Missing revised thumbnail: {name}"
             missing = set(modal) - set(coords) - set(images)
             assert not missing, f"{filename}: missing artwork for {sorted(missing)}"
             assert '<div class="placeholder">' not in text, f"Missing card thumbnail: {filename}"
