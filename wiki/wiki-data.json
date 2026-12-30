@@ -83,8 +83,8 @@
     },
     {
       "path": "data/evaluations.json",
-      "bytes": 3008042,
-      "modified": "sha256:1ee3a61cde8d0a05",
+      "bytes": 3014170,
+      "modified": "sha256:6f678152ccd83ccb",
       "publicSafe": true
     },
     {
@@ -702,20 +702,23 @@
     },
     "Ace Veteran Squad": {
       "name": "Ace Veteran Squad",
-      "score": 54,
-      "tier": "D",
+      "score": 72,
+      "tier": "B",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 2,
+      "nameRu": "Эскадрилья опытных асов",
       "notesRu": {
-        "economy": "24 М€ с покупкой. Действие добавляет одного истребителя, а при пяти тегах Космоса сразу двух.",
-        "reasoning": "Пара истребителей даёт 1 ПО. С пятым тегом вы начнёте получать очко за каждую активацию.",
-        "when_to_pick": "Когда пятый тег уже близко и впереди несколько поколений."
+        "economy": "Покупка и розыгрыш стоят 24 М€. Сразу повысьте производство титана на 1. За пять полезных фаз производства можно получить 5 титана и оплатить им до 15 М€ космических проектов.",
+        "reasoning": "Сама эскадрилья даёт метку космоса. Если у вас уже есть четыре, с первого действия вы получаете по два истребителя. За четыре действия это 4 ПО вместо 2. Неполная пара очков не приносит.",
+        "when_to_pick": "Берите пораньше, если есть куда тратить титан. Ближе к концу партии посчитайте, сколько пар успеете собрать."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Advanced Alloys",
+        "Space Station"
+      ]
     },
     "Acidizing": {
       "name": "Acidizing",
@@ -8736,20 +8739,23 @@
     },
     "Flying Garden": {
       "name": "Flying Garden",
-      "score": 50,
-      "tier": "D",
+      "score": 64,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 2,
+      "nameRu": "Летающий сад",
       "notesRu": {
-        "economy": "23 М€ за лес без повышения кислорода, 2 ПО и единицу производства растений. Производство энергии падает на 1.",
-        "reasoning": "Нужен город вне Марса, а партия Spome должна быть у власти либо иметь двух ваших делегатов. Выполнить оба условия непросто.",
-        "when_to_pick": "Если подходящий город уже есть, политическое условие выполнено и можно отказаться от единицы производства энергии."
+        "economy": "Покупка и розыгрыш стоят 23 М€. Карта даёт 2 ПО, озеленение ещё 1 ПО. За соседство владелец города получает 1 ПО. Производство энергии снижается на 1, производство растений растёт на 1.",
+        "reasoning": "Рядом со своим городом вы получите все 4 ПО. Рядом с чужим вам достанутся 3 ПО, а сопернику 1 ПО. Озеленение учитывается в наградах и эффектах. Кислород и рейтинг терраформирования не растут.",
+        "when_to_pick": "Проверьте, есть ли город вне Марса и можете ли вы снизить производство энергии. Партия «Спом» должна быть у власти или в ней должны быть хотя бы два ваших делегата."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Phobos Space Haven",
+        "Ganymede Colony"
+      ]
     },
     "Focused Organization": {
       "name": "Focused Organization",
@@ -28802,9 +28808,9 @@
     "cards": 1382,
     "tierCounts": {
       "A": 107,
-      "B": 367,
-      "C": 648,
-      "D": 244,
+      "B": 368,
+      "C": 649,
+      "D": 242,
       "F": 6,
       "S": 10
     },
@@ -28820,7 +28826,7 @@
     "timingProfileCards": 152,
     "defaultPlaylineCards": 1382,
     "cotdLinkedCards": 501,
-    "synergyRows": 1115
+    "synergyRows": 1117
   },
   "reportStats": {
     "totalReports": 67,
@@ -44076,8 +44082,8 @@
         {
           "path": "data/evaluations.json",
           "exists": true,
-          "bytes": 3008042,
-          "modified": "sha256:1ee3a61cde8d0a05",
+          "bytes": 3014170,
+          "modified": "sha256:6f678152ccd83ccb",
           "publicSafe": true
         },
         {
@@ -44476,5 +44482,5 @@
     "privacyMode": "public-safe metadata only",
     "note": "This file is generated from canonical data, report metadata, npm scripts, and source metadata. Runtime logs and private game data are intentionally not embedded."
   },
-  "ratingsCommit": "1eaf4a2baf9f729e19b1172f9037fa9ff1e19e0b"
+  "ratingsCommit": "85300cd3d4270c02e62da0af012714642581733a"
 }

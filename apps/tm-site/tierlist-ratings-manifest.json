@@ -1,16 +1,17 @@
 {
   "sourceRepo": "rusliksu/tm-advisor",
-  "sourceCommit": "1eaf4a2baf9f729e19b1172f9037fa9ff1e19e0b",
+  "sourceCommit": "85300cd3d4270c02e62da0af012714642581733a",
   "inputs": {
-    "data/evaluations.json": "1ee3a61cde8d0a05d48cb340c18dae6e0c476b4fd80bfd5a01609b98bfd896cb",
+    "data/evaluations.json": "6f678152ccd83ccbabfddbd4396693aef1b0419571df04019f45a2d696244e7f",
     "data/card_index.json": "092e29224050e4a392322c810cef5d73aff733c772497c96eb0339eaced73ca8",
     "data/ceo_cards.json": "90ade6336544f50ec6496abd96ed18acec70c903708462716896fe9d145fb5f8",
-    "data/card_names_ru.json": "219eadcbdf24bd8f277b0c64ecdf82af820ba66c5df72980cf1fa795d1661177",
+    "data/fanmade-revisions/orbital-v1.json": "270d686340117beb8947d06932d999974e1c342613f9c2d3b69caf969c01447e",
+    "data/card_names_ru.json": "eff255997c8fc98fedf8586c287189b4107ca516d0f8794aaab467de1201bec8",
     "data/image_mapping.json": "f58a3e85423c11b849c6f742eb82ce63dee4e511ba16cd5acba63b7afdcf744e",
     "scripts/generate_visual_tierlist.py": "69d3f13507a56dd41fd7830501bc29e3d85a6370450e63a4798a7d5387095a00",
     "tools/site/wiki/card-index.js": "a4014883ba0286294f0692063f2cc18f89a02d444c18deca4496537e9e0e3018"
   },
-  "evaluationsSha256": "1ee3a61cde8d0a05d48cb340c18dae6e0c476b4fd80bfd5a01609b98bfd896cb",
+  "evaluationsSha256": "6f678152ccd83ccbabfddbd4396693aef1b0419571df04019f45a2d696244e7f",
   "sourceSiteCommit": "e2e76bc40433d557c32b35121e744cc970e0ea23",
   "preservedWikiEvidence": {
     "Quantum Extractor": {
@@ -197,7 +198,7 @@
   "categories": {
     "all": {
       "count": 1382,
-      "scoreTierSha256": "9b1c3cf14685869550edfb174fa462d990979721034a1fdde81cff2320d14495"
+      "scoreTierSha256": "9c1c4a906238e5a54c331189d89e4096ad8274e0ad5b79e4d9b75e3ae25e4259"
     },
     "corporations": {
       "count": 125,
@@ -209,7 +210,7 @@
     },
     "projects": {
       "count": 1073,
-      "scoreTierSha256": "a89c3aba03b53c4480ea29f1155631851fd536e2c0d03935f0b46680036d2070"
+      "scoreTierSha256": "d65769087f0291424202dcb88dba83997b895dce6c5c0cab4c364ed6a3a3f4bd"
     },
     "ceos": {
       "count": 37,
