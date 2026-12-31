@@ -55,6 +55,16 @@ def main():
     evaluations = json.loads((args.advisor_root / "data/evaluations.json").read_text(encoding="utf-8")) if args.advisor_root else None
     if not evaluations and not manifest:
         raise AssertionError("A pinned manifest or --advisor-root is required")
+    reviewed = manifest.get("reviewedProjects", {}) if manifest else {}
+    facts = {}
+    if args.advisor_root:
+        source = args.advisor_root / "data/fanmade-revisions/epic-giga-v1.json"
+        facts = {card["name"]: card for card in json.loads(source.read_text(encoding="utf-8"))["cards"]}
+        identities = {name: card["cardNumber"] for name, card in facts.items()}
+        if manifest:
+            assert reviewed == identities, "Reviewed edition drift"
+        reviewed = identities
+    assert len(reviewed) == len(set(reviewed.values())) == 102, "Incomplete EPIC/GIGA projects"
     all_names = None
     category_counts = {}
     category_tiers = {}
@@ -87,6 +97,30 @@ def main():
             images = assignment(text, "modalImagePaths")
             coords = assignment(text, "spriteConfig")["coords"]
             if category in ("all", "projects"):
+                assert "Sinus Irdium Road Network" not in modal, f"Duplicate Moon road: {filename}"
+                for name, number in reviewed.items():
+                    key = f"{filename} {number} {name}"
+                    entry = modal[name]
+                    assert name not in coords, f"Old sprite hides reviewed preview: {key}"
+                    assert images[name].endswith(".ru.webp") == bool(suffix), f"Artwork language: {key}"
+                    assert f'src="{images[name]}"' in text, f"Project thumbnail: {key}"
+                    assert re.search(r"[А-Яа-яЁё]", entry["name_ru"]), f"Missing Russian title: {key}"
+                    assert re.search(r"[А-Яа-яЁё]", entry["description_ru"]), f"Missing Russian text: {key}"
+                    assert entry["description"] and not re.search(r"[А-Яа-яЁё]", entry["description"]), key
+                    if facts:
+                        fact = facts[name]
+                        tags = [tag.title() for tag in fact["tags"]]
+                        if fact["type"] == "event":
+                            tags.append("Event")
+                        assert entry["tags"] == tags and entry["cost"] == fact["cost"], f"Price or tags: {key}"
+                        assert entry["card_type"] == fact["type"], f"Project type: {key}"
+                        expected_gate = bool(fact["requirements"]) or number in ("V59", "V70")
+                        assert bool(entry["requirements"]) == expected_gate, f"Requirement: {key}"
+                        points = fact.get("victoryPoints")
+                        if isinstance(points, int):
+                            assert entry["vp"] == points, f"Fixed points: {key}"
+                        elif points:
+                            assert bool(re.search(r"[А-Яа-яЁё]", entry["vp"])) == bool(suffix), f"VP wording: {key}"
                 garden, squad = modal["Flying Garden"], modal["Ace Veteran Squad"]
                 assert garden["name_ru"] == "Летающий сад", f"Missing garden translation: {filename}"
                 assert squad["name_ru"] == "Эскадрилья опытных асов", f"Missing squad translation: {filename}"

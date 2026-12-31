@@ -14,8 +14,8 @@ from russian_notes import FIELDS, pending, read_notes
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "apps/tm-site/src"
-REVIEWED_CARDS = "data/fanmade-revisions/orbital-v1.json"
-INPUTS = ("data/evaluations.json", "data/card_index.json", "data/ceo_cards.json", REVIEWED_CARDS,
+REVIEWED_CARDS = ("data/fanmade-revisions/orbital-v1.json", "data/fanmade-revisions/epic-giga-v1.json")
+INPUTS = ("data/evaluations.json", "data/card_index.json", "data/ceo_cards.json", *REVIEWED_CARDS,
           "data/card_names_ru.json", "data/image_mapping.json", "scripts/generate_visual_tierlist.py",
           "tools/site/wiki/card-index.js")
 
@@ -90,6 +90,75 @@ def refresh_wiki(advisor, evaluations, manifest, outputs, notes, names_ru):
         outputs[root / "wiki/wiki-data.json"] = content
 
 
+def apply_reviewed_cards(advisor, evaluations, card_index):
+    """Overlay reviewed rules on the site without touching older game snapshots."""
+    reviewed = {}
+    for filename in REVIEWED_CARDS:
+        source = json.loads((advisor / filename).read_text(encoding="utf-8"))
+        for fact in source["cards"]:
+            name = fact["name"]
+            rating = evaluations[name]
+            original = card_index.get(name, {})
+            if (name in reviewed or rating["catalog_calibration"]["rulesRevision"] != fact["rulesRevision"] or
+                    rating["provenance"]["sourceRevision"] != source["sourceRevision"] or
+                    rating["provenance"]["sourcePath"] != fact["source"] or
+                    original.get("id", fact["cardNumber"]) != fact["cardNumber"]):
+                raise ValueError(f"Card edition differs from the rating for {name}")
+            reviewed[name] = fact
+            expansion = {"ares": "Ares", "moon": "Moon", "venusPhase2": "Venus Phase 2"}.get(fact["module"])
+            card_index[name] = {
+                "id": fact["cardNumber"], "name": name, "cost": fact["cost"], "type": fact["type"],
+                "module": fact["module"], "expansion": expansion or original.get("expansion", fact["module"]),
+                "compatibility": fact["compatibility"], "hasAction": fact["hasAction"],
+                "tags": [tag.title() for tag in fact["tags"]] + (["Event"] if fact["type"] == "event" else []),
+                "description": " ".join(filter(None, [fact.get("description"), *fact["renderText"]])),
+                "description_ru": rating["description_ru"],
+            }
+            if fact["rulesRevision"] == "orbital-v1":
+                for field in ("requirements", "victoryPoints"):
+                    if field in original:
+                        card_index[name][field] = original[field]
+    return reviewed
+
+
+def reviewed_points(fact, russian):
+    points = fact.get("victoryPoints", "")
+    if not points or isinstance(points, int):
+        return points
+    number = fact["cardNumber"]
+    wording = {
+        "A05": ("1 per adjacent ocean", "1 за каждый соседний океан"),
+        "M14": ("2 per adjacent mine", "2 за каждую соседнюю шахту"),
+        "M15": ("2 per adjacent road", "2 за каждую соседнюю дорогу"),
+        "M22": ("1 per 3 data here", "1 за каждые 3 данных на карте"),
+        "M24": ("2 per science resource here", "2 за каждый научный ресурс на карте"),
+        "M45": ("1 per 2 microbes left here", "1 за каждые 2 оставшихся микроба на карте"),
+        "M53": ("1 per 3 cities in play", "1 за каждые 3 города в игре"),
+        "M70": ("1 per Moon tag you own", "1 за каждую вашу метку Луны"),
+        "CB25": ("1 per 3 microbes here", "1 за каждые 3 микроба на карте"),
+        "H19": ("1 per card you own holding floaters", "1 за каждую вашу карту с аэростатами"),
+        "SOL11": ("1 per lunar habitat you own", "1 за каждое ваше лунное поселение"),
+        "SL09": ("1 per 2 data here", "1 за каждые 2 данных на карте"),
+    }
+    if points == {"tag": "galactic", "each": 3}:
+        return "3 за каждую вашу метку галактики" if russian else "3 per Galactic tag you own"
+    return wording[number][int(russian)]
+
+
+def localize_reviewed(card, fact, russian):
+    # The reviewed project descriptions begin with their requirement. Preserve
+    # the complete description as well for search and the compact preview.
+    # The server also checks two ownership gates through bespokeCanPlay.
+    if fact["cardNumber"] == "V70":
+        card["requirements"] = "Нужна своя колония" if russian else "Requires a colony of your own"
+    elif fact["requirements"] or fact["cardNumber"] == "V59":
+        description = card["description_ru" if russian else "description"]
+        card["requirements"] = description.split(". ", 1)[0].rstrip(".")
+        if russian and fact["cardNumber"] == "CB46":
+            card["requirements"] = "Кислород не выше 4 %"
+    card["vp"] = reviewed_points(fact, russian)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--advisor-root", type=Path, required=True)
@@ -104,20 +173,7 @@ def main():
     spec.loader.exec_module(generator)
     generator.LANG_RU = True
     evaluations, card_index, image_mapping, names_ru = generator.load_data()
-    # The unversioned index is shared with older game servers. Match the two
-    # freshly calibrated entries to their reviewed edition on this static site.
-    reviewed = json.loads((advisor / REVIEWED_CARDS).read_text(encoding="utf-8"))
-    for fact in reviewed["cards"]:
-        name = fact["name"]
-        rating = evaluations[name]
-        if (rating["catalog_calibration"]["rulesRevision"] != fact["rulesRevision"] or
-                rating["provenance"]["sourceRevision"] != reviewed["sourceRevision"] or
-                card_index[name]["id"] != fact["cardNumber"]):
-            raise ValueError(f"Card edition differs from the rating for {name}")
-        card_index[name] = {**card_index[name],
-                            "tags": [tag.title() for tag in fact["tags"]],
-                            "description": " ".join(filter(None, [fact.get("description"), *fact["renderText"]])),
-                            "description_ru": rating["description_ru"]}
+    reviewed = apply_reviewed_cards(advisor, evaluations, card_index)
     notes = read_notes()
     stale = dict(pending(notes, evaluations))
     if stale:
@@ -135,9 +191,12 @@ def main():
     for name, path in catalog_art.items():
         if not (ROOT / path).is_file():
             raise ValueError(f"Missing catalog artwork for {name}: {path}")
+    new_projects = {name: fact["cardNumber"] for name, fact in reviewed.items()
+                    if fact["rulesRevision"] == "epic-giga-v1"}
     manifest = {"sourceRepo": "rusliksu/tm-advisor",
                 "sourceCommit": previous_manifest["sourceCommit"] if previous_manifest.get("inputs") == inputs else commit,
                 "inputs": inputs,
+                "reviewedProjects": new_projects,
                 "evaluationsSha256": inputs["data/evaluations.json"],
                 "sourceSiteCommit": previous_manifest["sourceSiteCommit"],
                 "preservedWikiEvidence": preserved_evidence,
@@ -153,12 +212,17 @@ def main():
             sprite = assignment(original, "spriteConfig")
             if "TerraLabs Research" in sprite["coords"]:
                 sprite["coords"]["Terralabs Research"] = sprite["coords"].pop("TerraLabs Research")
+            # Embedded legacy sprite thumbnails take precedence over localized images.
+            for name in (*new_projects, "Sinus Irdium Road Network"):
+                sprite["coords"].pop(name, None)
             generator.build_sprite_atlas = lambda *unused: existing_atlas(sprite)
             tiers = generator.get_cards_for_category(category, evaluations, card_index, names_ru)
             for group in tiers.values():
                 for card in group:
                     if russian:
                         card.update({key: notes[card["name"]][key] for key in FIELDS})
+                    if card["name"] in new_projects:
+                        localize_reviewed(card, reviewed[card["name"]], russian)
                     if card["name"] in preserved_evidence:
                         card["wiki_evidence"] = preserved_evidence[card["name"]]
                     # Category identity is known even when the card-facts index is incomplete.
