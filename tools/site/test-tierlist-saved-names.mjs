@@ -55,6 +55,31 @@ async function assertBuilder(page, placements, ratings) {
 }
 
 try {
+  const oldRoad = 'Sinus Irdium Road Network';
+  const road = 'Sinus Iridum Road Network';
+  const legacyRoad = await fixturePage({[ratingsKey]: {[oldRoad]: 0}});
+  try {
+    const oldLink = '#' + encodeURIComponent(oldRoad);
+    for (const pageName of ['tierlist_projects_ru', 'tierlist_projects', 'tierlist_all_ru', 'tierlist_all']) {
+      const url = baseUrl + '/output/' + pageName + '.html';
+      await legacyRoad.page.goto(url + oldLink);
+      await legacyRoad.page.locator('#modalOverlay.active').waitFor();
+      assert.equal(decodeURIComponent(new URL(legacyRoad.page.url()).hash), '#' + road);
+      assert.ok((await legacyRoad.page.locator('#modalOverlay').innerText()).includes(road));
+    }
+    await legacyRoad.page.goto(baseUrl + '/output/tierlist_projects_ru.html#q=' + encodeURIComponent(oldRoad));
+    assert.equal(new URL(legacyRoad.page.url()).hash, '#q=' + encodeURIComponent(oldRoad.toLowerCase()));
+    await legacyRoad.page.evaluate(link => location.hash = link, oldLink);
+    await legacyRoad.page.locator('#modalOverlay.active').waitFor();
+    assert.equal(await legacyRoad.page.locator('.card[data-name="' + road + '"]').getAttribute('data-user-score'), '0');
+    assert.deepEqual(await legacyRoad.page.evaluate(({oldRoad, road}) => {
+      const compat = window.TM_CARD_NAME_COMPAT;
+      return [compat.migratePlacements({B: [oldRoad]}), compat.migratePlacements({A: [road], B: [oldRoad]}),
+        compat.migrateRatings({[oldRoad]: 82, [road]: 0})];
+    }, {oldRoad, road}), [{B: [road]}, {A: [road], B: []}, {[road]: 0}]);
+  } finally {
+    await legacyRoad.context.close();
+  }
   for (const category of ['all', 'corporations', 'projects', 'preludes', 'ceos']) {
     for (const suffix of ['', '_ru']) {
       const {context, page} = await fixturePage({[ratingsKey]: {[oldName]: 0, CrediCor: 87}});

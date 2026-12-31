@@ -83,8 +83,8 @@
     },
     {
       "path": "data/evaluations.json",
-      "bytes": 3014170,
-      "modified": "sha256:6f678152ccd83ccb",
+      "bytes": 3316946,
+      "modified": "sha256:4c6ee7064c67f625",
       "publicSafe": true
     },
     {
@@ -1753,21 +1753,23 @@
     },
     "Applied Research": {
       "name": "Applied Research",
-      "score": 65,
-      "tier": "C",
+      "score": 71,
+      "tier": "B",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 1,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Прикладные исследования",
       "notesRu": {
-        "economy": "12 М€ с покупкой. Карта за каждый стандартный проект, кроме продажи патентов.",
-        "reasoning": "Частая покупка колоний и городов пополнит руку без отдельного действия.",
-        "when_to_pick": "С двумя научными метками перед несколькими стандартными проектами."
+        "economy": "Покупка и розыгрыш стоят 12 М€. Три подходящих стандартных проекта принесут три карты ориентировочной ценностью 9–12 М€.",
+        "reasoning": "Научная метка и каждая последующая карта повышают отдачу. Проекты всё равно нужно оплатить, а продажа патентов дополнительных карт не даёт.",
+        "when_to_pick": "Старайтесь сыграть перед серией стандартных проектов, пока ещё есть время использовать добор."
       },
       "relatedCards": [
-        "Standard Technology"
+        "Standard Technology",
+        "Mars University",
+        "Mooncrate Block Factory"
       ]
     },
     "Applied Science": {
@@ -1944,21 +1946,23 @@
     },
     "Architectural Contracts": {
       "name": "Architectural Contracts",
-      "score": 66,
+      "score": 60,
       "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 1,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Архитектурные контракты",
       "notesRu": {
-        "economy": "25 М€ с покупкой. Два очка и скидка 3 М€ на городские карты и стандартное строительство города.",
-        "reasoning": "Для заметной экономии после первого города придётся построить ещё несколько.",
-        "when_to_pick": "Если город уже есть и подготовлены новые городские проекты."
+        "economy": "Покупка и розыгрыш стоят 25 М€. Ещё четыре городских проекта сэкономят 12 М€. За саму карту вы получите 2 ПО.",
+        "reasoning": "Первый город на Марсе придётся построить до контракта. Ценны именно дальнейшие скидки, в том числе на стандартный проект.",
+        "when_to_pick": "Берите, если планируете ещё несколько городов. За четыре покупки сэкономите 12 М€."
       },
       "relatedCards": [
-        "Tharsis Republic"
+        "Tharsis Republic",
+        "Immigrant City",
+        "Mass Urbanization"
       ]
     },
     "Arctic Algae": {
@@ -2049,24 +2053,23 @@
     },
     "Aristarchus Road Network": {
       "name": "Aristarchus Road Network",
-      "score": 74,
+      "score": 73,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Дорожная сеть Аристарха",
       "notesRu": {
-        "economy": "Цена 15 М€ и 2 стали. Даёт производство М€ 2, размещает лунную дорогу и повышает логистику.",
-        "reasoning": "Надёжный пакет дорог и логистики — сталь превращается в производство и шаг скорости/ТР. Особенно эффективен в строительных и дорожных стратегиях.",
-        "when_to_pick": "При наличии стали и важности логистики или числа дорог. Снижать приоритет, если сталь нужна на более сильные карты."
+        "economy": "Покупка и розыгрыш стоят 22 М€. За пять производств вернётся 10 М€ в дополнение к дороге и шагу логистики.",
+        "reasoning": "Разница в доходе с более дешёвой дорогой Тихо окупается за несколько поколений.",
+        "when_to_pick": "По сравнению с сетью Тихо доплата окупается за два производства. Ставьте дорогу у шахты или станции."
       },
       "relatedCards": [
-        "Luna Hyperloop Corporation",
-        "Basic Infrastructure",
+        "Heavy Duty Rovers",
         "Luna Train Station",
-        "Small Duty Rovers"
+        "Lunar Dust Processing Plant"
       ]
     },
     "Arklight": {
@@ -2253,20 +2256,24 @@
     },
     "Asteroid Fragmentation": {
       "name": "Asteroid Fragmentation",
-      "score": 65,
+      "score": 63,
       "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Дробление астероида",
       "notesRu": {
-        "economy": "6 М€ с покупкой. Три ступени рейтинга за шесть тепла, три единицы стали и три единицы титана.",
-        "reasoning": "Оба металла вместе обычно покрывают 15 М€ расходов, поэтому обмен недешёв.",
-        "when_to_pick": "Если металлы уже некуда тратить, а тепло не доведёт до следующего шага."
+        "economy": "Покупка и розыгрыш стоят 6 М€. Помимо цены события понадобятся 6 тепла и металлы, которыми можно было бы оплатить до 15 М€ проектов. Взамен вы получите 3 РТ.",
+        "reasoning": "Для оплаты самой карты нельзя повторно использовать обязательные три титана. В конце партии лишние запасы дешевле обменять на РТ.",
+        "when_to_pick": "Полезно под конец партии при избытке металлов. Если платить за событие титаном, нужна четвёртая единица."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Optimal Aerobraking",
+        "Interplanetary Cinematics",
+        "Media Group"
+      ]
     },
     "Asteroid Hollowing": {
       "name": "Asteroid Hollowing",
@@ -2482,6 +2489,27 @@
         "Floater Technology",
         "Dirigibles",
         "Titan Floating Launch-pad"
+      ]
+    },
+    "Atmo Sequester": {
+      "name": "Atmo Sequester",
+      "score": 73,
+      "tier": "B",
+      "type": "active",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Атмосферный улавливатель",
+      "notesRu": {
+        "economy": "Покупка и розыгрыш стоят 16 М€. Три действия требуют 12 энергии и могут дать три шага Венеры и три аэростата.",
+        "reasoning": "Каждое действие конкурирует с торговлей за энергию. Полную отдачу вы получите, если есть подходящая карта для аэростатов.",
+        "when_to_pick": "Три действия требуют 12 энергии. Оставьте запас для торговли и выберите карту, на которой пригодятся аэростаты."
+      },
+      "relatedCards": [
+        "Cloud City",
+        "HE3 Fusion Plant",
+        "Ovda Regio Mass Driver"
       ]
     },
     "Atmoscoop": {
@@ -3692,8 +3720,8 @@
     },
     "Capital:ares": {
       "name": "Capital:ares",
-      "score": 68,
-      "tier": "C",
+      "score": 71,
+      "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -3701,14 +3729,14 @@
       "synergyCount": 3,
       "nameRu": "Столица (Арес)",
       "notesRu": {
-        "economy": "29 М€ с покупкой. За две ступени производства энергии получаете пять денежных.",
-        "reasoning": "Соседние океаны принесут городу дополнительные очки.",
-        "when_to_pick": "После четвёртого океана, если доступно место у воды и есть энергия."
+        "economy": "Покупка и розыгрыш стоят 29 М€. Два соседних океана дают 2 ПО. За пять производств вы получите 25 М€ и недополучите 10 энергии.",
+        "reasoning": "Столица приносит очки и за океаны, и за озеленение. Чем плотнее береговая застройка, тем важнее успеть занять хорошую клетку.",
+        "when_to_pick": "Ищите место у двух-трёх океанов и зелени. Заранее оставьте 2 производства энергии."
       },
       "relatedCards": [
+        "Immigrant City",
         "Ocean City",
-        "Lakefront Resorts",
-        "Artificial Lake"
+        "Standard Technology"
       ]
     },
     "Carbon Nanosystems": {
@@ -4207,20 +4235,24 @@
     },
     "Cloud City": {
       "name": "Cloud City",
-      "score": 65,
-      "tier": "C",
+      "score": 74,
+      "tier": "B",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Облачный город",
       "notesRu": {
-        "economy": "27 М€ с покупкой. Город и действие для распределения двух аэростатов, очко за каждую свою карту с аэростатом.",
-        "reasoning": "Для подсчёта выгоднее разложить аэростаты по разным картам.",
-        "when_to_pick": "При Венере от 12% и нескольких получателях аэростатов."
+        "economy": "Покупка и розыгрыш стоят 27 М€. Одно действие может добавить два аэростата на две разные карты. Две ранее пустые карты способны принести сразу 2 ПО.",
+        "reasoning": "При подсчёте важны карты хотя бы с одним аэростатом. Несколько аэростатов на одной карте всё равно дают за неё только 1 ПО.",
+        "when_to_pick": "Сначала разложите аэростаты по разным картам. На каждой к концу партии должен остаться хотя бы один."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Dirigibles",
+        "Jovian Lanterns",
+        "Titan Floating Launch-pad"
+      ]
     },
     "Cloud Seeding": {
       "name": "Cloud Seeding",
@@ -4344,20 +4376,24 @@
     },
     "Cold Fusion Technology": {
       "name": "Cold Fusion Technology",
-      "score": 53,
-      "tier": "D",
+      "score": 68,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Технология холодного синтеза",
       "notesRu": {
-        "economy": "24 М€ с покупкой и две ступени производства тепла за пять ступеней производства энергии. Нужна партия Empower у власти или два ваших делегата в ней.",
-        "reasoning": "Прибавки хватает на торговлю и ещё одно действие за две энергии.",
-        "when_to_pick": "В начале, когда можно отказаться от тепла и уже есть куда тратить энергию."
+        "economy": "Покупка и розыгрыш стоят 24 М€. Дополнительных 5 энергии хватает на обычный торговый рейс с остатком 2 энергии за фазу. Взамен вы теряете 2 производства тепла.",
+        "reasoning": "Ценность растёт при постоянном спросе на энергию и избытке тепла. Учитывайте, насколько близко следующее повышение температуры.",
+        "when_to_pick": "Берите, если есть два лишних производства тепла и уже понятно, куда уйдут пять единиц энергии."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Physics Complex",
+        "Atmo Sequester",
+        "The Womb"
+      ]
     },
     "Cold like Steel": {
       "name": "Cold like Steel",
@@ -4480,24 +4516,23 @@
     },
     "Colonist Shuttles": {
       "name": "Colonist Shuttles",
-      "score": 69,
-      "tier": "C",
+      "score": 74,
+      "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Шаттлы колонистов",
       "notesRu": {
-        "economy": "12 М€ и 1 титан — повышает уровень жилья на 1 шаг и даёт 2 М€ за каждую жилую плитку на Луне.",
-        "reasoning": "Нормально продвигает уровень жилья, если плитки уже размещены. Денежный возврат зависит от ситуации, а отсутствие метки Луны мешает другим лунным синергиям.",
-        "when_to_pick": "Когда на Луне уже есть жилые плитки или нужен шаг уровня жилья. Не бери вслепую рано без поддержки жилья."
+        "economy": "Покупка и розыгрыш стоят 18 М€. Пять поселений сразу возвращают 10 М€. За шаг заселения можно дополнительно получить 1 РТ.",
+        "reasoning": "Поступление денег разовое. Если шкала заполнится раньше вашего хода, останется только выплата за жетоны.",
+        "when_to_pick": "Считайте поселения всех игроков. Хороший момент — перед последним шагом трека заселения."
       },
       "relatedCards": [
-        "First Lunar Settlement",
-        "Intragen Sanctuary Headquarters",
-        "The Grand Luna Capital Group",
-        "Water Treatment Complex"
+        "Luna Ecumenopolis",
+        "The Womb",
+        "Sphere Habitats"
       ]
     },
     "Colonizer Training Camp": {
@@ -5301,21 +5336,22 @@
     },
     "Cosmic Radiation": {
       "name": "Cosmic Radiation",
-      "score": 42,
+      "score": 48,
       "tier": "D",
       "type": "event",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 2,
+      "nameRu": "Космическая радиация",
       "notesRu": {
-        "economy": "6 М€ с покупкой. Все платят по 4 М€ за каждую свою лунную шахту.",
-        "reasoning": "Ваши шахты тоже облагаются платой, прямого дохода вы не получаете.",
-        "when_to_pick": "При добыче от 4, если у лидера много шахт, а у вас почти нет."
+        "economy": "Покупка и розыгрыш стоят 6 М€. За две шахты игрок потеряет до 8 М€. Под сбор попадают и ваши шахты.",
+        "reasoning": "Если добычей занимается только один соперник, второй бесплатно получает такое же преимущество перед ним.",
+        "when_to_pick": "Лучший случай — у обоих соперников есть деньги и шахты, а у вас шахт нет."
       },
       "relatedCards": [
-        "The Darkside of The Moon Syndicate"
+        "Media Group",
+        "Interplanetary Cinematics"
       ]
     },
     "Cost Index": {
@@ -5762,20 +5798,24 @@
     },
     "Cyborgs": {
       "name": "Cyborgs",
-      "score": 58,
-      "tier": "C",
+      "score": 72,
+      "tier": "B",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Киборги",
       "notesRu": {
-        "economy": "Цена 17 М€ (14+3). Даёт 1 ПО. Требует правления Transhumanists или двух ваших делегатов в этой партии. Повышает производство М€ на 1. Ваши дикие теги считаются любым выбранным тегом для срабатываний других карт, зависящих от тегов.",
-        "reasoning": "Дикие теги могут выбранным образом запускать эффекты других карт. Производство М€ +1 и 1 ПО дают базовую ценность. Требование Transhumanists и неопределённое число триггеров делают карту ситуативной.",
-        "when_to_pick": "Разыгрывайте при активном Turmoil, уже имеющихся движках от тегов и доступе к диким тегам."
+        "economy": "Покупка и розыгрыш стоят 17 М€. За четыре фазы вы получите 4 М€. Дополнительно остаются 1 ПО и универсальная метка.",
+        "reasoning": "Метка помогает выполнить требования. Она не включает автоматически все эффекты, которые реагируют на конкретные виды меток.",
+        "when_to_pick": "Лучше разыграть, когда универсальная метка сразу открывает нужный проект. Она не запускает эффекты всех меток."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Strong Artificial Intelligence",
+        "AI Central",
+        "Stellatron"
+      ]
     },
     "Dark Vegetation": {
       "name": "Dark Vegetation",
@@ -5796,44 +5836,44 @@
     },
     "Darkside Incubation Plant": {
       "name": "Darkside Incubation Plant",
-      "score": 74,
-      "tier": "B",
+      "score": 62,
+      "tier": "C",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Инкубатор тёмной стороны",
       "notesRu": {
-        "economy": "Цена 11 М€ и 1 титан. Действие добавляет микроба или тратит 2 микроба на шаг скорости жилья. За каждые 2 микроба — 1 ПО.",
-        "reasoning": "Гибкая лунная карта микробов — можно копить ПО или обменивать микробов на шаг скорости/ТР. Без микробной поддержки темп медленный, но в долгой лунной партии потолок хороший.",
-        "when_to_pick": "Рано или в середине партии при синергии микробов или необходимости двигать трек жилья. Снижать приоритет в короткой партии."
+        "economy": "Покупка и розыгрыш стоят 17 М€. Четыре добавления микробов дают 2 ПО. Обмен двух микробов на шаг заселения требует отдельного действия.",
+        "reasoning": "Потраченную пару нельзя посчитать повторно. Обмен выгоднее делать пораньше, чтобы получить доход от РТ или забрать бонус шкалы.",
+        "when_to_pick": "На повышение заселения уходит отдельное действие. Сохраняйте пары для очков, если трек уже заполнен."
       },
       "relatedCards": [
-        "Luna First Incorporated",
-        "Decomposers",
+        "Extreme-Cold Fungus",
+        "Microbe Coltures",
         "Viral Enhancers"
       ]
     },
     "Darkside Meteor Bombardment": {
       "name": "Darkside Meteor Bombardment",
-      "score": 75,
-      "tier": "B",
+      "score": 81,
+      "tier": "A",
       "type": "event",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Метеоритный дождь на тёмной стороне",
       "notesRu": {
-        "economy": "Цена 20 М€ и тег Космоса. Даёт 2 стали и 2 титана, затем повышает скорость добычи на 2 шага.",
-        "reasoning": "Возврат ресурсов плюс два шага добычи дают сильный лунный рывок. Ценность — в темпе, порогах добычи и синергиях Luna First, а не только в сырой прибыли.",
-        "when_to_pick": "Когда на треке добычи ещё есть место и два шага откроют бонусы. Пропускать поздно, если трек почти заполнен."
+        "economy": "Покупка и розыгрыш стоят 25 М€. Две стали и два титана сразу оплачивают до 10 М€ проектов. Два свободных шага добычи добавят до 2 РТ.",
+        "reasoning": "Выгода складывается из продвижения по шкале и разовых запасов металла. Соперники ничего не теряют.",
+        "when_to_pick": "Оставьте два шага добычи и запланируйте расходы металлов. Титаном можно оплатить само событие."
       },
       "relatedCards": [
-        "Luna First Incorporated",
-        "Luna Trade Federation",
-        "Darkside Mining Syndicate"
+        "Optimal Aerobraking",
+        "Advanced Alloys",
+        "Titanium Extraction Center"
       ]
     },
     "Darkside Mining Syndicate": {
@@ -7196,23 +7236,23 @@
     },
     "Ecological Survey": {
       "name": "Ecological Survey",
-      "score": 71,
-      "tier": "B",
+      "score": 64,
+      "tier": "C",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
       "synergyCount": 3,
-      "nameRu": "",
+      "nameRu": "Экологические изыскания",
       "notesRu": {
-        "economy": "12 М€ всего (9+3) — тройной бонус за метки при получении ресурсных бонусов соседства по биологической линии.",
-        "reasoning": "Сильна в партиях с развитой наземной игрой и биоресурсами, но ей нужна уже начатая подготовка плиток.",
-        "when_to_pick": "Когда активно размещаешь зелень и реально соберёшь бонусы растений, животных или микробов с соседних клеток."
+        "economy": "Покупка и розыгрыш стоят 12 М€. Три размещения с подходящими бонусами дадут как минимум три дополнительных ресурса.",
+        "reasoning": "На клетке с двумя видами бонусов можно удвоить отдачу. Одна дополнительная единица начисляется за каждый вид, сколько бы ресурсов этого вида вы ни получили.",
+        "when_to_pick": "Особенно выгодны клетки с разными биоресурсами. Для животных и микробов нужны карты, куда их класть."
       },
       "relatedCards": [
-        "EcoLine",
         "Ecological Zone",
-        "Biobatteries"
+        "Decomposers",
+        "Fish"
       ]
     },
     "Ecological Zone": {
@@ -8374,20 +8414,24 @@
     },
     "First Man Monument": {
       "name": "First Man Monument",
-      "score": 53,
-      "tier": "D",
+      "score": 75,
+      "tier": "B",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Памятник первому человеку",
       "notesRu": {
-        "economy": "9 М€ с покупкой за 1 РТ и по делегату в две разные партии. Нужны Центристы у власти или два ваших делегата у них.",
-        "reasoning": "Один делегат может решить исход выборов, а второй подготовить требование следующей карты.",
-        "when_to_pick": "Если знаете, в каких двух партиях усиление принесёт пользу."
+        "economy": "Покупка и розыгрыш стоят 9 М€. За 9 М€ с покупкой вы отправляете двух делегатов и получаете 1 ПО.",
+        "reasoning": "Делегаты должны пойти в разные партии. По одному в каждую может хватить, чтобы сразу открыть две политические карты.",
+        "when_to_pick": "Особенно полезно, если в двух партиях уже есть по вашему делегату. Одной картой можно выполнить оба требования."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Martian Census",
+        "Luna Political Institute",
+        "Mars Academy of Political Sciences"
+      ]
     },
     "First Mission to Ganymede": {
       "name": "First Mission to Ganymede",
@@ -8555,20 +8599,24 @@
     },
     "Floating Base on Saturn": {
       "name": "Floating Base on Saturn",
-      "score": 51,
-      "tier": "D",
+      "score": 70,
+      "tier": "B",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Плавучая база на Сатурне",
       "notesRu": {
-        "economy": "23 М€ за 4 ПО. Снимите до двух аэростатов со своей карты с тегом Юпитера.",
-        "reasoning": "В конце игры четыре очка стоят этих денег, если аэростаты уже не нужны для других действий или очков.",
-        "when_to_pick": "В последних поколениях при свободных деньгах и ненужных аэростатах."
+        "economy": "Покупка и розыгрыш стоят 23 М€. 4 ПО и метка Юпитера оправдывают расход двух аэростатов, если их легко восполнить.",
+        "reasoning": "Снять оба аэростата нужно с одной своей карты с меткой Юпитера. Две карты с одним аэростатом на каждой не подойдут.",
+        "when_to_pick": "Нужны два аэростата на одной карте Юпитера. Вычтите очки, которые потеряете, снимая их."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Jovian Lanterns",
+        "Titan Floating Launch-pad",
+        "Ganymede Colony"
+      ]
     },
     "Floating Habs": {
       "name": "Floating Habs",
@@ -9415,23 +9463,23 @@
     },
     "Geodesic Tents": {
       "name": "Geodesic Tents",
-      "score": 73,
-      "tier": "B",
+      "score": 67,
+      "tier": "C",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Геодезические палатки",
       "notesRu": {
-        "economy": "13 М€ и 1 титан за розыгрыш. Снизьте производство энергии на 1 и увеличьте производство растений на 1. Разместите жилой тайл на Луне и повысьте шкалу жилья на 1.",
-        "reasoning": "Теги растений, города и Луны помогут выполнить требования. Растения окупаются медленно, но тайл и продвижение по шкале вы получаете сразу.",
-        "when_to_pick": "Если важно производство растений или число жилых тайлов. Снижать приоритет при нехватке энергии."
+        "economy": "Покупка и розыгрыш стоят 15 М€. Каждая следующая фаза производства меняет одну энергию на одно растение. Четыре фазы дадут половину обычной стоимости озеленения растениями.",
+        "reasoning": "Поселение, шаг заселения и три метки помогают выполнить сразу несколько требований. Сначала нужен доступ к партии «Спом».",
+        "when_to_pick": "Выгодно, если растения дадут ещё одно озеленение, а город и метка Луны сразу откроют другие карты."
       },
       "relatedCards": [
+        "Insects",
         "Luna Trade Station",
-        "Intragen Sanctuary Headquarters",
-        "Ecological Zone"
+        "Luna Senate"
       ]
     },
     "Geological Expedition": {
@@ -9477,23 +9525,23 @@
     },
     "Geological Survey": {
       "name": "Geological Survey",
-      "score": 71,
-      "tier": "B",
+      "score": 69,
+      "tier": "C",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
       "synergyCount": 3,
-      "nameRu": "",
+      "nameRu": "Геологические изыскания",
       "notesRu": {
-        "economy": "11 М€ всего (8+3) — усиливает бонусы соседства металлами и теплом при размещении плиток.",
-        "reasoning": "Один из лучших движков Ares для игры через поле и бонусы клеток. Без насыщенной плитками карты сама по себе мало даёт.",
-        "when_to_pick": "Когда планируешь часто размещать плитки и получать сталь, титан или тепло за соседство. В партии с малым числом плиток ниже приоритет."
+        "economy": "Покупка и розыгрыш стоят 11 М€. Три бонуса стали добавят металла на 6 М€ для зданий. Сталь и титан на одной клетке сразу дают прибавку на 5 М€.",
+        "reasoning": "Эффект привязан к вашим размещениям. При быстром озеленении Марса условие розыгрыша может закрыться уже к середине партии.",
+        "when_to_pick": "Смотрите на оставшиеся бонусы карты Марса. Несколько клеток с металлами окупят геологов быстрее одиночного тепла."
       },
       "relatedCards": [
-        "Mining Area:ares",
-        "Mining Rights:ares",
-        "Great Dam:ares"
+        "Mining Guild",
+        "Mining Rights",
+        "Advanced Alloys"
       ]
     },
     "Geologist Team": {
@@ -10352,24 +10400,23 @@
     },
     "Habitat 14": {
       "name": "Habitat 14",
-      "score": 67,
+      "score": 64,
       "tier": "C",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Поселение 14",
       "notesRu": {
-        "economy": "8 М€ с покупкой. Поселение и шаг обитаемости требуют титана и снижения производства денег и энергии на 1.",
-        "reasoning": "Чем ближе финал, тем меньше потеря будущего дохода.",
-        "when_to_pick": "Когда важен участок и можно обойтись без энергии."
+        "economy": "Покупка и розыгрыш стоят 11 М€. Если осталось четыре фазы производства, суммарная потеря составит 4 М€ и 4 энергии.",
+        "reasoning": "Низкая цена помогает быстро занять клетку. Плата за это растёт с каждым оставшимся поколением.",
+        "when_to_pick": "Если нет срочной гонки за место, играйте позднее. Тогда потеря дохода и энергии обойдётся дешевле."
       },
       "relatedCards": [
         "Luna Trade Station",
-        "Luna Resort",
-        "The Grand Luna Capital Group",
-        "Intragen Sanctuary Headquarters"
+        "Colonist Shuttles",
+        "Luna Ecumenopolis"
       ]
     },
     "Habitat Marte": {
@@ -10514,22 +10561,23 @@
     },
     "HE3 Fusion Plant": {
       "name": "HE3 Fusion Plant",
-      "score": 69,
-      "tier": "C",
+      "score": 75,
+      "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Термоядерная станция на гелии-3",
       "notesRu": {
-        "economy": "12 М€. Требуется уровень добычи 2. Даёт +1 к производству энергии за каждую лунную шахту. Метки Энергии и Луны усиливают план.",
-        "reasoning": "Потолок высок при множестве шахт, но энергия полезна только если её можно потратить на торговлю, города, кислород или требования карт. Без таких расходов статическая оценка должна оставаться умеренной.",
-        "when_to_pick": "При нескольких лунных шахтах и ясных тратах энергии. Не бери, если производство будет простаивать."
+        "economy": "Покупка и розыгрыш стоят 26 М€. Три шахты дадут прирост производства энергии на 3. Сама карта стоит ещё 2 ПО.",
+        "reasoning": "Уровень добычи 2 открывает розыгрыш. Размер производства зависит от количества шахт, которое может сильно отличаться от уровня добычи.",
+        "when_to_pick": "Считайте сами шахты, даже чужие. Уровень добычи открывает карту, но величину производства определяют жетоны."
       },
       "relatedCards": [
-        "Core Mine",
-        "Lunar Industry Complex"
+        "Physics Complex",
+        "Thorgate",
+        "The Womb"
       ]
     },
     "HE3 Lobbyists": {
@@ -10575,23 +10623,23 @@
     },
     "HE3 Refinery": {
       "name": "HE3 Refinery",
-      "score": 68,
-      "tier": "C",
+      "score": 78,
+      "tier": "B",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Завод переработки гелия-3",
       "notesRu": {
-        "economy": "11 М€ с покупкой. Каждое действие приносит столько М€, сколько делений пройдено по шкале лунной добычи.",
-        "reasoning": "При уровне 3 четыре выплаты вернут 12 М€.",
-        "when_to_pick": "В первой половине партии, если добыча уже развита или быстро растёт."
+        "economy": "Покупка и розыгрыш стоят 11 М€. При добыче 4 три действия дают 12 М€. Этого хватает на покупку и розыгрыш с запасом в 1 М€.",
+        "reasoning": "Доход при каждом действии пересчитывается по шкале. Повышение добычи соперником тоже увеличит вашу следующую выплату.",
+        "when_to_pick": "При добыче 4 карта окупится за три действия. Сначала повысьте трек, потом активируйте завод."
       },
       "relatedCards": [
-        "Luna First Incorporated",
-        "Deep Lunar Mining",
-        "Core Mine"
+        "Mining Robots Manuf. Center",
+        "Darkside Meteor Bombardment",
+        "Luna Mining Hub"
       ]
     },
     "Head Start": {
@@ -10658,6 +10706,26 @@
         "Cheung Shing MARS"
       ]
     },
+    "Heat Trappers Network": {
+      "name": "Heat Trappers Network",
+      "score": 49,
+      "tier": "D",
+      "type": "active",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 2,
+      "nameRu": "Сеть тепловых ловушек",
+      "notesRu": {
+        "economy": "Покупка и розыгрыш стоят 6 М€. При трёх газовых шахтах 2 тепла дают 3 М€. Четыре таких обмена расходуют тепло на целый шаг температуры.",
+        "reasoning": "Производство энергии тоже снижается. Лучший момент для обмена наступает, когда температура уже поднята, а деньги ещё можно потратить.",
+        "when_to_pick": "Проверьте число своих шахт. Четыре действия съедают 8 тепла, поэтому лучше тратить излишек после заполнения трека температуры."
+      },
+      "relatedCards": [
+        "Ovda Regio Mass Driver",
+        "Transmission Towers"
+      ]
+    },
     "Heather": {
       "name": "Heather",
       "score": 65,
@@ -10682,25 +10750,23 @@
     },
     "Heavy Duty Rovers": {
       "name": "Heavy Duty Rovers",
-      "score": 68,
-      "tier": "C",
+      "score": 71,
+      "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Тяжёлые луноходы",
       "notesRu": {
-        "economy": "15 М€ с покупкой. Получите по 4 М€ за лунную шахту рядом с дорогой и шаг логистики.",
-        "reasoning": "Четыре подходящие шахты покрывают цену проекта.",
-        "when_to_pick": "После развития дорожной сети Луны."
+        "economy": "Покупка и розыгрыш стоят 15 М€. Три дороги рядом с шахтами приносят 12 М€, четыре — 16 М€. Кроме того, вы повышаете логистику.",
+        "reasoning": "Проверяется каждая дорога. Даже если она граничит с несколькими шахтами, за неё платят один раз.",
+        "when_to_pick": "Считайте дороги всех игроков. Три подходящие дороги дают 12 М€, даже если одна из них касается сразу двух шахт."
       },
       "relatedCards": [
-        "Mining Complex",
         "Mare Serenitatis Mine",
-        "Tycho Road Network",
-        "Small Duty Rovers",
-        "Luna Hyperloop Corporation"
+        "Luna Train Station",
+        "Sagitta Frontier Services"
       ]
     },
     "Heavy Machinery": {
@@ -10783,22 +10849,23 @@
     },
     "Heliostat Mirror Array": {
       "name": "Heliostat Mirror Array",
-      "score": 72,
+      "score": 74,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Массив зеркал гелиостатов",
       "notesRu": {
-        "economy": "10 М€ и 1 титан за +2 к производству энергии и 1 единицу тепла.",
-        "reasoning": "Эффективное производство энергии при естественной оплате титаном, особенно с Колониями или картами Луны, которым нужна энергия. Нет метки Луны и продвижения лунной добычи.",
-        "when_to_pick": "Когда энергии не хватает или титана много. Не бери, если лишняя энергия не принесёт пользы."
+        "economy": "Покупка и розыгрыш стоят 20 М€. Прирост энергии заменяет две стандартные электростанции. Сразу добавляются 1 тепло и 1 ПО.",
+        "reasoning": "Сочетание очков и производства оставляет карте ценность в середине партии, особенно если энергия сразу пойдёт на торговлю.",
+        "when_to_pick": "Берите под торговлю или энергоёмкую карту. Иногда единица тепла сразу даёт шаг температуры."
       },
       "relatedCards": [
-        "HE3 Fusion Plant",
-        "Microsingularity Plant"
+        "Physics Complex",
+        "The Womb",
+        "HE3 Fusion Plant"
       ]
     },
     "Henkei Genetics": {
@@ -10888,20 +10955,24 @@
     },
     "Hidden City": {
       "name": "Hidden City",
-      "score": 58,
-      "tier": "C",
+      "score": 73,
+      "tier": "B",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Скрытый город",
       "notesRu": {
-        "economy": "Цена 17 М€ (14+3). Напечатано 1 ПО. Требует 2 тега Марса. Снижает производство энергии на 1 и повышает производство М€ на 2. Если свободных областей нет, тайл размещается снаружи карты. В конце партии, после последнего озеленения, размещаете город на Марсе.",
-        "reasoning": "Город на Марсе после последнего озеленения может занять выгодное место рядом с зелёными тайлами в конце партии, дополнительно к 1 напечатанному ПО. Производство М€ +2 частично компенсирует потерю энергии. Требование двух тегов Марса и позднее размещение делают результат неопределённым.",
-        "when_to_pick": "Берите с тегами Марса и полем, где после последнего озеленения, вероятно, останется выгодное место для города."
+        "economy": "Покупка и розыгрыш стоят 17 М€. При трёх соседних озеленениях город даст 3 ПО плюс 1 ПО за карту. До конца партии производство денег вырастет на 2 ценой одной энергии.",
+        "reasoning": "Город ставится после последнего озеленения. Это позволяет выбрать место по готовому полю, но свободных клеток к этому времени может уже не остаться.",
+        "when_to_pick": "Можно дождаться всей финальной зелени и занять лучший свободный участок. За пределами поля соседей не будет."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Tharsis Republic",
+        "Martian Infrastructures",
+        "Architectural Contracts"
+      ]
     },
     "High Circles": {
       "name": "High Circles",
@@ -11064,23 +11135,23 @@
     },
     "Hostile Takeover": {
       "name": "Hostile Takeover",
-      "score": 67,
-      "tier": "C",
+      "score": 51,
+      "tier": "D",
       "type": "event",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Враждебное поглощение",
       "notesRu": {
-        "economy": "29 М€ с покупкой. Две ступени денежного производства и совместное владение чужими лунными поселением и шахтой.",
-        "reasoning": "Соперник сохраняет участки, поэтому важны ваши выплаты за владение.",
-        "when_to_pick": "При обитаемости от 2 и добыче от 4, если есть подходящие чужие жетоны."
+        "economy": "Покупка и розыгрыш стоят 29 М€. За четыре производства вернётся 8 М€ из 29 М€ затрат. Остальное должны принести два жетона в совместном владении.",
+        "reasoning": "Прежние владельцы сохраняют свои права. Карта выгоднее, если новые доли дают вам бонусы за владение или решают борьбу за награду.",
+        "when_to_pick": "Проверьте оба чужих жетона и награды за владение. Первоначальные владельцы сохранят свои права."
       },
       "relatedCards": [
-        "The Darkside of The Moon Syndicate",
-        "The Grand Luna Capital Group",
-        "Luna Mining Hub"
+        "Sideralis",
+        "Mooncrate Block Factory",
+        "Luna Senate"
       ]
     },
     "Hotsprings": {
@@ -11269,23 +11340,23 @@
     },
     "Hypersensitive Silicon Chip Factory": {
       "name": "Hypersensitive Silicon Chip Factory",
-      "score": 75,
+      "score": 72,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Завод сверхчутких кремниевых чипов",
       "notesRu": {
-        "economy": "Цена 11 М€ и 2 титана. Нужны 2 лунные шахты. Даёт производство М€ 4.",
-        "reasoning": "После выполнения требования четыре производства М€ окупают цену, но нужны развитые шахты и титан. Сильна в лунной шахтёрской партии, неудобна до выполнения условия и поздно.",
-        "when_to_pick": "В середине партии, когда на Луне уже две шахты и есть титан. Снижать приоритет поздно или без поддержки титана."
+        "economy": "Покупка и розыгрыш стоят 24 М€. Четыре производства возвращают 16 М€. В конце партии остаётся 1 ПО.",
+        "reasoning": "Для выполнения требования подойдут и чужие шахты. Это позволяет запустить доход без собственных вложений в добычу.",
+        "when_to_pick": "Ищите ранние шахты соперников. Если осталось четыре производства, карта вернёт 16 М€ и даст очко."
       },
       "relatedCards": [
-        "Core Mine",
-        "Luna Trade Federation",
-        "Deep Lunar Mining"
+        "Mare Imbrium Mine",
+        "Mars University",
+        "Lunar Industry Complex"
       ]
     },
     "Hypersonic Fighters": {
@@ -11662,25 +11733,67 @@
         "Earth Office"
       ]
     },
-    "Improved Moon Concrete": {
-      "name": "Improved Moon Concrete",
-      "score": 74,
-      "tier": "B",
+    "Improved Floating Systems": {
+      "name": "Improved Floating Systems",
+      "score": 57,
+      "tier": "C",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Улучшенные плавучие системы",
       "notesRu": {
-        "economy": "Цена 12 М€ и 2 стали. Повышает скорость добычи на 1 шаг и снижает на 1 титан цену будущих лунных шахт.",
-        "reasoning": "Полезная поддержка шахт — сразу даёт шаг добычи, а скидка на титан окупается при нескольких последующих шахтах.",
-        "when_to_pick": "Перед серией лунных шахт. Избегать, если большинство шахт уже размещено или сталь нужна для другого."
+        "economy": "Покупка и розыгрыш стоят 10 М€. Три стандартных проекта Венеры вернут 9 М€ при вложении 10 М€. Прямая денежная прибыль начинается с четвёртого.",
+        "reasoning": "Перед возвратом денег проект оплачивается целиком. Скидка на разыгрываемые карты Венеры здесь не предусмотрена.",
+        "when_to_pick": "Три возврата почти окупят карту. Для прибыли нужны четыре проекта, и каждый придётся сначала оплатить полностью."
       },
       "relatedCards": [
-        "Luna Trade Federation",
-        "Deep Lunar Mining",
-        "Luna Mining Hub"
+        "Negative Mass Fluids",
+        "Standard Technology",
+        "Applied Research"
+      ]
+    },
+    "Improved Moon Concrete": {
+      "name": "Improved Moon Concrete",
+      "score": 63,
+      "tier": "C",
+      "type": "active",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Улучшенный лунный бетон",
+      "notesRu": {
+        "economy": "Покупка и розыгрыш стоят 19 М€. Четыре будущие шахты сэкономят 12 М€. Вместе с шагом добычи это почти покрывает полную стоимость карты.",
+        "reasoning": "Скидка считается за каждую шахту и применяется сразу при оплате. Выгодны проекты, которые строят несколько шахт.",
+        "when_to_pick": "Нужен план хотя бы на три-четыре свои шахты. Уже построенные шахты скидки не дают."
+      },
+      "relatedCards": [
+        "Mare Imbrium Mine",
+        "Mare Serenitatis Mine",
+        "Lunar Industry Complex"
+      ]
+    },
+    "In-Situ Resource Utilization": {
+      "name": "In-Situ Resource Utilization",
+      "score": 55,
+      "tier": "C",
+      "type": "active",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Использование местных ресурсов",
+      "notesRu": {
+        "economy": "Покупка и розыгрыш стоят 12 М€. На каждый рейс нужно 3 руды на одной вашей карте. Для двух рейсов запасите 6 руды.",
+        "reasoning": "Сравните доход от торговли с тем, что принесла бы эта же руда при освоении Венеры.",
+        "when_to_pick": "Берите, если сможете накопить 3 руды на одной карте. Сравните доход от торговли с выгодой от повышения Венеры."
+      },
+      "relatedCards": [
+        "Solar Wind Trap",
+        "Trade Envoys",
+        "Space Station"
       ]
     },
     "In-Vivo Testing": {
@@ -12200,6 +12313,27 @@
       },
       "relatedCards": []
     },
+    "Interplanetary Routes": {
+      "name": "Interplanetary Routes",
+      "score": 69,
+      "tier": "C",
+      "type": "automated",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Межпланетные маршруты",
+      "notesRu": {
+        "economy": "Покупка и розыгрыш стоят 13 М€. Метка Юпитера и 1 ПО сохраняют ценность даже при небольшом числе колоний. Три разных жетона колоний позволяют продвинуть три трека.",
+        "reasoning": "Несколько ваших поселений на одной колонии продвигают её трек только один раз. Важно, кто первым заберёт выросший торговый доход.",
+        "when_to_pick": "Выгоднее иметь поселения на разных колониях. Сразу после повышения постарайтесь сами забрать торговый доход."
+      },
+      "relatedCards": [
+        "Trade Envoys",
+        "Ganymede Colony",
+        "Space Pirates"
+      ]
+    },
     "Interplanetary Trade": {
       "name": "Interplanetary Trade",
       "score": 52,
@@ -12542,17 +12676,17 @@
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Центр добычи железа",
       "notesRu": {
-        "economy": "13 М€ с покупкой. Доплатите титан за ступень производства стали на каждые два шага лунной добычи.",
-        "reasoning": "При добыче 4 сразу получите две ступени производства.",
-        "when_to_pick": "После развития шахт, пока впереди много строек."
+        "economy": "Покупка и розыгрыш стоят 16 М€. При добыче 4 вы получаете 2 стали за производство. Четыре фазы дадут металла на 16 М€ зданий.",
+        "reasoning": "Производство определяется в момент розыгрыша. Рост добычи с нечётного уровня до следующего чётного особенно важен.",
+        "when_to_pick": "При добыче 4 получите два производства стали. Нужны строительные карты, чтобы сталь не осталась лежать."
       },
       "relatedCards": [
-        "Mare Nectaris Mine",
+        "Mining Robots Manuf. Center",
         "Mare Imbrium Mine",
-        "Luna Train Station"
+        "Lunar Industry Complex"
       ]
     },
     "Ironworks": {
@@ -13690,65 +13824,65 @@
     },
     "Luna Archives": {
       "name": "Luna Archives",
-      "score": 74,
+      "score": 76,
       "tier": "B",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Лунные архивы",
       "notesRu": {
-        "economy": "Цена 13 М€, теги Науки и Луны. Действие кладёт на карту по 1 научному ресурсу за каждый ваш тег Луны. Каждый ресурс может оплатить 1 М€ стоимости будущих тегов Луны.",
-        "reasoning": "Сильна при 3+ тегах Луны и будущих лунных картах — действие заранее копит скидку на их розыгрыш. Без лунного движка или времени потратить ресурсы эффект слишком медленный.",
-        "when_to_pick": "В лунном движке, когда впереди несколько карт Луны. Не брать без плотности лунных тегов."
+        "economy": "Покупка и розыгрыш стоят 16 М€. При четырёх лунных метках четыре действия дадут 16 данных. Они возместят цену карты, только если уйдут на оплату лунных проектов.",
+        "reasoning": "Данные нельзя потратить на произвольный проект. Остаток к концу партии очков не приносит.",
+        "when_to_pick": "Считайте будущие траты на Луну. При четырёх метках за четыре действия накопится 16 М€, но данные нельзя обналичить."
       },
       "relatedCards": [
-        "Crescent Research Association",
         "Luna Senate",
-        "Grand Luna Academy"
+        "Luna Trade Station",
+        "Crescent Research Association"
       ]
     },
     "Luna Conference": {
       "name": "Luna Conference",
-      "score": 69,
-      "tier": "C",
+      "score": 77,
+      "tier": "B",
       "type": "event",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Лунная конференция",
       "notesRu": {
-        "economy": "5 М€ с метками Науки и Луны. Нужно, чтобы у власти были Учёные, или иметь там 2 делегатов. Получи 2 М€ за каждую лунную дорогу и жилую плитку.",
-        "reasoning": "В развитой лунной партии может дать крупную выплату и сочетает хорошие метки с низкой ценой. Требование партии и зависимость от числа дорог/жилищ делают её ситуативным событием.",
-        "when_to_pick": "Когда легко получить доступ к Учёным и уже есть несколько лунных дорог/жилищ. Не бери наугад под требование партии."
+        "economy": "Покупка и розыгрыш стоят 8 М€. Три поселения позволяют взять три карты ориентировочной ценностью 9–12 М€ за 8 М€ с покупкой.",
+        "reasoning": "За каждое следующее поселение вы получаете ещё одну карту без доплаты. Важно сохранить деньги, чтобы сыграть лучшие из них.",
+        "when_to_pick": "Уже при трёх поселениях это выгодный добор. Считаются поселения всех игроков, дороги не нужны."
       },
       "relatedCards": [
-        "Tempest Consultancy",
-        "Luna Hyperloop Corporation"
+        "Luna Ecumenopolis",
+        "The Womb",
+        "Media Group"
       ]
     },
     "Luna Ecumenopolis": {
       "name": "Luna Ecumenopolis",
-      "score": 70,
+      "score": 77,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Лунный экуменополис",
       "notesRu": {
-        "economy": "35 М€ и 2 титана — метки Города, Города и Луны, 2 лунные жилые плитки, +2 шага уровня жилья и +1 РТ за каждые 2 шага уровня жилья.",
-        "reasoning": "Крупная поздняя награда для развитого жилья на Луне — две плитки, два шага уровня, двойная метка Города и РТ могут окупиться. Высокая цена, требования к месту и расход титана ограничивают карту.",
-        "when_to_pick": "При развитом уровне жилья, достатке титана и свободных легальных клетках Луны. Не бери рано или в плане на добычу/логистику."
+        "economy": "Покупка и розыгрыш стоят 44 М€. Если заселение было на уровне 4, два шага могут принести 2 РТ и ещё 6 РТ за итоговый уровень. При заполненной шкале остаётся бонус 8 РТ.",
+        "reasoning": "Найдите две допустимые клетки. Первое поселение может стать соседом второго. При власти красных проверьте, хватит ли денег на сбор за весь прирост РТ.",
+        "when_to_pick": "Если трек был на 4, получите 2 РТ за шаги и ещё 6 РТ за итоговый уровень. Проверьте два места и налог «Красных»."
       },
       "relatedCards": [
-        "First Lunar Settlement",
-        "The Grand Luna Capital Group",
-        "Water Treatment Complex",
-        "Undermoon Drug Lords Network"
+        "Luna Trade Station",
+        "Subterranean Habitats",
+        "Luna Senate"
       ]
     },
     "Luna First Incorporated": {
@@ -13875,132 +14009,128 @@
     },
     "Luna Mining Hub": {
       "name": "Luna Mining Hub",
-      "score": 78,
+      "score": 74,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Лунный центр добычи",
       "notesRu": {
-        "economy": "Цена 23 М€, 1 сталь и 1 титан. Требуется скорость добычи 5. Даёт производство 1 стали и 1 титана, размещает особый лунный тайл, повышает добычу и даёт 2 ПО за каждую соседнюю шахту.",
-        "reasoning": "Сильная карта середины или конца партии для развитой добычи, но требует уже прокачанного трека и хорошего места под тайл. Производство и шаг трека надёжны. Очки зависят от соседних шахт.",
-        "when_to_pick": "При скорости добычи 5+ и хорошем месте на Луне. Снижать приоритет, если нет соседних шахт или партия скоро закончится."
+        "economy": "Покупка и розыгрыш стоят 31 М€. Три соседние шахты дают 6 ПО. За две фазы производства металлы позволят оплатить ещё до 10 М€ проектов.",
+        "reasoning": "Наибольшая ценность у узла между несколькими шахтами. Будущий бонус стали уходит игроку, занявшему соседнюю клетку.",
+        "when_to_pick": "Ищите место сразу у двух или трёх шахт. Сталь за соседство получит тот, кто разместит соседний жетон."
       },
       "relatedCards": [
-        "Core Mine",
-        "Mining Complex",
-        "Lunar Industry Complex",
-        "Luna Trade Federation"
+        "Mare Imbrium Mine",
+        "Mare Serenitatis Mine",
+        "Lunar Industry Complex"
       ]
     },
     "Luna Political Institute": {
       "name": "Luna Political Institute",
-      "score": 69,
+      "score": 68,
       "tier": "C",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Лунный политический институт",
       "notesRu": {
-        "economy": "6 М€ с метками Луны и Земли. Требуется 2 метки Луны. Действие размещает одного твоего делегата в любой партии.",
-        "reasoning": "Недорого и полезно в «Смуте», если важны повторные делегаты. Метки Луны и Земли тоже хороши. Без политического плана это в основном карта на метки и медленное действие.",
-        "when_to_pick": "При синергии со «Смутой», гонке делегатов или метками Луны/Земли. Заметно ниже приоритет, если политика не важна."
+        "economy": "Покупка и розыгрыш стоят 9 М€. Три действия за три поколения отправляют трёх делегатов при начальных затратах 9 М€.",
+        "reasoning": "Можно менять партию при каждом действии, перехватывать лидерство и открывать политические требования других карт.",
+        "when_to_pick": "Нужны свободные делегаты. Особенно полезно, когда перестановка открывает партийные требования сразу нескольких карт."
       },
       "relatedCards": [
-        "Tempest Consultancy"
+        "First Man Monument",
+        "Martian Census",
+        "Mars Academy of Political Sciences"
       ]
     },
     "Luna Project Office": {
       "name": "Luna Project Office",
-      "score": 69,
-      "tier": "C",
-      "type": "automated",
-      "timingProfile": false,
-      "defaultPlayline": true,
-      "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
-      "notesRu": {
-        "economy": "4 М€. Нужны 2 метки Науки. В следующие две фазы исследований возьми по 5 карт вместо обычного количества.",
-        "reasoning": "Дешёвый дополнительный просмотр карт с меткой Науки, но эффект зависит от времени и не оплачивает новые проекты. Сильнее рано в научном движке, если хватит денег на покупку найденных карт.",
-        "when_to_pick": "Рано, при двух метках Науки и достаточном числе поколений, чтобы использовать обе усиленные фазы. Поздно или без денег на добор — пропусти."
-      },
-      "relatedCards": [
-        "Mars University",
-        "Olympus Conference",
-        "Crescent Research Association",
-        "Lunar Observation Post"
-      ]
-    },
-    "Luna Resort": {
-      "name": "Luna Resort",
-      "score": 74,
-      "tier": "B",
-      "type": "automated",
-      "timingProfile": false,
-      "defaultPlayline": true,
-      "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
-      "notesRu": {
-        "economy": "Цена 11 М€ и 2 титана. Нужно 2 лунных жилья. Снижает производство энергии на 1, даёт производство М€ 3 и повышает скорость жилья на 1.",
-        "reasoning": "После выполнения требования три производства М€ и шаг скорости/ТР хорошо окупают цену. Это карта-награда, а не стартовый выбор — нужны жильё и титан.",
-        "when_to_pick": "Когда требование в 2 жилья уже выполнено или будет выполнено скоро. Не брать вслепую без лунной поддержки."
-      },
-      "relatedCards": [
-        "First Lunar Settlement",
-        "The Womb",
-        "Sphere Habitats",
-        "Luna Trade Station",
-        "The Grand Luna Capital Group"
-      ]
-    },
-    "Luna Senate": {
-      "name": "Luna Senate",
-      "score": 84,
+      "score": 83,
       "tier": "A",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Лунное проектное бюро",
       "notesRu": {
-        "economy": "Цена 32 М€. Требуются 3 лунных тега. Добавляет 2 лунных тега, производство М€ за каждый тег Луны у соперников и 1 ПО за каждый ваш тег Луны.",
-        "reasoning": "Сильная награда за плотное развитие Луны — может дать крупное производство и ПО по тегам. В малонасыщенной лунными картами партии слишком дорога и ситуативна.",
-        "when_to_pick": "Брать при уже имеющихся лунных тегах и активном развитии Луны у соперников. Не удерживать в начале без видимой лунной синергии."
+        "economy": "Покупка и розыгрыш стоят 13 М€. Три карты без доплаты за покупку стоят ориентировочно 9–12 М€. Сам проект приносит ещё 1 ПО.",
+        "reasoning": "Карты приходят сразу, и у вас есть время потратить оставшиеся деньги на лучшие из них. Научная метка помогает с дальнейшими требованиями.",
+        "when_to_pick": "Три карты приходят сразу. Оставьте деньги, чтобы сыграть удачную находку в этом поколении."
       },
       "relatedCards": [
-        "Crescent Research Association",
-        "The Archaic Foundation Institute",
-        "Grand Luna Academy",
-        "Apollo"
+        "Mars University",
+        "Olympus Conference",
+        "AI Central"
+      ]
+    },
+    "Luna Resort": {
+      "name": "Luna Resort",
+      "score": 68,
+      "tier": "C",
+      "type": "automated",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Лунный курорт",
+      "notesRu": {
+        "economy": "Покупка и розыгрыш стоят 20 М€. Четыре фазы производства принесут 12 М€ ценой 4 энергии.",
+        "reasoning": "Курорт повышает заселение, но сам не добавляет жетон поселения. Поступления от других карт за число поселений останутся прежними.",
+        "when_to_pick": "Проверьте наличие двух поселений и запас энергии. Сама карта повышает трек без нового поселения."
+      },
+      "relatedCards": [
+        "Luna Senate",
+        "Space Station",
+        "HE3 Fusion Plant"
+      ]
+    },
+    "Luna Senate": {
+      "name": "Luna Senate",
+      "score": 86,
+      "tier": "A",
+      "type": "automated",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Лунный сенат",
+      "notesRu": {
+        "economy": "Покупка и розыгрыш стоят 35 М€. При трёх своих лунных метках и двух новых вы получите 5 ПО и как минимум +5 к производству денег. Три чужие метки доведут прирост дохода до 8.",
+        "reasoning": "Сенат приносит доход за метки всех игроков, а очки — только за ваши. Ранний розыгрыш позволяет получить деньги несколько раз.",
+        "when_to_pick": "С тремя метками после розыгрыша у вас уже пять. Метки соперников увеличат доход, но очков за них вы не получите."
+      },
+      "relatedCards": [
+        "Luna Archives",
+        "Luna Trade Station",
+        "Crescent Research Association"
       ]
     },
     "Luna Staging Station": {
       "name": "Luna Staging Station",
-      "score": 74,
+      "score": 73,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Лунная перевалочная станция",
       "notesRu": {
-        "economy": "12 М€ и 1 титан за розыгрыш. При логистике от 2 повысьте её ещё на 2 ступени.",
-        "reasoning": "Два шага логистики за умеренную цену сильны после выполнения требования. Помогают Rover Drivers Union, торговому флоту и лунным порогам.",
-        "when_to_pick": "Когда логистика уже 2 или скоро достигнет 2 и на треке есть место. Пропускать, если требование задержит карту на несколько поколений."
+        "economy": "Покупка и розыгрыш стоят 18 М€. Два доступных шага логистики могут принести 2 РТ и сразу два пороговых бонуса.",
+        "reasoning": "Станция напрямую продвигает шкалу. Она не добавляет дохода и не считается новой дорогой для других эффектов.",
+        "when_to_pick": "Лучшее окно — логистика от 2 до 6. При семи останется только один шаг."
       },
       "relatedCards": [
-        "Rover Drivers Union",
-        "Luna Hyperloop Corporation",
-        "Basic Infrastructure",
-        "Small Duty Rovers"
+        "Luna Train Station",
+        "Space Station",
+        "Luna Senate"
       ]
     },
     "Luna Trade Federation": {
@@ -14030,47 +14160,44 @@
     },
     "Luna Trade Station": {
       "name": "Luna Trade Station",
-      "score": 79,
+      "score": 76,
       "tier": "B",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Лунная торговая станция",
       "notesRu": {
-        "economy": "Цена 10 М€ и 2 титана. Размещает специальный торговый тайл Луны. Действие даёт 2 М€ за каждый лунный жилой тайл. Теги — два Луны и Космос.",
-        "reasoning": "При 3+ жилых тайлах действие становится сильным источником дохода, а два лунных тега поддерживают Crescent, Luna Senate, Apollo и другие комбинации. До развития жилья эффект умеренный.",
-        "when_to_pick": "При уже имеющихся или ожидаемых жилых тайлах Луны. Снижать приоритет, если соперники развивают только шахты и дороги."
+        "economy": "Покупка и розыгрыш стоят 19 М€. При трёх поселениях три действия приносят 18 М€. Четвёртое покрывает полную стоимость карты.",
+        "reasoning": "Учитываются поселения всех игроков на поверхности Луны. Каждое новое поселение увеличивает и все следующие выплаты.",
+        "when_to_pick": "При трёх поселениях действие даёт 6 М€. Считайте и чужие поселения, и оставшиеся действия."
       },
       "relatedCards": [
-        "The Womb",
-        "Sphere Habitats",
-        "First Lunar Settlement",
-        "Crescent Research Association",
-        "Luna Senate"
+        "Luna Senate",
+        "Luna Ecumenopolis",
+        "Subterranean Habitats"
       ]
     },
     "Luna Train Station": {
       "name": "Luna Train Station",
-      "score": 77,
+      "score": 74,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Лунный железнодорожный вокзал",
       "notesRu": {
-        "economy": "Цена 24 М€ и 2 стали. Требуется логистика 5. Даёт производство 4 М€, размещает специальный лунный тайл, повышает логистику и даёт 2 ПО за каждую соседнюю дорогу.",
-        "reasoning": "Хорошая награда за дороги и полезный скачок производства, но цена и требование логистики 5 делают карту уже лучших лунных движков. С несколькими дорогами рядом она сильна, без них — посредственна.",
-        "when_to_pick": "При развитой логистике и возможности разместить тайл рядом с несколькими дорогами. Снижать в лунном плане через шахты или жильё."
+        "economy": "Покупка и розыгрыш стоят 31 М€. Перекрёсток трёх дорог даёт 6 ПО. Два производства добавят 8 М€, а свободный шаг логистики может принести 1 РТ.",
+        "reasoning": "Даже при позднем розыгрыше станция приносит много очков, если к ней уже подведены дороги.",
+        "when_to_pick": "Проверьте перекрёстки. Три соседние дороги дадут 6 ПО, а два оставшихся производства — 8 М€."
       },
       "relatedCards": [
-        "Basic Infrastructure",
-        "Luna Hyperloop Corporation",
-        "Small Duty Rovers",
-        "Tycho Road Network"
+        "Aristarchus Road Network",
+        "Tycho Road Network",
+        "Sinus Iridum Road Network"
       ]
     },
     "Lunar Beam": {
@@ -14112,24 +14239,23 @@
     },
     "Lunar Dust Processing Plant": {
       "name": "Lunar Dust Processing Plant",
-      "score": 69,
-      "tier": "C",
+      "score": 74,
+      "tier": "B",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Завод переработки лунной пыли",
       "notesRu": {
-        "economy": "6 М€ и 1 титан — +1 к уровню логистики. При размещении лунных дорог больше не нужно платить резервную стоимость сталью.",
-        "reasoning": "Скидка на дороги может сэкономить много стали в дорожном движке Луны, а шаг логистики полезен сразу. Карта узкая — после неё нужны будущие дороги, да и титан требуется заранее.",
-        "when_to_pick": "При ясном плане на дороги и логистику Луны. Вне такого плана это проходная карта."
+        "economy": "Покупка и розыгрыш стоят 12 М€. Три новые дороги принесут 3 стали, которой можно оплатить до 6 М€ зданий.",
+        "reasoning": "Логистика растёт сразу. Дальнейший доход зависит от скорости строительства дорог всеми игроками.",
+        "when_to_pick": "Берите до строительства сети дорог. Считаются и чужие дороги, поэтому следите за планами соперников."
       },
       "relatedCards": [
-        "Luna Hyperloop Corporation",
         "Luna Train Station",
-        "Rover Drivers Union",
-        "Tycho Road Network"
+        "Mare Serenitatis Mine",
+        "Aristarchus Road Network"
       ]
     },
     "Lunar Embassy": {
@@ -14191,24 +14317,23 @@
     },
     "Lunar Industry Complex": {
       "name": "Lunar Industry Complex",
-      "score": 85,
+      "score": 83,
       "tier": "A",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Лунный промышленный комплекс",
       "notesRu": {
-        "economy": "Цена 28 М€ и 2 титана. Размещает лунную шахту, повышает скорость добычи и даёт производство 1 стали, 1 титана, 1 тепла и 2 энергии.",
-        "reasoning": "Дорогой, но крупный пакет — лунная клетка, шаг скорости/ТР и сразу четыре вида производства. В игре с развитием Луны это эффективный обмен титана на экономику и темп.",
-        "when_to_pick": "При возможности заплатить титаном и достаточном числе поколений для окупаемости. Поздно снижать приоритет."
+        "economy": "Покупка и розыгрыш стоят 37 М€. Четыре производства дадут металлы на 20 М€ проектов, 8 энергии и 4 тепла.",
+        "reasoning": "Шахта и шаг добычи добавляются сразу. Чтобы реализовать ценность четырёх видов производства, проект лучше запускать пораньше.",
+        "when_to_pick": "Ранняя шахта за сталь особенно сильна. Избыток энергии пригодится для торговли, металлы — для следующих проектов."
       },
       "relatedCards": [
-        "Luna First Incorporated",
-        "Luna Trade Federation",
-        "Core Mine",
-        "Luna Mining Hub"
+        "Advanced Alloys",
+        "HE3 Fusion Plant",
+        "The Womb"
       ]
     },
     "Lunar Mantle Excavation": {
@@ -14289,24 +14414,23 @@
     },
     "Lunar Observation Post": {
       "name": "Lunar Observation Post",
-      "score": 72,
-      "tier": "B",
+      "score": 68,
+      "tier": "C",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Лунный наблюдательный пункт",
       "notesRu": {
-        "economy": "7 М€ и 1 титан за две метки Науки. Действие добавляет 1 данные на любую карту. Эта карта даёт 1 ПО за каждые 3 данных на ней.",
-        "reasoning": "Две метки Науки хорошо запускают научные связки, а действие поддерживает карты с данными. Очки накапливаются медленно, поэтому без науки или данных это не универсальная экономика.",
-        "when_to_pick": "В научном начале или при полезных действиях с данными. Пропусти, если карта станет лишь медленным способом набрать 1 ПО за 3 действия/данных."
+        "economy": "Покупка и розыгрыш стоят 13 М€. Три действия ради накопления данных на этой карте дают всего 1 ПО.",
+        "reasoning": "Ценность действия растёт, если на другой карте данные можно обменять на более дорогой эффект или быстрее превратить в очки.",
+        "when_to_pick": "Если есть «Космический телескоп», данные там приносят очки быстрее. На самом посту нужна тройка."
       },
       "relatedCards": [
-        "Mars University",
-        "Olympus Conference",
-        "Luna Project Office",
-        "Darkside Observatory"
+        "Space Telescope",
+        "Luna Archives",
+        "Mars University"
       ]
     },
     "Lunar Planning Office": {
@@ -14332,22 +14456,23 @@
     },
     "Lunar Security Stations": {
       "name": "Lunar Security Stations",
-      "score": 66,
+      "score": 62,
       "tier": "C",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Лунные станции безопасности",
       "notesRu": {
-        "economy": "12 М€ с покупкой. Шаг лунной логистики и защита металлов и их производства.",
-        "reasoning": "Чужие атаки больше не отнимут подготовленные для проектов запасы стали и титана.",
-        "when_to_pick": "Когда на Луне есть три дороги и соперники угрожают вашим металлам."
+        "economy": "Покупка и розыгрыш стоят 12 М€. Основная гарантированная выгода — шаг логистики. Защита окупается только при реальной угрозе потери металлов.",
+        "reasoning": "Защищены запасы стали и титана и их производство. Если тратите металлы сразу, ценность защиты запасов снижается.",
+        "when_to_pick": "Защита ценнее при большом запасе металлов. Проверьте, остался ли шаг логистики."
       },
       "relatedCards": [
-        "Luna Hyperloop Corporation",
-        "Basic Infrastructure"
+        "Mare Imbrium Mine",
+        "Lunar Industry Complex",
+        "Titanium Extraction Center"
       ]
     },
     "Lunar Steel": {
@@ -14372,24 +14497,23 @@
     },
     "Lunar Trade Fleet": {
       "name": "Lunar Trade Fleet",
-      "score": 76,
+      "score": 74,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Лунный торговый флот",
       "notesRu": {
-        "economy": "Цена 8 М€. Нужно производство титана 2. Даёт производство М€ 1 и повышает логистику Луны на 1 шаг.",
-        "reasoning": "Дёшева и эффективна после выполнения требования — шаг логистики даёт РТ и темп, а производство помогает окупить цену. В лунной партии с титаном требование часто выполняется естественно.",
-        "when_to_pick": "При производстве титана 2 и незаполненном треке логистики. Пропускать, если требование задержит розыгрыш."
+        "economy": "Покупка и розыгрыш стоят 21 М€. Обычная колония стоит 17 М€ стандартным проектом. Здесь за 21 М€ с покупкой вы получите ещё шаг логистики и две метки.",
+        "reasoning": "Нужно уже иметь производство титана 2. При хорошем бонусе за строительство колонии переплата окупается сразу.",
+        "when_to_pick": "Берите под ценный бонус колонии. Для розыгрыша важен уровень производства титана, запас на руках не поможет."
       },
       "relatedCards": [
-        "Luna Trade Federation",
-        "Core Mine",
-        "Basic Infrastructure",
-        "Luna First Incorporated"
+        "Titanium Extraction Center",
+        "Luna Mining Hub",
+        "Trade Envoys"
       ]
     },
     "Luxury Estate": {
@@ -14596,20 +14720,24 @@
     },
     "Management Crisis": {
       "name": "Management Crisis",
-      "score": 38,
+      "score": 44,
       "tier": "D",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Управленческий кризис",
       "notesRu": {
-        "economy": "4 М€ с покупкой. Потеряйте ступень рейтинга, соперники до конца поколения делают по одному действию за ход.",
-        "reasoning": "Это разделяет чужие серии, но не уменьшает общее число действий до паса.",
-        "when_to_pick": "При поддержке бюрократов, если пауза между чужими действиями позволит перехватить достижение."
+        "economy": "Покупка и розыгрыш стоят 4 М€. С покупкой событие обходится в 4 М€ и уменьшает итоговый счёт на 1 ПО.",
+        "reasoning": "Соперники продолжают получать ходы. Выигрыш возникает, когда важно прервать конкретную связку из двух действий до конца поколения.",
+        "when_to_pick": "Соперники сохраняют следующие ходы. Тратьте очко, только если разрыв связки действий решает конкретную гонку."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Public Relations",
+        "Interplanetary Cinematics",
+        "Media Group"
+      ]
     },
     "Mangrove": {
       "name": "Mangrove",
@@ -14699,46 +14827,44 @@
     },
     "Mare Imbrium Mine": {
       "name": "Mare Imbrium Mine",
-      "score": 81,
+      "score": 82,
       "tier": "A",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Шахта в Море Дождей",
       "notesRu": {
-        "economy": "Цена 19 М€ и 1 титан. Даёт производство 1 стали и 1 титана, размещает зарезервированную лунную шахту и повышает скорость добычи.",
-        "reasoning": "Надёжный пакет для Луны — смешанное производство, теги Луны и Строительства, тайл и шаг скорости/ТР. Менее взрывная, чем Deep Lunar Mining по титану, но хорошо работает как стабильная экономика.",
-        "when_to_pick": "Если можно потратить титан и остаётся время окупить производство. Особенно хороша с бонусами шахт, размещения или тегом Строительства."
+        "economy": "Покупка и розыгрыш стоят 25 М€. Два металла за фазу стоят до 5 М€ при оплате проектов. Пять производств покрывают 25 М€ затрат.",
+        "reasoning": "Шаг добычи и жетон шахты дают дополнительную выгоду. Для полной окупаемости пригодятся и космические, и строительные карты.",
+        "when_to_pick": "За пять производств металлы окупят покупку и розыгрыш, если есть и строительные, и космические карты."
       },
       "relatedCards": [
-        "Luna Trade Federation",
-        "Luna First Incorporated",
+        "Advanced Alloys",
         "Luna Mining Hub",
-        "Mooncrate Block Factory"
+        "Iron Extraction Center"
       ]
     },
     "Mare Nectaris Mine": {
       "name": "Mare Nectaris Mine",
-      "score": 70,
+      "score": 72,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Шахта в Море Нектара",
       "notesRu": {
-        "economy": "14 М€ и 1 титан за +1 к производству стали, шахту на зарезервированной клетке Луны и повышение уровня добычи.",
-        "reasoning": "Надёжный, но не выдающийся пакет для Луны. Производство стали полезно, хотя менее универсально титана. Поэтому карта слабее лунных шахт с титаном, но всё ещё даёт хороший темп.",
-        "when_to_pick": "Когда важны сталь/Строительство или нужен шаг добычи. Понижай приоритет, если стали некуда тратить."
+        "economy": "Покупка и розыгрыш стоят 20 М€. Пять единиц стали за пять производств оплачивают до 10 М€ стоимости зданий.",
+        "reasoning": "Карта добавляет шахту в заданной точке и двигает шкалу добычи. Дополнительно тратить титан не нужно.",
+        "when_to_pick": "Берите в начале партии под карты со строительными метками. Для оплаты шахты больше не нужен титан."
       },
       "relatedCards": [
-        "Luna First Incorporated",
-        "Mare Imbrium Mine",
         "Iron Extraction Center",
-        "Luna Mining Hub"
+        "Luna Mining Hub",
+        "Improved Moon Concrete"
       ]
     },
     "Mare Nubium Mine": {
@@ -14749,41 +14875,38 @@
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Шахта в Море Облаков",
       "notesRu": {
-        "economy": "Цена 17 М€ и 1 титан. Даёт производство титана 1, размещает зарезервированную лунную шахту и повышает скорость добычи.",
-        "reasoning": "Прямой пакет производства титана и скорости добычи — цена существенна, но производство и шаг трека/ТР хорошо поддерживают лунные и космические движки.",
-        "when_to_pick": "Рано или в середине партии при расходах титана или синергии добычи. Поздно ценность производства быстро уменьшается."
+        "economy": "Покупка и розыгрыш стоят 23 М€. За пять производств накопится 5 титана на космические проекты общей стоимостью до 15 М€.",
+        "reasoning": "Шахта пополняет запас титана и сразу двигает добычу. Ценность металла зависит от того, успеете ли вы его потратить.",
+        "when_to_pick": "Пять производств дадут титана на 15 М€ космических проектов. Проверьте, на что его потратить."
       },
       "relatedCards": [
-        "Luna Trade Federation",
-        "Deep Lunar Mining",
+        "Advanced Alloys",
         "Titanium Extraction Center",
         "Luna Mining Hub"
       ]
     },
     "Mare Serenitatis Mine": {
       "name": "Mare Serenitatis Mine",
-      "score": 80,
+      "score": 81,
       "tier": "A",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Шахта в Море Ясности",
       "notesRu": {
-        "economy": "Цена 21 М€, 2 титана и 1 сталь. Даёт производство 1 стали и 1 титана, размещает лунную шахту и соседнюю дорогу, повышает треки добычи и логистики.",
-        "reasoning": "Дорогой пакет ресурсов, но два тайла Луны и два шага скорости/ТР дают мощный рывок. Лучше всего работает, когда нужны и шахта, и дорога. Иначе общая цена слишком высока.",
-        "when_to_pick": "В лунной партии, если можно оплатить ресурсы и важны треки добычи и логистики. Избегать при нехватке денег или титана."
+        "economy": "Покупка и розыгрыш стоят 31 М€. За четыре производства сталь и титан оплатят до 20 М€ проектов. Два шага шкал могут сразу принести 2 РТ.",
+        "reasoning": "Шахта занимает заданное место. Выбор соседней дороги определяет, кому достанутся будущие бонусы.",
+        "when_to_pick": "Лучший момент — когда оба трека ещё растут. Соседняя дорога сразу связывает шахту с сетью."
       },
       "relatedCards": [
-        "Luna First Incorporated",
-        "Luna Hyperloop Corporation",
-        "Mining Complex",
         "Luna Mining Hub",
-        "Small Duty Rovers"
+        "Heavy Duty Rovers",
+        "Luna Train Station"
       ]
     },
     "Maria": {
@@ -14861,41 +14984,44 @@
     },
     "Marketing Experts": {
       "name": "Marketing Experts",
-      "score": 67,
-      "tier": "C",
+      "score": 74,
+      "tier": "B",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
       "synergyCount": 3,
-      "nameRu": "",
+      "nameRu": "Эксперты по маркетингу",
       "notesRu": {
-        "economy": "8 М€ с покупкой. Единица денежного производства и по 1 М€ за получение бонуса соседства с вашего жетона.",
-        "reasoning": "Плотная застройка ускоряет возврат затрат.",
-        "when_to_pick": "В начале, если ваши участки дают привлекательные бонусы."
+        "economy": "Покупка и розыгрыш стоят 8 М€. За пять производств придут 5 М€. Ещё три бонуса за соседство вернут остаток вложений.",
+        "reasoning": "После розыгрыша деньги приходят сразу за каждый собранный бонус. Лучше всего карта работает при плотной застройке.",
+        "when_to_pick": "Считайте бонусы, которые получите сами. Трёх бонусов и пяти производств хватит для окупаемости."
       },
       "relatedCards": [
-        "Commercial District:ares",
-        "Capital:ares",
-        "Ocean Farm"
+        "Mining Guild",
+        "Ecological Survey",
+        "Geological Survey"
       ]
     },
     "Mars Academy of Political Sciences": {
       "name": "Mars Academy of Political Sciences",
-      "score": 57,
+      "score": 64,
       "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 2,
+      "nameRu": "Академия политологии Марса",
       "notesRu": {
-        "economy": "Цена 16 М€ (13+3). Требует правления Centrists или двух ваших делегатов в этой партии. Даёт 1 РТ и постоянное влияние +2.",
-        "reasoning": "Один РТ и постоянное влияние +2 могут повлиять на повторные выборы и бонусы Turmoil. Требование Centrists ограничивает доступность и делает ранний политический план важным.",
-        "when_to_pick": "Разыгрывайте рано в партии с Turmoil, если планируете бороться за председательство или бонусы доминирующей партии."
+        "economy": "Покупка и розыгрыш стоят 16 М€. Две дополнительные единицы влияния могут улучшить результат нескольких глобальных событий.",
+        "reasoning": "Проверьте ближайшие события и лимит влияния. Само влияние не повышает РТ и не приносит автоматического очка при подсчёте.",
+        "when_to_pick": "Сначала прочитайте ближайшие события. Если награды уже упёрлись в предел, дополнительное влияние может ничего не дать."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Luna Political Institute",
+        "First Man Monument"
+      ]
     },
     "Mars Coalition": {
       "name": "Mars Coalition",
@@ -15066,20 +15192,24 @@
     },
     "Martian Agriculture": {
       "name": "Martian Agriculture",
-      "score": 52,
-      "tier": "D",
+      "score": 64,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Марсианское сельское хозяйство",
       "notesRu": {
-        "economy": "45 М€ за пять единиц производства растений и 1 РТ. Нужна правящая партия Spome или два ваших делегата в ней.",
-        "reasoning": "Высокая цена и политическое требование часто мешают разыграть карту достаточно рано.",
-        "when_to_pick": "Если условие уже выполнено и хватит времени и места на несколько лесов."
+        "economy": "Покупка и розыгрыш стоят 45 М€. Четыре фазы дадут 20 растений. Этого хватает на два обычных озеленения и ещё 4 растения. Сама карта приносит 1 ПО.",
+        "reasoning": "Растения особенно ценны, пока есть свободные клетки у ваших городов и можно повышать кислород. Берегите запасы от атак.",
+        "when_to_pick": "За четыре производства наберётся 20 растений. Проверьте, остались ли места под озеленения и можно ли защитить запас."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Protected Habitats",
+        "Insects",
+        "Immigrant City"
+      ]
     },
     "Martian Armed Forces": {
       "name": "Martian Armed Forces",
@@ -15100,20 +15230,24 @@
     },
     "Martian Census": {
       "name": "Martian Census",
-      "score": 48,
-      "tier": "D",
+      "score": 58,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Марсианская перепись",
       "notesRu": {
-        "economy": "12 М€ с покупкой. По ступени денежного производства за партию под вашим руководством и по 1 М€ за город в игре.",
-        "reasoning": "Одного лидерства мало, особенно когда оставшихся доходов немного.",
-        "when_to_pick": "При поддержке популистов, если возглавляете несколько партий и на поле много городов."
+        "economy": "Покупка и розыгрыш стоят 12 М€. Лидерство в двух партиях и три своих города дают +2 к доходу и сразу 3 М€. Через четыре производства вернётся 11 М€ из 12 М€ затрат.",
+        "reasoning": "Города дают разовую выплату. Долгосрочный доход определяется числом партий, которые вы возглавляете при розыгрыше.",
+        "when_to_pick": "Сначала добейтесь лидерства в партиях. При двух лидерствах и трёх городах получите +2 к доходу и 3 М€ сразу."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Luna Political Institute",
+        "First Man Monument",
+        "Immigrant City"
+      ]
     },
     "Martian Commercial Seafleet": {
       "name": "Martian Commercial Seafleet",
@@ -15270,21 +15404,23 @@
     },
     "Martian Infrastructures": {
       "name": "Martian Infrastructures",
-      "score": 58,
+      "score": 68,
       "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 1,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Марсианская инфраструктура",
       "notesRu": {
-        "economy": "Цена 9 М€ (6+3). Снижает производство энергии на 1. Карты и стандартные проекты, размещающие тайл на Марсе, стоят вам на 2 М€ дешевле.",
-        "reasoning": "Скидка 2 М€ на карты и стандартные проекты с тайлом Марса может окупить потерю производства энергии, но нужно многократно размещать тайлы. Без тегов карта слаба после заполнения поля.",
-        "when_to_pick": "Разыгрывайте рано, если запланировано несколько размещений на Марсе и есть запас производства энергии."
+        "economy": "Покупка и розыгрыш стоят 9 М€. Пять проектов с размещением на Марсе сэкономят 10 М€. Это покрывает денежные затраты, но производство энергии снизится на 1.",
+        "reasoning": "Скидка распространяется и на подходящие стандартные проекты. Проверьте заранее, хватит ли энергии на оставшиеся планы.",
+        "when_to_pick": "Около пяти подходящих проектов вернут денежные затраты. Отдельно учтите потерю производства энергии."
       },
       "relatedCards": [
-        "Standard Technology"
+        "Standard Technology",
+        "Immigrant City",
+        "Mass Urbanization"
       ]
     },
     "Martian Insurance Group": {
@@ -15561,20 +15697,24 @@
     },
     "Martian Samples": {
       "name": "Martian Samples",
-      "score": 59,
+      "score": 67,
       "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Марсианские образцы",
       "notesRu": {
-        "economy": "9 М€ с покупкой. Зарезервируйте три клетки и получите по 2 М€ за последующее размещение на каждой.",
-        "reasoning": "Даже все три выплаты вернут только 6 М€, поэтому важен контроль мест.",
-        "when_to_pick": "До превышения 4% кислорода при готовом плане застройки ценных участков."
+        "economy": "Покупка и розыгрыш стоят 9 М€. Постройте на всех трёх зарезервированных клетках и получите, например, 3 титана на 9 М€ космических проектов.",
+        "reasoning": "Маркеры сразу защищают места от соперников. Вид дополнительного ресурса можно выбирать при каждом размещении под текущую потребность.",
+        "when_to_pick": "Отметьте места для будущих городов и зелени. Ресурс получите при строительстве, а не при установке маркера."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Tharsis Republic",
+        "Mining Guild",
+        "Natural Preserve:ares"
+      ]
     },
     "Martian Stock Exchange": {
       "name": "Martian Stock Exchange",
@@ -15662,20 +15802,24 @@
     },
     "Mass Urbanization": {
       "name": "Mass Urbanization",
-      "score": 57,
-      "tier": "C",
+      "score": 52,
+      "tier": "D",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Массовая урбанизация",
       "notesRu": {
-        "economy": "Цена 72 М€ (69+3), напечатано 3 ПО. Требует, чтобы у вас уже было 3 города. Размещает ещё 3 городских тайла.",
-        "reasoning": "Три города и три напечатанных ПО могут дать значительный счёт, но цена 69 М€ и требование трёх собственных городов делают карту поздней и очень дорогой. Большая часть выгоды зависит от качества клеток для размещения.",
-        "when_to_pick": "Берите только с развитой городской экономикой, достаточными деньгами и тремя разрешёнными премиальными клетками для городов."
+        "economy": "Покупка и розыгрыш стоят 72 М€. По три озеленения у каждого из новых городов дадут суммарно 9 ПО, а за саму карту вы получите ещё 3 ПО.",
+        "reasoning": "К моменту розыгрыша у вас уже должны стоять три города на Марсе. Если хороших мест осталось мало, вложение 72 М€ трудно оправдать.",
+        "when_to_pick": "Проверьте, останется ли место для всех трёх городов после каждой установки. Желательны густая зелень и запас стали."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Tharsis Republic",
+        "Architectural Contracts",
+        "Immigrant City"
+      ]
     },
     "Mausoleum at Hellas": {
       "name": "Mausoleum at Hellas",
@@ -16217,21 +16361,23 @@
     },
     "Microbe Coltures": {
       "name": "Microbe Coltures",
-      "score": 54,
-      "tier": "D",
+      "score": 69,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 1,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Культуры микробов",
       "notesRu": {
-        "economy": "7 М€ с покупкой. Нужны два тега Науки. За 1 тепло добавьте микроба на подходящую карту или за 5 тепла добавьте двух.",
-        "reasoning": "Три микроба здесь стоят 1 ПО. Часто выгоднее снабжать ими карту, которая повышает глобальный параметр.",
-        "when_to_pick": "Если есть сильная карта для микробов или лишнее тепло."
+        "economy": "Покупка и розыгрыш стоят 7 М€. Три действия по 1 теплу дают три микроба, то есть 1 ПО на этой карте. Ускоренная пара обойдётся в 5 тепла.",
+        "reasoning": "Дорогой вариант нужен, когда до конца игры мало ходов или на другой карте не хватает ровно двух микробов.",
+        "when_to_pick": "Сначала ищите карту с более выгодным обменом микробов. На самой карте очко даёт только тройка."
       },
       "relatedCards": [
-        "Decomposers"
+        "Nitrite Reducing Bacteria",
+        "Darkside Incubation Plant",
+        "Regolith Eaters"
       ]
     },
     "Microbetronics": {
@@ -16794,24 +16940,23 @@
     },
     "Mining Robots Manuf. Center": {
       "name": "Mining Robots Manuf. Center",
-      "score": 80,
-      "tier": "A",
+      "score": 75,
+      "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Центр производства шахтёрских роботов",
       "notesRu": {
-        "economy": "Цена 12 М€ и 1 титан. Повышает скорость добычи на Луне на 2 шага и даёт теги Науки и Строительства.",
-        "reasoning": "Два шага лунной скорости дают заметный темп — скорость добычи приносит РТ и может пересечь пороги 3/6 с добором или производством. Расход титана ограничивает ценность относительно лучших экономических карт.",
-        "when_to_pick": "Когда трек добычи ещё открыт и важны лунный темп или пороговые бонусы. Снижать приоритет, если трек почти заполнен."
+        "economy": "Покупка и розыгрыш стоят 16 М€. Два доступных шага добычи дают до 2 РТ при полной цене 16 М€.",
+        "reasoning": "Шкалу можно сдвинуть без размещения шахт. Дополнительно пригодятся научная и строительная метки.",
+        "when_to_pick": "Играйте, пока на треке осталось два шага. Это быстрый способ открыть добывающие центры без строительства шахты."
       },
       "relatedCards": [
-        "Luna First Incorporated",
-        "Luna Trade Federation",
-        "Luna Mining Hub",
-        "Crescent Research Association"
+        "Titanium Extraction Center",
+        "Iron Extraction Center",
+        "HE3 Refinery"
       ]
     },
     "Mining the Belt": {
@@ -16888,6 +17033,27 @@
         "when_to_pick": "В начале партии с нужным модулем и свободным путём для перемещения купола."
       },
       "relatedCards": []
+    },
+    "Modular Quarters": {
+      "name": "Modular Quarters",
+      "score": 67,
+      "tier": "C",
+      "type": "active",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Модульные жилые отсеки",
+      "notesRu": {
+        "economy": "Покупка и розыгрыш стоят 21 М€. Первый шаг Венеры может дать 1 РТ. Два последующих поселения принесут суммарно 4 аэростата.",
+        "reasoning": "Учитываются и чужие поселения. Перед розыгрышем проверьте, где каждая пара аэростатов принесёт больше пользы.",
+        "when_to_pick": "Важны будущие поселения всех игроков. Для каждой пары аэростатов заранее наметьте подходящую карту."
+      },
+      "relatedCards": [
+        "Cloud City",
+        "Dirigibles",
+        "Jovian Lanterns"
+      ]
     },
     "Mohole": {
       "name": "Mohole",
@@ -17019,23 +17185,23 @@
     },
     "Momentum Virium Habitat": {
       "name": "Momentum Virium Habitat",
-      "score": 77,
+      "score": 76,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Поселение Моментум Вириум",
       "notesRu": {
-        "economy": "Цена 23 М€ и 1 титан. Даёт производство 2 тепла и 3 М€, размещает зарезервированное жильё на Луне и повышает скорость жилья.",
-        "reasoning": "Дорогой, но полный лунный пакет — жильё, шаг скорости/ТР и два производства. Менее эффективен, чем лучшие шахтёрские карты, но силён в развитии жилья или при важном тепле.",
-        "when_to_pick": "Если можно заплатить титаном и остаётся время использовать производства. Снижать поздно или если тепло уже бесполезно."
+        "economy": "Покупка и розыгрыш стоят 29 М€. Четыре производства дадут 12 М€ и 8 тепла. Этого хватает на один обычный шаг температуры.",
+        "reasoning": "Поселение ставится на отведённую клетку. Доход предсказуем, а ценность тепла падает по мере прогрева Марса.",
+        "when_to_pick": "За четыре производства набирается тепло на один шаг температуры. Проверьте, есть ли ещё куда её повышать."
       },
       "relatedCards": [
-        "Luna Trade Station",
-        "Luna Resort",
-        "The Grand Luna Capital Group"
+        "Helion",
+        "Off-World City Living",
+        "Luna Trade Station"
       ]
     },
     "Monopoly": {
@@ -17151,43 +17317,44 @@
     },
     "Moon Tether": {
       "name": "Moon Tether",
-      "score": 74,
+      "score": 72,
       "tier": "B",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Лунный трос",
       "notesRu": {
-        "economy": "Цена 18 М€, теги Луны и Космоса. Нужны 6 тегов Космоса. Даёт 1 ПО и скидку 2 М€ на каждую последующую карту.",
-        "reasoning": "Поздняя, но реальная награда — скидка как у Earth Catapult быстро окупается при большом числе карт. Порог в 6 тегов Космоса часто выполняется поздно, поэтому карта остаётся в B, а не A.",
-        "when_to_pick": "Если 6 тегов Космоса достижимы и впереди ещё несколько карт. Пропускать, если карта станет доступна только в конце."
+        "economy": "Покупка и розыгрыш стоят 21 М€. Четыре следующих розыгрыша сэкономят 8 М€. В конце игры сама карта даст 2 ПО.",
+        "reasoning": "Шесть космических меток обычно набираются поздно. Проверьте, останется ли в руке достаточно карт для использования скидки.",
+        "when_to_pick": "Разыграйте перед серией дешёвых карт. Четыре розыгрыша дадут 8 М€ экономии в дополнение к двум очкам."
       },
       "relatedCards": [
         "Earth Catapult",
-        "Crescent Research Association"
+        "Space Station",
+        "Research Outpost"
       ]
     },
     "Mooncrate Block Factory": {
       "name": "Mooncrate Block Factory",
-      "score": 76,
-      "tier": "B",
+      "score": 60,
+      "tier": "C",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Завод лунных блоков",
       "notesRu": {
-        "economy": "Цена 8 М€. Нужно иметь 1 лунную шахту. Снижает цену стандартных проектов Луны на 4 М€.",
-        "reasoning": "Может заметно сэкономить при покупке нескольких стандартных проектов Луны. Слабее в лунном плане через карты, но эффективна, если столу нужны платные тайлы и шаги треков.",
-        "when_to_pick": "Когда ожидаются 2+ стандартных проекта Луны. Пропускать, если развитие Луны строится в основном на картах."
+        "economy": "Покупка и розыгрыш стоят 11 М€. Три лунных стандартных проекта вернут 12 М€. Это на 1 М€ больше затрат на покупку и розыгрыш.",
+        "reasoning": "Для первого проекта нужен полный запас денег. Возврат можно потратить на следующий проект в том же поколении.",
+        "when_to_pick": "Окупится с третьего проекта. Сначала понадобится полная цена каждого строительства."
       },
       "relatedCards": [
-        "Core Mine",
-        "Mining Complex",
-        "Luna First Incorporated"
+        "Standard Technology",
+        "Applied Research",
+        "Improved Moon Concrete"
       ]
     },
     "Mooncrate Convoys To Mars": {
@@ -17524,7 +17691,7 @@
     },
     "Natural Preserve:ares": {
       "name": "Natural Preserve:ares",
-      "score": 74,
+      "score": 75,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
@@ -17533,14 +17700,14 @@
       "synergyCount": 3,
       "nameRu": "Природный заповедник (Арес)",
       "notesRu": {
-        "economy": "Итого 12 М€ (9+3), можно платить сталью — 1 ПО, производство М€ 1, два полезных тега и бонус размещения в Ares.",
-        "reasoning": "Тайл позволяет занять ценный участок вдали от других построек. Теги науки и строительства помогут разыграть следующие проекты.",
-        "when_to_pick": "В начале партии при кислороде до 4% включительно. Убедитесь, что рядом с выбранным участком нет других тайлов."
+        "economy": "Покупка и розыгрыш стоят 12 М€. Шесть производств приносят 6 М€. Вместе с 1 ПО это почти покрывает затраты ещё до получения бонуса клетки.",
+        "reasoning": "Карта сразу добавляет три метки. И низкий предел кислорода, и требование пустого окружения быстро ограничивают выбор.",
+        "when_to_pick": "Сначала проверьте свободное место и кислород. Ранний заповедник даёт сразу три полезные метки."
       },
       "relatedCards": [
         "Mars University",
-        "Research",
-        "Olympus Conference"
+        "Research Outpost",
+        "Mining Guild"
       ]
     },
     "Necrotic Bloom": {
@@ -17561,6 +17728,27 @@
       "relatedCards": [
         "Viral Enhancers",
         "Greenhouses"
+      ]
+    },
+    "Negative Mass Fluids": {
+      "name": "Negative Mass Fluids",
+      "score": 56,
+      "tier": "C",
+      "type": "active",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Жидкости с отрицательной массой",
+      "notesRu": {
+        "economy": "Покупка и розыгрыш стоят 14 М€. Пять аэростатов при оплате стандартных проектов Венеры сэкономят ещё 5 М€. Сама карта приносит 1 ПО.",
+        "reasoning": "Выгода зависит от потраченных аэростатов. Требование собственного поселения и необходимость запаса аэростатов ограничивают ранний розыгрыш.",
+        "when_to_pick": "Считайте только аэростаты, которые потратите на стандартные проекты Венеры. Для заметной выгоды их понадобится несколько."
+      },
+      "relatedCards": [
+        "Modular Quarters",
+        "Improved Floating Systems",
+        "Cloud City"
       ]
     },
     "Neil": {
@@ -18170,25 +18358,23 @@
     },
     "Nuclear Zone:ares": {
       "name": "Nuclear Zone:ares",
-      "score": 74,
-      "tier": "B",
+      "score": 68,
+      "tier": "C",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
+      "synergyCount": 3,
       "nameRu": "Ядерная зона (Арес)",
       "notesRu": {
-        "economy": "14 М€ с покупкой. Повысьте температуру на две ступени и разместите тайл. Штраф в конце партии составляет 2 ПО. Размещение соседнего тайла с маркером игрока обойдётся на 2 М€ дороже.",
-        "reasoning": "Два шага температуры компенсируют штраф очками рейтинга. Остаются доход, бонус размещения и возможность сделать участок менее привлекательным для соперника.",
-        "when_to_pick": "Если оба шага температуры ещё доступны и на поле есть ценный участок."
+        "economy": "Покупка и розыгрыш стоят 14 М€. Два шага температуры могут принести 2 РТ. Печатный штраф −2 ПО поглощает их очковую часть.",
+        "reasoning": "Прибыль зависит от порогов температуры и от соседей. Соперники теряют деньги, но вы их себе не получаете.",
+        "when_to_pick": "Ищите температурный бонус или плотную группу чужих жетонов. За собственных соседей тоже придётся заплатить."
       },
       "relatedCards": [
-        "Terraforming Contract",
-        "Adaptation Technology",
-        "Point Luna",
-        "Earth Office",
-        "Luna Governor"
+        "Public Relations",
+        "Lakefront Resorts",
+        "United Nations Mars Initiative"
       ]
     },
     "Nuke an Asteroid": {
@@ -18327,22 +18513,23 @@
     },
     "Off-World City Living": {
       "name": "Off-World City Living",
-      "score": 67,
-      "tier": "C",
+      "score": 73,
+      "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Жизнь в неземных городах",
       "notesRu": {
-        "economy": "38 М€ с покупкой. Шаг обитаемости, денежное производство за города вне Марса и очко за каждые три города в игре.",
-        "reasoning": "Для очков подходят и марсианские города, для дохода только внеземные.",
-        "when_to_pick": "При большом числе городов и возможности оплаты титаном."
+        "economy": "Покупка и розыгрыш стоят 30 М€. При трёх городах вне Марса и девяти городах всего карта приносит +3 к доходу и 3 ПО.",
+        "reasoning": "Для производства важны только города вне Марса на момент розыгрыша. Очки зависят от всех городов к концу игры.",
+        "when_to_pick": "Сначала посчитайте города вне Марса для дохода, затем все города для очков. Особенно выгодны полные тройки."
       },
       "relatedCards": [
-        "Luna Ecumenopolis",
-        "Orbital Power Grid"
+        "Ganymede Colony",
+        "Phobos Space Haven",
+        "Cloud City"
       ]
     },
     "Off-World Tax Haven": {
@@ -18593,20 +18780,24 @@
     },
     "Orbital Hydrogeologic Cannon": {
       "name": "Orbital Hydrogeologic Cannon",
-      "score": 72,
-      "tier": "B",
+      "score": 63,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Орбитальная гидрогеологическая пушка",
       "notesRu": {
-        "economy": "56 М€ с покупкой. −3 к производству энергии. Действие размещает океан. Карта даёт 3 ПО за каждую метку Галактики, включая свою.",
-        "reasoning": "Очки за метки Галактики и повторные океаны дают высокий потолок, но цена и потеря 3 производства энергии велики. Число доступных океанов и торговля энергией ограничивают число применений.",
-        "when_to_pick": "При запасе энергии, нескольких оставшихся океанах и возможности получить метки Галактики."
+        "economy": "Покупка и розыгрыш стоят 56 М€. Два океана могут дать 2 РТ и бонусы клеток. Собственная метка галактики добавляет 3 ПО.",
+        "reasoning": "За океаны приходится конкурировать. Если осталось мало свободных мест, высокая цена и потеря трёх единиц производства энергии особенно ощутимы.",
+        "when_to_pick": "Нужны свободная энергия и несколько оставшихся океанов. Метка особенно ценна вместе с другими картами галактики."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Planetary Core Inductor",
+        "Stellatron",
+        "Stellar Engine"
+      ]
     },
     "Orbital Laboratories": {
       "name": "Orbital Laboratories",
@@ -18652,22 +18843,23 @@
     },
     "Orbital Power Grid": {
       "name": "Orbital Power Grid",
-      "score": 67,
+      "score": 64,
       "tier": "C",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Орбитальная энергосеть",
       "notesRu": {
-        "economy": "22 М€ с покупкой. Очко и ступень производства энергии за каждый город вне Марса.",
-        "reasoning": "Несколько внеземных городов делают прибавку заметной.",
-        "when_to_pick": "При развитой застройке вне Марса и спросе на энергию."
+        "economy": "Покупка и розыгрыш стоят 18 М€. При двух городах вне Марса производство энергии вырастет на 2. Сама карта даёт 1 ПО.",
+        "reasoning": "При трёх городах прибавки уже хватает на одну обычную торговлю за энергию в каждом поколении.",
+        "when_to_pick": "Считайте города вне Марса до розыгрыша. При трёх городах производство обеспечит торговлю энергией."
       },
       "relatedCards": [
-        "Luna Ecumenopolis",
-        "Off-World City Living"
+        "Ganymede Colony",
+        "Cloud City",
+        "Physics Complex"
       ]
     },
     "Orbital Reflectors": {
@@ -18854,6 +19046,27 @@
         "Ganymede Colony",
         "Viral Enhancers",
         "Nereid Biosystems"
+      ]
+    },
+    "Ovda Regio Mass Driver": {
+      "name": "Ovda Regio Mass Driver",
+      "score": 67,
+      "tier": "C",
+      "type": "automated",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Масс-драйвер области Овда",
+      "notesRu": {
+        "economy": "Покупка и розыгрыш стоят 18 М€. Три последующих шага Венеры принесут 9 тепла. Этого хватит на одно обычное повышение температуры и останется 1 тепло.",
+        "reasoning": "Карту выгодно сыграть до активного освоения Венеры. Строительная метка и 1 ПО сохраняют часть ценности и при медленной игре на Венере.",
+        "when_to_pick": "Три шага Венеры дадут 9 тепла. Убедитесь, что к этому времени на Марсе ещё можно будет повышать температуру."
+      },
+      "relatedCards": [
+        "Helion",
+        "Atmo Sequester",
+        "Modular Quarters"
       ]
     },
     "Overconsumption Benefits": {
@@ -19508,20 +19721,24 @@
     },
     "Planetary Core Inductor": {
       "name": "Planetary Core Inductor",
-      "score": 82,
-      "tier": "A",
+      "score": 74,
+      "tier": "B",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Планетарный индуктор ядра",
       "notesRu": {
-        "economy": "Цена 44 М€ (41+3). Нужны 5 тегов Науки. Действие повышает температуру на 1 шаг, а карта даёт 3 ПО за каждый ваш галактический тег, включая этот.",
-        "reasoning": "После пяти тегов Науки сочетает ПО за галактические теги с бесплатным повышением температуры. Высокую цену оправдывают только несколько доступных шагов температуры или поддержка галактических тегов.",
-        "when_to_pick": "Разыгрывать сразу после выполнения научного требования, пока до максимума температуры ещё далеко."
+        "economy": "Покупка и розыгрыш стоят 44 М€. Три повышения температуры дают до 3 РТ. Одна метка галактики на самой карте приносит 3 ПО.",
+        "reasoning": "Шаги на порогах температуры особенно ценны. До покупки прикиньте, сколько раз успеете применить действие.",
+        "when_to_pick": "Сопоставьте оставшиеся действия и шаги температуры. Дорогую карту лучше оплатить накопленным титаном."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Stellatron",
+        "Stellar Engine",
+        "Orbital Hydrogeologic Cannon"
+      ]
     },
     "Planetary Museum": {
       "name": "Planetary Museum",
@@ -19980,20 +20197,24 @@
     },
     "Power Lines Hub": {
       "name": "Power Lines Hub",
-      "score": 48,
-      "tier": "D",
+      "score": 61,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Узел электросетей",
       "notesRu": {
-        "economy": "25 М€ с покупкой. По ступени производства энергии за каждую метку энергии у соперников.",
-        "reasoning": "Собственные метки не помогут, а большой избыток энергии ещё надо потратить.",
-        "when_to_pick": "Если у партии энергетиков есть власть или два ваших делегата, а у соседей много нужных меток."
+        "economy": "Покупка и розыгрыш стоят 25 М€. Четыре метки энергии на картах соперников дают +4 к производству энергии. Сама карта приносит 1 ПО.",
+        "reasoning": "Считаются только чужие метки. Выгодно дождаться ещё одной метки, если это не лишит вас нужной фазы производства.",
+        "when_to_pick": "Сложите метки обоих соперников. Свои метки не учитывайте. Подготовьте цель для избытка энергии."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Physics Complex",
+        "Atmo Sequester",
+        "The Womb"
+      ]
     },
     "Power Plant": {
       "name": "Power Plant",
@@ -20252,23 +20473,23 @@
     },
     "Pride of the Earth Arkship": {
       "name": "Pride of the Earth Arkship",
-      "score": 68,
+      "score": 62,
       "tier": "C",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Ковчег «Гордость Земли»",
       "notesRu": {
-        "economy": "25 М€ с покупкой. Доплатите две единицы титана, каждое действие даёт по научному ресурсу за пять меток науки.",
-        "reasoning": "За каждый ресурс начисляется очко, а сама карта даёт две научные метки.",
-        "when_to_pick": "При двух космических метках и хотя бы одной научной, если скоро соберёте пять научных."
+        "economy": "Покупка и розыгрыш стоят 30 М€. При семи научных метках каждое действие добавляет 2 ПО. Три применения дадут уже 6 ПО.",
+        "reasoning": "Три метки космоса нужны до розыгрыша. Научная метка корабля учитывается при действии. Даже с шестью научными метками действие пока ничего не даст.",
+        "when_to_pick": "Берите с шестью научными метками и запасом действий. Седьмую даст сам «Ковчег»."
       },
       "relatedCards": [
-        "Mars University",
-        "Olympus Conference",
-        "Lunar Observation Post"
+        "Research",
+        "Luna Project Office",
+        "Mars University"
       ]
     },
     "Pristar": {
@@ -20737,20 +20958,24 @@
     },
     "Public Relations": {
       "name": "Public Relations",
-      "score": 52,
-      "tier": "D",
+      "score": 58,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Связи с общественностью",
       "notesRu": {
-        "economy": "17 М€ и потеря единицы производства денег. Требуются два тега Земли. Отрицательные ПО на ваших картах не учитываются.",
-        "reasoning": "Защита даёт очки ровно в размере ваших штрафов, а потеря дохода ощущается каждый ход производства.",
-        "when_to_pick": "Если уже есть несколько карт с отрицательными очками или твёрдый план их разыграть."
+        "economy": "Покупка и розыгрыш стоят 17 М€. Если карты отнимают у вас 3 ПО, отмена штрафов вернёт все 3 ПО. За каждое оставшееся производство вы недополучите 1 М€.",
+        "reasoning": "Чем позже сыграна карта, тем меньше потеря дохода. При раннем розыгрыше стоит иметь в виду несколько проектов со штрафными очками.",
+        "when_to_pick": "Подсчитайте реальные минусы на картах. Чем позже розыгрыш, тем меньше денег потеряете на производстве."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Nuclear Zone:ares",
+        "Management Crisis",
+        "Nuclear Zone"
+      ]
     },
     "Public Spaceline": {
       "name": "Public Spaceline",
@@ -21541,21 +21766,22 @@
     },
     "Revolting Colonists": {
       "name": "Revolting Colonists",
-      "score": 40,
+      "score": 39,
       "tier": "D",
       "type": "event",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 2,
+      "nameRu": "Мятежные колонисты",
       "notesRu": {
-        "economy": "6 М€ с покупкой. Все платят по 3 М€ за каждое своё лунное поселение.",
-        "reasoning": "Ничего не получаете напрямую и тоже платите за свои участки.",
-        "when_to_pick": "При обитаемости от 4, если почти все поселения принадлежат лидеру."
+        "economy": "Покупка и розыгрыш стоят 6 М€. Три поселения стоят их владельцу до 9 М€. За каждое собственное поселение вы тоже заплатите 3 М€.",
+        "reasoning": "Деньги уходят в банк. При игре втроём особенно важно, чтобы платили оба соперника.",
+        "when_to_pick": "Сначала посчитайте собственные потери. У соперников должны остаться и поселения, и деньги."
       },
       "relatedCards": [
-        "The Darkside of The Moon Syndicate"
+        "Media Group",
+        "Interplanetary Cinematics"
       ]
     },
     "Rich Deposits": {
@@ -22622,20 +22848,24 @@
     },
     "Sideralis": {
       "name": "Sideralis",
-      "score": 43,
-      "tier": "D",
+      "score": 75,
+      "tier": "B",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Сидералис",
       "notesRu": {
-        "economy": "32 М€ с покупкой. Ступень производства титана, четыре денежные, лунное поселение и шаг обитаемости.",
-        "reasoning": "Очки за собственные внеземные города оправдывают цену при развитой лунной застройке.",
-        "when_to_pick": "Если уже есть внеземной город и время использовать новый доход."
+        "economy": "Покупка и розыгрыш стоят 32 М€. Четыре производства дадут 16 М€ и 4 титана на 12 М€ космических проектов.",
+        "reasoning": "Новое поселение повышает заселение и приносит очко наравне с другими вашими поселениями на поверхности Луны.",
+        "when_to_pick": "При первом своём поселении и свободной клетке карта сразу добавит второе. Считаются ваши поселения на поверхности Луны."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Luna Ecumenopolis",
+        "Subterranean Habitats",
+        "Advanced Alloys"
+      ]
     },
     "Signal Union": {
       "name": "Signal Union",
@@ -22657,26 +22887,25 @@
         "Mars University"
       ]
     },
-    "Sinus Irdium Road Network": {
-      "name": "Sinus Irdium Road Network",
-      "score": 76,
+    "Sinus Iridum Road Network": {
+      "name": "Sinus Iridum Road Network",
+      "score": 73,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Дорожная сеть Залива Радуги",
       "notesRu": {
-        "economy": "Цена 15 М€, 1 сталь и −1 производство энергии. Даёт производство М€ 3, размещает лунную дорогу и повышает логистику.",
-        "reasoning": "Сильнейшая из базовых сетей дорог, если можно покрыть потерю энергии. Повышает логистику и даёт полезное производство М€. Дороги усиливают Luna Hyperloop и другие награды за дороги.",
-        "when_to_pick": "При запасе энергии или сильной синергии дорог и логистики. Снижать приоритет, если энергии не хватает."
+        "economy": "Покупка и розыгрыш стоят 20 М€. Пять производств дают 15 М€ ценой 5 энергии.",
+        "reasoning": "Сама дорога и рост логистики работают сразу, поэтому даже в середине партии удачная клетка может оправдать размен.",
+        "when_to_pick": "Хороший обмен при избытке энергии. Если из-за него сорвётся торговля, выберите другую дорогу."
       },
       "relatedCards": [
-        "Luna Hyperloop Corporation",
-        "Basic Infrastructure",
         "Luna Train Station",
-        "Rover Drivers Union"
+        "Heavy Duty Rovers",
+        "HE3 Fusion Plant"
       ]
     },
     "Sistemas Seebeck": {
@@ -23013,20 +23242,24 @@
     },
     "Smuggling Operations": {
       "name": "Smuggling Operations",
-      "score": 68,
-      "tier": "C",
+      "score": 76,
+      "tier": "B",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Контрабандные операции",
       "notesRu": {
-        "economy": "15 М€ с покупкой. Заберите груз и бонус владельца на выбранном планшете.",
-        "reasoning": "Шкала остаётся на месте, остальные игроки ничего не получают.",
-        "when_to_pick": "Когда в игре уже есть колония и доступен дорогой груз."
+        "economy": "Покупка и розыгрыш стоят 15 М€. За 15 М€ с покупкой вы получите торговый доход и ровно один бонус колонии.",
+        "reasoning": "Пустая колония с высоким доходом тоже подходит. Торговый трек сохранится, поэтому рассчитывайте, кто воспользуется им следующим.",
+        "when_to_pick": "Можно снять доход с заполненного трека и затем провести обычную торговлю. Пустая колония тоже даёт бонус."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Optimal Aerobraking",
+        "Media Group",
+        "Space Pirates"
+      ]
     },
     "Snow Algae": {
       "name": "Snow Algae",
@@ -23442,6 +23675,27 @@
         "Strip Mine"
       ]
     },
+    "Solar Wind Trap": {
+      "name": "Solar Wind Trap",
+      "score": 60,
+      "tier": "C",
+      "type": "active",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Ловушка солнечного ветра",
+      "notesRu": {
+        "economy": "Покупка и розыгрыш стоят 16 М€. С нуля на первый шаг Венеры нужно три действия. За пять действий можно повысить Венеру дважды и полностью израсходовать руду.",
+        "reasoning": "После первого обмена останется одна руда. Внешний источник позволяет ускорить цикл и раньше забрать бонус шкалы.",
+        "when_to_pick": "С нуля первый шаг получается только за три действия. За пять действий можно повысить Венеру дважды."
+      },
+      "relatedCards": [
+        "In-Situ Resource Utilization",
+        "Ovda Regio Mass Driver",
+        "Space Station"
+      ]
+    },
     "Solarnet": {
       "name": "Solarnet",
       "score": 63,
@@ -23688,21 +23942,23 @@
     },
     "Space Pirates": {
       "name": "Space Pirates",
-      "score": 58,
-      "tier": "C",
+      "score": 82,
+      "tier": "A",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 1,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Космические пираты",
       "notesRu": {
-        "economy": "Цена 11 М€ (8+3). Требует дополнение «Колонии» и хотя бы одну доступную для торговли колонию. Получаете торговый флот +1 и сразу торгуете. В начале следующего поколения флот убирается.",
-        "reasoning": "Временный торговый флот позволяет немедленно провести одну сделку, но нужна доступная колония, а флот исчезает в следующем поколении. Ценность зависит от текущей выплаты колонии, повторяющегося флота нет.",
-        "when_to_pick": "Разыгрывайте, если конкретная сделка уже выгодна, а обычные флоты недоступны или нужны для другой торговли."
+        "economy": "Покупка и розыгрыш стоят 11 М€. За один бесплатный рейс можно получить сразу несколько бонусов колоний сверх торгового дохода.",
+        "reasoning": "Вы сохраняете свой флот и не тратите ресурсы на торговлю. Нейтральный флот занимает выбранную колонию до фазы производства.",
+        "when_to_pick": "Ищите колонию с несколькими поселениями и высоким доходом. Нейтральный флот временно закроет её для торговли."
       },
       "relatedCards": [
-        "Trade Envoys"
+        "Smuggling Operations",
+        "Media Group",
+        "Optimal Aerobraking"
       ]
     },
     "Space Port": {
@@ -23790,20 +24046,24 @@
     },
     "Space Robots": {
       "name": "Space Robots",
-      "score": 69,
-      "tier": "C",
+      "score": 78,
+      "tier": "B",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Космические роботы",
       "notesRu": {
-        "economy": "13 М€ с покупкой. Добавьте ступень производства с уже сыгранной космической карты.",
-        "reasoning": "Можно повторно получить дорогое производство титана.",
-        "when_to_pick": "В начале, когда подходящий проект уже на столе."
+        "economy": "Покупка и розыгрыш стоят 13 М€. За четыре фазы скопированное производство двух единиц титана даст металл на 24 М€ космических проектов при затратах 13 М€.",
+        "reasoning": "Копируются все изменения производства выбранной карты. Разовые ресурсы, действия и победные очки оригинала в расчёт не входят.",
+        "when_to_pick": "Сравните чистый прирост всех ресурсов. Переносится всё окно, поэтому перед копированием проверьте и минусы."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Asteroid Mining",
+        "Io Mining Industries",
+        "Wandering Station Hermes"
+      ]
     },
     "Space Station": {
       "name": "Space Station",
@@ -23830,20 +24090,24 @@
     },
     "Space Telescope": {
       "name": "Space Telescope",
-      "score": 58,
-      "tier": "C",
+      "score": 75,
+      "tier": "B",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Космический телескоп",
       "notesRu": {
-        "economy": "Цена 12 М€ (9+3). Требует 1 тег Науки. При розыгрыше космического события добавляете на карту 1 данные. За каждые 2 данных получаете 1 ПО.",
-        "reasoning": "Теги Науки и Космоса полезны. Каждые два будущих космических события дают 1 ПО через данные. Выполненное требование по Науке и количество событий определяют, наберёт ли карта значимые очки за цену 9 М€.",
-        "when_to_pick": "Разыгрывайте перед серией космических событий, если остаётся достаточно времени превратить данные в ПО."
+        "economy": "Покупка и розыгрыш стоят 12 М€. Четыре космических события дают 4 данных и 2 ПО. Учитываются события всех игроков.",
+        "reasoning": "Для последней неполной пары пригодится другой источник данных. Если событий мало, рассчитывать только на соперников рискованно.",
+        "when_to_pick": "Для двух очков хватит четырёх космических событий за столом. Нечётную пару можно дополнить данными с другой карты."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Lunar Observation Post",
+        "Deimos Down",
+        "Space Pirates"
+      ]
     },
     "Space Wargames": {
       "name": "Space Wargames",
@@ -23950,24 +24214,23 @@
     },
     "Sphere Habitats": {
       "name": "Sphere Habitats",
-      "score": 68,
-      "tier": "C",
+      "score": 71,
+      "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Сферические поселения",
       "notesRu": {
-        "economy": "17 М€ с покупкой. Доплатите титан за поселение и шаг обитаемости Луны.",
-        "reasoning": "Один проект одновременно развивает шкалу и занимает участок.",
-        "when_to_pick": "Когда выгодна конкретная клетка и есть лишний титан."
+        "economy": "Покупка и розыгрыш стоят 20 М€. Полная цена поселения и одного шага заселения составляет 20 М€. Дополнительных расходов металла или производства энергии нет.",
+        "reasoning": "Прибыль зависит от размещения и соседних дорог. Сам проект не добавляет регулярного дохода.",
+        "when_to_pick": "Простой способ занять клетку без потери производства. Проверьте бонус трека и доступные места."
       },
       "relatedCards": [
         "Luna Trade Station",
-        "Luna Resort",
-        "The Grand Luna Capital Group",
-        "Intragen Sanctuary Headquarters"
+        "Off-World City Living",
+        "Luna Ecumenopolis"
       ]
     },
     "Spin-Inducing Asteroid": {
@@ -24505,37 +24768,45 @@
     },
     "Stellar Engine": {
       "name": "Stellar Engine",
-      "score": 62,
+      "score": 59,
       "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Звёздный двигатель",
       "notesRu": {
-        "economy": "100 М€ с покупкой. Скидка 5 М€ на каждую последующую карту и три очка за свою галактическую метку.",
-        "reasoning": "Только скидками цена возвращается за двадцать полных применений.",
-        "when_to_pick": "С одиннадцатью научными метками, крупным запасом средств и несколькими галактическими метками."
+        "economy": "Покупка и розыгрыш стоят 100 М€. Две метки галактики дают самой карте 6 ПО. Три следующих проекта обойдутся суммарно на 15 М€ дешевле.",
+        "reasoning": "Если уже есть карта с одной такой меткой и тем же множителем, она получит ещё 6 ПО, а двигатель принесёт 9 ПО. Основное препятствие — 11 научных меток.",
+        "when_to_pick": "Сама карта даёт 6 ПО. Если уже есть карта с одной галактикой и таким же подсчётом, суммарная прибавка от двигателя составит 15 ПО."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Stellatron",
+        "Planetary Core Inductor",
+        "Synthetic Gargantua Trees"
+      ]
     },
     "Stellatron": {
       "name": "Stellatron",
-      "score": 78,
-      "tier": "B",
+      "score": 67,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Стеллатрон",
       "notesRu": {
-        "economy": "Цена 46 М€ (43+3). Нужны 5 тегов Венеры. Действие повышает Венеру на 1 шаг. Даёт 3 ПО за каждый ваш галактический тег.",
-        "reasoning": "Три ПО за галактический тег сочетаются с повторным подъёмом Венеры, но 5 тегов и цена 43 М€ требуют развитой стратегии. WGT и соперники могут закрыть Венеру до нескольких применений.",
-        "when_to_pick": "При пяти тегах Венеры и достаточной отдаче от галактических ПО или ещё доступных шагов Венеры. У максимума Венеры учитывать только очки."
+        "economy": "Покупка и розыгрыш стоят 46 М€. Одна метка галактики на карте уже даёт 3 ПО. За три действия на незаполненной шкале Венеры можно добавить 3 РТ.",
+        "reasoning": "Карта сильнее в сочетании с другими картами, дающими очки за галактические метки. Имеет значение и скорость освоения Венеры.",
+        "when_to_pick": "Считайте оставшиеся шаги Венеры и свои метки галактики. Без других таких карт и времени на действия цена высока."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Stellar Engine",
+        "Planetary Core Inductor",
+        "Ovda Regio Mass Driver"
+      ]
     },
     "Stem Cell Research Center": {
       "name": "Stem Cell Research Center",
@@ -24772,20 +25043,24 @@
     },
     "Strong Artificial Intelligence": {
       "name": "Strong Artificial Intelligence",
-      "score": 53,
-      "tier": "D",
+      "score": 71,
+      "tier": "B",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Сильный искусственный интеллект",
       "notesRu": {
-        "economy": "14 М€ с покупкой, 1 М€ вернётся сразу. Нужны Трансгуманисты у власти или два ваших делегата у них.",
-        "reasoning": "Два универсальных тега можно использовать для запуска эффектов других карт, которые реагируют на конкретные теги.",
-        "when_to_pick": "Если уже есть несколько таких эффектов и вы знаете, какие бонусы получите."
+        "economy": "Покупка и розыгрыш стоят 14 М€. Разовая выплата составляет всего 1 М€. Основная выгода заключена в двух универсальных метках.",
+        "reasoning": "Самый сильный ход — немедленно закрыть сложное требование. Метки не дают регулярного дохода или всех бонусов за розыгрыш других меток.",
+        "when_to_pick": "Хороший выбор, когда до нужного требования не хватает двух меток. За сам розыгрыш вы получите всего 1 М€."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Cyborgs",
+        "Stellar Engine",
+        "AI Central"
+      ]
     },
     "Sub-Crust Measurements": {
       "name": "Sub-Crust Measurements",
@@ -24859,19 +25134,17 @@
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Подземные поселения",
       "notesRu": {
-        "economy": "12 М€ и 2 стали — повышает уровень жилья на 1 шаг и удешевляет будущие лунные жилища на 1 титан.",
-        "reasoning": "Похожа на Improved Moon Concrete для жилья — хороша перед несколькими постройками, но менее универсальна, потому что движок жилья сильнее зависит от поля и ситуации.",
-        "when_to_pick": "Перед серией лунных жилищ. Позже, когда основные уже построены, или без нескольких будущих жилищ карта слишком узкая."
+        "economy": "Покупка и розыгрыш стоят 20 М€. Четыре новых поселения принесут 4 титана на 12 М€ космических проектов.",
+        "reasoning": "Уровень заселения растёт сразу. Дальше доход начисляется за каждый новый жетон поселения, в том числе у соперников.",
+        "when_to_pick": "Выгодно до массовой застройки. Два поселения «Экуменополиса» дадут сразу два титана."
       },
       "relatedCards": [
-        "The Womb",
+        "Luna Ecumenopolis",
         "Sphere Habitats",
-        "Luna Trade Station",
-        "Luna Resort",
-        "The Grand Luna Capital Group"
+        "Advanced Alloys"
       ]
     },
     "Subterranean Reservoir": {
@@ -25284,20 +25557,24 @@
     },
     "Synthetic Gargantua Trees": {
       "name": "Synthetic Gargantua Trees",
-      "score": 76,
-      "tier": "B",
+      "score": 68,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Синтетические деревья-гиганты",
       "notesRu": {
-        "economy": "Цена 71 М€ (68+3). Нужны 5 тегов Растений. Действие размещает лес, но не повышает кислород. Даёт 3 ПО за каждый ваш галактический тег.",
-        "reasoning": "Лес приносит очки размещения и соседства, но не РТ за кислород. Галактические теги дают по 3 ПО. Требования в 5 тегов и цена делают карту наградой за зрелый биологический и галактический движок.",
-        "when_to_pick": "При пяти тегах Растений, выгодных местах под лес и времени на несколько размещений."
+        "economy": "Покупка и розыгрыш стоят 71 М€. Два действия дают два жетона озеленения и до 2 РТ за кислород. Рядом с вашими городами появятся дополнительные очки.",
+        "reasoning": "При полной цене 71 М€ нужны несколько действий или другие метки галактики. Важны и свободные места рядом с городами.",
+        "when_to_pick": "Сначала найдите места у своих городов. Даже при полном кислороде жетоны зелени могут принести очки."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Stellar Engine",
+        "Planetary Core Inductor",
+        "Immigrant City"
+      ]
     },
     "Tag Taxer": {
       "name": "Tag Taxer",
@@ -25660,20 +25937,24 @@
     },
     "Terraforming Office": {
       "name": "Terraforming Office",
-      "score": 44,
-      "tier": "D",
+      "score": 60,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Бюро терраформирования",
       "notesRu": {
-        "economy": "8 М€ с покупкой. Раз в поколение можно выполнить дополнительное действие.",
-        "reasoning": "Выгода появляется лишь тогда, когда обычной очередности недостаточно для важной серии.",
-        "when_to_pick": "При поддержке бюрократов, если регулярно нужно опережать соперников."
+        "economy": "Покупка и розыгрыш стоят 8 М€. Карта сама по себе не приносит денег или очков. Опередив соперника, можно успеть занять нужную клетку или заявить достижение.",
+        "reasoning": "Раз в поколение можно вмешаться после первого действия соперника. Ваше действие по-прежнему требует обычной оплаты.",
+        "when_to_pick": "Придержите возможность до гонки за достижение, награду или клетку. На само действие всё равно понадобятся ресурсы."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Martian Samples",
+        "Hidden City",
+        "First Man Monument"
+      ]
     },
     "Terraforming Robots": {
       "name": "Terraforming Robots",
@@ -25717,20 +25998,24 @@
     },
     "Terrain Lease": {
       "name": "Terrain Lease",
-      "score": 53,
-      "tier": "D",
+      "score": 66,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Аренда территории",
       "notesRu": {
-        "economy": "18 М€ с покупкой за 1 РТ и возврат 1 М€ за стандартный проект. Нужны Красные у власти или два ваших делегата у них.",
-        "reasoning": "Продажа патентов, торговля и отправка делегата денег не приносят. Для окупаемости придётся часто пользоваться стандартными проектами.",
-        "when_to_pick": "В начале, если планируете много строить стандартными проектами."
+        "economy": "Покупка и розыгрыш стоят 18 М€. Десять подходящих стандартных проектов за столом принесут 10 М€. За саму карту вы получите 1 ПО.",
+        "reasoning": "Считайте и свои, и чужие проекты. Продажа патентов не приносит выплаты, а напечатанное очко не увеличивает доход от РТ.",
+        "when_to_pick": "Учитывайте стандартные проекты всех троих. Доход от карты зависит от числа таких действий до конца партии."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Standard Technology",
+        "Applied Research",
+        "Mooncrate Block Factory"
+      ]
     },
     "Terralabs Research": {
       "name": "Terralabs Research",
@@ -25959,24 +26244,23 @@
     },
     "The Womb": {
       "name": "The Womb",
-      "score": 78,
+      "score": 73,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Лоно",
       "notesRu": {
-        "economy": "Цена 16 М€, 2 титана и −2 производства энергии. Даёт производство 4 М€, размещает лунное жильё и повышает скорость жилья.",
-        "reasoning": "Крупный пакет экономики для жилья — потеря энергии ощутима, но 4 производства М€, тайл жилья и шаг скорости/ТР выгодны при раннем розыгрыше и доступной энергии.",
-        "when_to_pick": "В начале или середине партии при запасе энергии и синергии жилья. Избегать, если потеря энергии мешает важным действиям или торговле."
+        "economy": "Покупка и розыгрыш стоят 25 М€. За пять производств вы получите 20 М€ и потеряете 10 энергии.",
+        "reasoning": "Карта помогает, если энергетика развита с запасом. При нехватке энергии более дорогая оплата торговли может поглотить доход.",
+        "when_to_pick": "Нужны два свободных производства энергии и время на окупаемость. Проверьте, хватит ли энергии на торговлю."
       },
       "relatedCards": [
+        "HE3 Fusion Plant",
         "Luna Trade Station",
-        "Luna Resort",
-        "The Grand Luna Capital Group",
-        "Intragen Sanctuary Headquarters"
+        "Power Lines Hub"
       ]
     },
     "Thermal Forests": {
@@ -26233,25 +26517,23 @@
     },
     "Titanium Extraction Center": {
       "name": "Titanium Extraction Center",
-      "score": 76,
+      "score": 72,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Центр добычи титана",
       "notesRu": {
-        "economy": "Цена 14 М€ и 2 титана. Даёт производство титана по 1 за каждые 2 уже пройденных шага скорости лунной добычи.",
-        "reasoning": "Становится выгодной при скорости добычи 4–6, но сама трек не повышает. Это карта-награда для уже развитой Луны, неудобная до прокачки добычи.",
-        "when_to_pick": "Когда скорость добычи уже даёт 2+ производства титана или скоро достигнет этого уровня. Не брать рано без поддержки добычи."
+        "economy": "Покупка и розыгрыш стоят 23 М€. При добыче 4 за четыре производства вы получите 8 титана на 24 М€ космических проектов.",
+        "reasoning": "Прирост фиксируется при розыгрыше. После запуска производства останется найти достаточно подходящих карт для оплаты титаном.",
+        "when_to_pick": "При добыче 4 и четырёх оставшихся производствах титан оплатит космические карты на 24 М€. Рост добычи позже уже не поможет."
       },
       "relatedCards": [
-        "Core Mine",
-        "Deep Lunar Mining",
-        "Mare Nubium Mine",
-        "Mare Imbrium Mine",
-        "Luna Trade Federation"
+        "Advanced Alloys",
+        "Mining Robots Manuf. Center",
+        "Stellatron"
       ]
     },
     "Titanium Market Monopolists": {
@@ -26481,6 +26763,27 @@
         "AI Central",
         "Mass Converter",
         "Mars University"
+      ]
+    },
+    "Transmission Towers": {
+      "name": "Transmission Towers",
+      "score": 52,
+      "tier": "D",
+      "type": "active",
+      "timingProfile": false,
+      "defaultPlayline": true,
+      "cotdUrl": false,
+      "synergyCount": 3,
+      "nameRu": "Передающие башни",
+      "notesRu": {
+        "economy": "Покупка и розыгрыш стоят 15 М€. С тремя плавучими установками действие даёт 3 энергии, которых хватает на обычный торговый рейс. За карту вы получите 1 ПО.",
+        "reasoning": "При одной установке потеря единицы денежного производства делает обмен малопривлекательным. Считаются только ваши установки.",
+        "when_to_pick": "При трёх своих установках одно действие даёт энергию на торговлю. За одну установку терять доход невыгодно."
+      },
+      "relatedCards": [
+        "Atmo Sequester",
+        "Physics Complex",
+        "Thorgate"
       ]
     },
     "Trees": {
@@ -26731,19 +27034,17 @@
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Дорожная сеть Тихо",
       "notesRu": {
-        "economy": "15 М€ и 1 сталь — +1 к производству М€, лунная дорога и +1 к уровню логистики.",
-        "reasoning": "Базовая карта дороги и логистики — полезный темп на Луне, но производства меньше, чем у Aristarchus или Sinus Irdium. Нужен эффект от дорог или логистики.",
-        "when_to_pick": "Когда нужен недорогой шаг логистики или дорожная плитка. Ниже приоритет, если доступны более сильные версии сети дорог."
+        "economy": "Покупка и розыгрыш стоят 20 М€. За четыре производства вернётся 4 М€. Остальную ценность дают место дороги и шаг логистики.",
+        "reasoning": "Сталь для розыгрыша больше не нужна. Расположение рядом с поселениями может принести больше очков, чем прибавка к доходу.",
+        "when_to_pick": "Выбирайте дорогу рядом с шахтой или станцией. Без соседства один дополнительный доход окупается медленно."
       },
       "relatedCards": [
-        "Luna Hyperloop Corporation",
-        "Basic Infrastructure",
-        "Small Duty Rovers",
+        "Heavy Duty Rovers",
         "Luna Train Station",
-        "Rover Drivers Union"
+        "Lunar Dust Processing Plant"
       ]
     },
     "Ulrich": {
@@ -27283,20 +27584,24 @@
     },
     "Utopia Planitia Spaceport": {
       "name": "Utopia Planitia Spaceport",
-      "score": 72,
-      "tier": "B",
+      "score": 67,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Космопорт равнины Утопия",
       "notesRu": {
-        "economy": "27 М€ с покупкой за 2 ПО — позволяет повторно сыграть сохранённое космическое событие со скидкой 8 М€ и получить РТ за каждое ПО.",
-        "reasoning": "Сначала нужно сохранить подходящее событие. Будущую цель и оплату повторного розыгрыша нельзя считать бесплатными. Ценность зависит от ворот Unity и доступной цели.",
-        "when_to_pick": "Когда условие Unity выполнено и есть сильное сохранённое космическое событие для повторного розыгрыша."
+        "economy": "Покупка и розыгрыш стоят 27 М€. При повторе двух достаточно дорогих событий суммарная скидка достигает 16 М€.",
+        "reasoning": "Повтор нужно оплатить, а сохранённое событие после этого удаляется. Учитывайте прирост РТ за очки события и место для следующего захвата.",
+        "when_to_pick": "Сначала подготовьте подходящие события и деньги на повтор. Космопорт хранит только одно событие за раз."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Large Convoy",
+        "Deimos Down",
+        "Space Station"
+      ]
     },
     "Valley Trust": {
       "name": "Valley Trust",
@@ -28169,20 +28474,24 @@
     },
     "Wandering Station Hermes": {
       "name": "Wandering Station Hermes",
-      "score": 50,
-      "tier": "D",
+      "score": 64,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Странствующая станция «Гермес»",
       "notesRu": {
-        "economy": "21 М€ за 1 РТ и рост производства денег по числу ваших самых редких тегов одного типа. Отсутствующие типы не считаются.",
-        "reasoning": "Выгодно равномерно набирать теги. Партия Spome должна быть у власти либо иметь двух ваших делегатов.",
-        "when_to_pick": "Перед покупкой пересчитайте самый редкий из имеющихся типов и оцените, сколько раз получите прибавку."
+        "economy": "Покупка и розыгрыш стоят 21 М€. Три подходящие метки дают +3 к производству денег. Карта приносит ещё 1 ПО.",
+        "reasoning": "Сначала найдите самую низкую из активных шкал влияния, включая нулевые. При равенстве выберите одну с наибольшим числом ваших меток. Учитывается и новая метка Юпитера.",
+        "when_to_pick": "Сначала найдите отстающую планету на треке влияния. При равенстве метки разных планет не складываются."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Ganymede Colony",
+        "Space Robots",
+        "Luna Senate"
+      ]
     },
     "Warp Drive": {
       "name": "Warp Drive",
@@ -28324,24 +28633,23 @@
     },
     "Water Treatment Complex": {
       "name": "Water Treatment Complex",
-      "score": 78,
+      "score": 76,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 5,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Комплекс очистки воды",
       "notesRu": {
-        "economy": "Цена 12 М€ и 1 титан. Требуется 1 лунное жильё. Повышает скорость жилья на 2 шага.",
-        "reasoning": "Два шага скорости/ТР за умеренную цену — хорошая отдача после появления жилья, особенно около порогов Луны 3/6. Это карта-награда, а не стартовый ход.",
-        "when_to_pick": "Когда требование в одно жильё выполнено и трек ещё можно продвинуть. Снижать приоритет у почти заполненного трека."
+        "economy": "Покупка и розыгрыш стоят 18 М€. При двух свободных шагах за 18 М€ с покупкой вы поднимаете РТ на 2.",
+        "reasoning": "Проект двигает только шкалу. Карты, считающие жетоны поселений, дополнительной выгоды не получат.",
+        "when_to_pick": "Лучше разыграть до седьмого уровня. Карта повышает трек без размещения новых поселений."
       },
       "relatedCards": [
-        "First Lunar Settlement",
-        "The Womb",
-        "Luna Resort",
-        "Luna First Incorporated"
+        "Luna Ecumenopolis",
+        "Luna Senate",
+        "Crescent Research Association"
       ]
     },
     "Wave Power": {
@@ -28410,20 +28718,24 @@
     },
     "Weather Control": {
       "name": "Weather Control",
-      "score": 56,
+      "score": 67,
       "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Управление погодой",
       "notesRu": {
-        "economy": "9 М€ с покупкой. Получите по 2 М€ за свой тайл на Марсе. Соперники получают по 1 М€ за каждый свой.",
-        "reasoning": "Пять тайлов уже покрывают расходы, но соперникам тоже достанутся деньги.",
-        "when_to_pick": "Когда вы заметно впереди по числу тайлов и сразу потратите выручку."
+        "economy": "Покупка и розыгрыш стоят 9 М€. Пять своих жетонов на Марсе принесут 10 М€, всего на 1 М€ больше затрат на покупку и розыгрыш.",
+        "reasoning": "Каждому сопернику тоже заплатят за его жетоны. Учитывайте, кому эта выплата позволит немедленно завершить выгодный проект.",
+        "when_to_pick": "С пятью жетонами вы вернёте лишь на 1 М€ больше цены с покупкой. Сравните выплаты соперникам."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Media Group",
+        "Optimal Aerobraking",
+        "Immigrant City"
+      ]
     },
     "Weather Control Tower": {
       "name": "Weather Control Tower",
@@ -28623,20 +28935,24 @@
     },
     "Wish Machine": {
       "name": "Wish Machine",
-      "score": 52,
-      "tier": "D",
+      "score": 73,
+      "tier": "B",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
       "cotdUrl": false,
-      "synergyCount": 0,
-      "nameRu": "",
+      "synergyCount": 3,
+      "nameRu": "Машина желаний",
       "notesRu": {
-        "economy": "22 М€ и требование партии учёных. Раз за поколение добавьте на свою карту ещё один ресурс того типа, который на ней уже есть.",
-        "reasoning": "Запустить пустую карту этим действием нельзя. Ценность зависит от того, что вы будете накапливать.",
-        "when_to_pick": "В игре с «Кризисом», если на вашей карте уже лежит дорогой ресурс."
+        "economy": "Покупка и розыгрыш стоят 22 М€. Четыре действия на карте с ресурсами по 1 ПО дают 4 ПО сверх очка на этом проекте. При цене ресурса в 2 ПО эффект удваивается.",
+        "reasoning": "Первый ресурс должен уже лежать на карте. Выбирайте цель по ценности следующего ресурса и возможности завершить очередную пару.",
+        "when_to_pick": "Особенно выгодны карты с 1–2 ПО за ресурс. Сначала положите на цель хотя бы один ресурс другим способом."
       },
-      "relatedCards": []
+      "relatedCards": [
+        "Pride of the Earth Arkship",
+        "Physics Complex",
+        "Fish"
+      ]
     },
     "World Government Advisor": {
       "name": "World Government Advisor",
@@ -28805,18 +29121,18 @@
     }
   },
   "evaluationStats": {
-    "cards": 1382,
+    "cards": 1392,
     "tierCounts": {
-      "A": 107,
-      "B": 368,
-      "C": 649,
-      "D": 242,
+      "A": 108,
+      "B": 379,
+      "C": 657,
+      "D": 232,
       "F": 6,
       "S": 10
     },
     "typeCounts": {
-      "active": 90,
-      "automated": 121,
+      "active": 98,
+      "automated": 123,
       "ceo": 37,
       "corporation": 125,
       "event": 61,
@@ -28824,9 +29140,9 @@
       "project": 801
     },
     "timingProfileCards": 152,
-    "defaultPlaylineCards": 1382,
+    "defaultPlaylineCards": 1392,
     "cotdLinkedCards": 501,
-    "synergyRows": 1117
+    "synergyRows": 1158
   },
   "reportStats": {
     "totalReports": 67,
@@ -44082,8 +44398,8 @@
         {
           "path": "data/evaluations.json",
           "exists": true,
-          "bytes": 3014170,
-          "modified": "sha256:6f678152ccd83ccb",
+          "bytes": 3316946,
+          "modified": "sha256:4c6ee7064c67f625",
           "publicSafe": true
         },
         {
@@ -44482,5 +44798,5 @@
     "privacyMode": "public-safe metadata only",
     "note": "This file is generated from canonical data, report metadata, npm scripts, and source metadata. Runtime logs and private game data are intentionally not embedded."
   },
-  "ratingsCommit": "85300cd3d4270c02e62da0af012714642581733a"
+  "ratingsCommit": "9bdfca9573f677965b418ff0860748c3690245f3"
 }
