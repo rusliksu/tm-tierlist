@@ -1,0 +1,96 @@
+.modal {
+    display: flex;
+    flex-direction: column;
+    width: 95%;
+    max-width: 750px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow: hidden;
+    background: #16213e;
+    border: 1px solid #26476e;
+    border-radius: 8px;
+}
+
+.modal-toolbar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: #111d36;
+    border-bottom: 1px solid #26476e;
+}
+
+.modal-toolbar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    background: #0f3460;
+    border: 1px solid #27517f;
+    border-radius: 6px;
+    color: #eef5ff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.modal-toolbar .modal-close {
+    margin-left: auto;
+    padding: 0;
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 1;
+    background: transparent;
+    border-color: transparent;
+}
+
+.modal-nav.prev::before,
+.modal-nav.next::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+}
+
+.modal-nav.prev::before { transform: rotate(-135deg); }
+.modal-nav.next::after { transform: rotate(45deg); }
+.modal-toolbar button:disabled {
+    color: #94a8c4;
+    border-color: transparent;
+    background: #182b47;
+    cursor: default;
+}
+.modal-toolbar button:enabled:hover {
+    background: #194879;
+    border-color: #4176af;
+}
+.modal-toolbar button:focus-visible {
+    outline: 2px solid #ffd36a;
+    outline-offset: 2px;
+}
+
+/* Only the card scrolls. Its controls can never slide under a navigation button. */
+#modalContent {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px 24px 24px;
+}
+
+@media (max-width: 768px) {
+    .modal-toolbar { padding: 6px 8px; }
+    #modalContent { padding: 16px; }
+}
+
+@media (max-width: 360px) {
+    .modal-toolbar { gap: 4px; }
+    .modal-toolbar .modal-nav { padding: 0 8px; gap: 6px; }
+}

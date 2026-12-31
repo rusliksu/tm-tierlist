@@ -15,6 +15,8 @@
     "builder-entry.css",
     "sentry-client.js",
     "card-name-compat.js",
+    "tierlist-modal.css",
+    "tierlist-modal.js",
     "meta-thinking-guide.html",
     "tierlist-builder.html",
     "tierlist-builder-assets.js",
