@@ -32,6 +32,7 @@ class Cards(HTMLParser):
         super().__init__()
         self.tier = None
         self.rows = {}
+        self.filters = {}
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
@@ -44,6 +45,7 @@ class Cards(HTMLParser):
             if name in self.rows:
                 raise AssertionError(f"Duplicate card: {name}")
             self.rows[name] = {"score": int(attrs["data-score"]), "tier": self.tier}
+            self.filters[name] = (attrs["data-mechanics"].split(","), attrs["data-roles"].split(","))
 
 
 def main():
@@ -101,6 +103,12 @@ def main():
                 for name, number in reviewed.items():
                     key = f"{filename} {number} {name}"
                     entry = modal[name]
+                    if number in ("A05", "A07", "A09", "A12", "A18", "A19"):
+                        mechanics, roles = cards.filters[name]
+                        assert "Adjacency" in mechanics and "Ares board" in roles, f"Ares filters: {key}"
+                        assert entry["mechanics"] == mechanics and entry["roles"] == roles, f"Ares modal: {key}"
+                    if number == "CB46":
+                        assert "Claim" not in entry["mechanics"] and "Claim" not in cards.filters[name][0], key
                     assert name not in coords, f"Old sprite hides reviewed preview: {key}"
                     assert images[name].endswith(".ru.webp") == bool(suffix), f"Artwork language: {key}"
                     assert f'src="{images[name]}"' in text, f"Project thumbnail: {key}"

@@ -157,6 +157,16 @@ def localize_reviewed(card, fact, russian):
         if russian and fact["cardNumber"] == "CB46":
             card["requirements"] = "Кислород не выше 4 %"
     card["vp"] = reviewed_points(fact, russian)
+    # Both Survey cards also trigger on Ares adjacency rewards. Their printed
+    # wording covers placement in general, so keyword detection misses them.
+    if fact["cardNumber"] in ("A07", "A09"):
+        if "Adjacency" not in card["mechanics"]:
+            card["mechanics"].append("Adjacency")
+        if "Ares board" not in card["roles"]:
+            card["roles"].append("Ares board")
+    # Martian Samples claims land. The Claim filter denotes underground resources.
+    if fact["cardNumber"] == "CB46" and "Claim" in card["mechanics"]:
+        card["mechanics"].remove("Claim")
 
 
 def main():

@@ -83,8 +83,8 @@
     },
     {
       "path": "data/evaluations.json",
-      "bytes": 3316946,
-      "modified": "sha256:4c6ee7064c67f625",
+      "bytes": 3317291,
+      "modified": "sha256:5ee7eeeebb5e864a",
       "publicSafe": true
     },
     {
@@ -14191,8 +14191,8 @@
       "nameRu": "Лунный железнодорожный вокзал",
       "notesRu": {
         "economy": "Покупка и розыгрыш стоят 31 М€. Перекрёсток трёх дорог даёт 6 ПО. Два производства добавят 8 М€, а свободный шаг логистики может принести 1 РТ.",
-        "reasoning": "Даже при позднем розыгрыше станция приносит много очков, если к ней уже подведены дороги.",
-        "when_to_pick": "Проверьте перекрёстки. Три соседние дороги дадут 6 ПО, а два оставшихся производства — 8 М€."
+        "reasoning": "Три соседние дороги дадут 6 ПО. Вокзал не приносит сталь сам по себе. За каждый новый жетон рядом с ним 1 сталь получает тот, кто его поставил.",
+        "when_to_pick": "Ищите место у нескольких дорог. Сталь за новый жетон получает тот, кто строит рядом с вокзалом, даже если это соперник."
       },
       "relatedCards": [
         "Aristarchus Road Network",
@@ -44398,8 +44398,8 @@
         {
           "path": "data/evaluations.json",
           "exists": true,
-          "bytes": 3316946,
-          "modified": "sha256:4c6ee7064c67f625",
+          "bytes": 3317291,
+          "modified": "sha256:5ee7eeeebb5e864a",
           "publicSafe": true
         },
         {
@@ -44798,5 +44798,5 @@
     "privacyMode": "public-safe metadata only",
     "note": "This file is generated from canonical data, report metadata, npm scripts, and source metadata. Runtime logs and private game data are intentionally not embedded."
   },
-  "ratingsCommit": "9bdfca9573f677965b418ff0860748c3690245f3"
+  "ratingsCommit": "6ce0812dc138c2065ae51d2fb84f1b801e965bf1"
 }
