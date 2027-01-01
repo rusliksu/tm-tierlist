@@ -1,12 +1,12 @@
 {
   "sourceRepo": "rusliksu/tm-advisor",
-  "sourceCommit": "3d13ec38e0951639aa200108253dae44344ef02d",
+  "sourceCommit": "962a33f05fd2e952fb13f53243f4443b53000889",
   "inputs": {
-    "data/evaluations.json": "2c30923b1038d8d3dc3d3c15af9bdd249b661910027774a81e612b79d7c5f5cb",
+    "data/evaluations.json": "976397a9c2d9e38fe5431a7bc6f5553149c2b8fc57981ca4efe1673b7625dead",
     "data/card_index.json": "092e29224050e4a392322c810cef5d73aff733c772497c96eb0339eaced73ca8",
     "data/ceo_cards.json": "90ade6336544f50ec6496abd96ed18acec70c903708462716896fe9d145fb5f8",
     "data/fanmade-revisions/orbital-v1.json": "270d686340117beb8947d06932d999974e1c342613f9c2d3b69caf969c01447e",
-    "data/fanmade-revisions/epic-giga-v1.json": "c7eaeb7681a1e712a24d86548031d73553273f5074ad6b0a2aa0e1d106824271",
+    "data/fanmade-revisions/epic-giga-v1.json": "5b793e567759a8a51d2f3ea8529ee1d3f2e7c767fbe6206d6f65230931b8baab",
     "data/card_names_ru.json": "a0f4a8e311aad42ab137dce4c8d0c6c057bb6de143e22846dc0d680574c53c0f",
     "data/image_mapping.json": "f58a3e85423c11b849c6f742eb82ce63dee4e511ba16cd5acba63b7afdcf744e",
     "scripts/generate_visual_tierlist.py": "69d3f13507a56dd41fd7830501bc29e3d85a6370450e63a4798a7d5387095a00",
@@ -116,7 +116,7 @@
     "Wish Machine": "SOL28",
     "Management Crisis": "SOL29"
   },
-  "evaluationsSha256": "2c30923b1038d8d3dc3d3c15af9bdd249b661910027774a81e612b79d7c5f5cb",
+  "evaluationsSha256": "976397a9c2d9e38fe5431a7bc6f5553149c2b8fc57981ca4efe1673b7625dead",
   "sourceSiteCommit": "e2e76bc40433d557c32b35121e744cc970e0ea23",
   "preservedWikiEvidence": {
     "Quantum Extractor": {
@@ -303,7 +303,7 @@
   "categories": {
     "all": {
       "count": 1392,
-      "scoreTierSha256": "3f750785b1ceb6057632617e1908a4023b692672ac0408ebc1881f6f7bd05329"
+      "scoreTierSha256": "efcfcfb9e7f0f17b1d5085eaaf0ba55f9ad8636e3ded3ae8f3261688262d21b4"
     },
     "corporations": {
       "count": 125,
@@ -315,7 +315,7 @@
     },
     "projects": {
       "count": 1083,
-      "scoreTierSha256": "ef8e835acb640ad2fbdc34d36e321f984aa7166f15645850bd323f4f737c8eed"
+      "scoreTierSha256": "69010b898a12cd2994476a52f8efcea4b51ee8b427c21580b976224ca865a454"
     },
     "ceos": {
       "count": 37,
