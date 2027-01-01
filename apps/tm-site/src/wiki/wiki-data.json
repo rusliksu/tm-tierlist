@@ -83,8 +83,8 @@
     },
     {
       "path": "data/evaluations.json",
-      "bytes": 3317291,
-      "modified": "sha256:5ee7eeeebb5e864a",
+      "bytes": 3318366,
+      "modified": "sha256:2c30923b1038d8d3",
       "publicSafe": true
     },
     {
@@ -2053,7 +2053,7 @@
     },
     "Aristarchus Road Network": {
       "name": "Aristarchus Road Network",
-      "score": 73,
+      "score": 70,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
@@ -2493,8 +2493,8 @@
     },
     "Atmo Sequester": {
       "name": "Atmo Sequester",
-      "score": 73,
-      "tier": "B",
+      "score": 67,
+      "tier": "C",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -3720,8 +3720,8 @@
     },
     "Capital:ares": {
       "name": "Capital:ares",
-      "score": 71,
-      "tier": "B",
+      "score": 53,
+      "tier": "D",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -3729,9 +3729,9 @@
       "synergyCount": 3,
       "nameRu": "Столица (Арес)",
       "notesRu": {
-        "economy": "Покупка и розыгрыш стоят 29 М€. Два соседних океана дают 2 ПО. За пять производств вы получите 25 М€ и недополучите 10 энергии.",
-        "reasoning": "Столица приносит очки и за океаны, и за озеленение. Чем плотнее береговая застройка, тем важнее успеть занять хорошую клетку.",
-        "when_to_pick": "Ищите место у двух-трёх океанов и зелени. Заранее оставьте 2 производства энергии."
+        "economy": "Четыре оставшихся производства вернут 20 М€ из 29. Вы также теряете две единицы производства энергии. За каждый соседний океан получите 1 ПО.",
+        "reasoning": "Платите 29 М€ с покупкой и теряете 2 производства энергии. При четырёх океанах лучшие места часто заняты. 2 М€ получит следующий сосед, в том числе соперник.",
+        "when_to_pick": "Оставьте два производства энергии и место у океанов и зелени. Бонус 2 М€ получит тот, кто построит рядом со столицей."
       },
       "relatedCards": [
         "Immigrant City",
@@ -4516,7 +4516,7 @@
     },
     "Colonist Shuttles": {
       "name": "Colonist Shuttles",
-      "score": 74,
+      "score": 71,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
@@ -5798,8 +5798,8 @@
     },
     "Cyborgs": {
       "name": "Cyborgs",
-      "score": 72,
-      "tier": "B",
+      "score": 65,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -5857,8 +5857,8 @@
     },
     "Darkside Meteor Bombardment": {
       "name": "Darkside Meteor Bombardment",
-      "score": 81,
-      "tier": "A",
+      "score": 78,
+      "tier": "B",
       "type": "event",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -9525,8 +9525,8 @@
     },
     "Geological Survey": {
       "name": "Geological Survey",
-      "score": 69,
-      "tier": "C",
+      "score": 73,
+      "tier": "B",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -10849,8 +10849,8 @@
     },
     "Heliostat Mirror Array": {
       "name": "Heliostat Mirror Array",
-      "score": 74,
-      "tier": "B",
+      "score": 69,
+      "tier": "C",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -10955,8 +10955,8 @@
     },
     "Hidden City": {
       "name": "Hidden City",
-      "score": 73,
-      "tier": "B",
+      "score": 68,
+      "tier": "C",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -11340,8 +11340,8 @@
     },
     "Hypersensitive Silicon Chip Factory": {
       "name": "Hypersensitive Silicon Chip Factory",
-      "score": 72,
-      "tier": "B",
+      "score": 66,
+      "tier": "C",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -11735,8 +11735,8 @@
     },
     "Improved Floating Systems": {
       "name": "Improved Floating Systems",
-      "score": 57,
-      "tier": "C",
+      "score": 50,
+      "tier": "D",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -12670,7 +12670,7 @@
     },
     "Iron Extraction Center": {
       "name": "Iron Extraction Center",
-      "score": 67,
+      "score": 61,
       "tier": "C",
       "type": "automated",
       "timingProfile": false,
@@ -14051,8 +14051,8 @@
     },
     "Luna Project Office": {
       "name": "Luna Project Office",
-      "score": 83,
-      "tier": "A",
+      "score": 79,
+      "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -14072,7 +14072,7 @@
     },
     "Luna Resort": {
       "name": "Luna Resort",
-      "score": 68,
+      "score": 65,
       "tier": "C",
       "type": "automated",
       "timingProfile": false,
@@ -14114,8 +14114,8 @@
     },
     "Luna Staging Station": {
       "name": "Luna Staging Station",
-      "score": 73,
-      "tier": "B",
+      "score": 67,
+      "tier": "C",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -14848,8 +14848,8 @@
     },
     "Mare Nectaris Mine": {
       "name": "Mare Nectaris Mine",
-      "score": 72,
-      "tier": "B",
+      "score": 69,
+      "tier": "C",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -14869,7 +14869,7 @@
     },
     "Mare Nubium Mine": {
       "name": "Mare Nubium Mine",
-      "score": 77,
+      "score": 74,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
@@ -16940,8 +16940,8 @@
     },
     "Mining Robots Manuf. Center": {
       "name": "Mining Robots Manuf. Center",
-      "score": 75,
-      "tier": "B",
+      "score": 69,
+      "tier": "C",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -17338,8 +17338,8 @@
     },
     "Mooncrate Block Factory": {
       "name": "Mooncrate Block Factory",
-      "score": 60,
-      "tier": "C",
+      "score": 53,
+      "tier": "D",
       "type": "active",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -17691,7 +17691,7 @@
     },
     "Natural Preserve:ares": {
       "name": "Natural Preserve:ares",
-      "score": 75,
+      "score": 77,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
@@ -17700,9 +17700,9 @@
       "synergyCount": 3,
       "nameRu": "Природный заповедник (Арес)",
       "notesRu": {
-        "economy": "Покупка и розыгрыш стоят 12 М€. Шесть производств приносят 6 М€. Вместе с 1 ПО это почти покрывает затраты ещё до получения бонуса клетки.",
-        "reasoning": "Карта сразу добавляет три метки. И низкий предел кислорода, и требование пустого окружения быстро ограничивают выбор.",
-        "when_to_pick": "Сначала проверьте свободное место и кислород. Ранний заповедник даёт сразу три полезные метки."
+        "economy": "За 12 М€ получаете 1 ПО, рост дохода на 1, бонус клетки и три метки. Бонус соседства получает тот, кто строит рядом.",
+        "reasoning": "Сохраняются ранний доход, 1 ПО, наука и строительство. Метка Марса полезна, но соседний бонус получит тот, кто построит рядом.",
+        "when_to_pick": "При кислороде до 4 % ищите изолированную клетку с бонусом. Соседний 1 М€ может забрать соперник."
       },
       "relatedCards": [
         "Mars University",
@@ -18358,8 +18358,8 @@
     },
     "Nuclear Zone:ares": {
       "name": "Nuclear Zone:ares",
-      "score": 68,
-      "tier": "C",
+      "score": 78,
+      "tier": "B",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -18367,9 +18367,9 @@
       "synergyCount": 3,
       "nameRu": "Ядерная зона (Арес)",
       "notesRu": {
-        "economy": "Покупка и розыгрыш стоят 14 М€. Два шага температуры могут принести 2 РТ. Печатный штраф −2 ПО поглощает их очковую часть.",
-        "reasoning": "Прибыль зависит от порогов температуры и от соседей. Соперники теряют деньги, но вы их себе не получаете.",
-        "when_to_pick": "Ищите температурный бонус или плотную группу чужих жетонов. За собственных соседей тоже придётся заплатить."
+        "economy": "Если оба шага доступны, 2 РТ компенсируют −2 ПО и дают по 2 М€ дохода за поколение. Бонус клетки остаётся вам. Каждый платит в банк за свои жетоны, в том числе уже стоящие рядом.",
+        "reasoning": "При двух свободных шагах −2 ПО компенсируют очки от РТ. Остаются доход и бонус клетки. Цена выше на 1 М€, каждый свой сосед обходится ещё в 2 М€.",
+        "when_to_pick": "Ищите два свободных шага температуры и выгодную клетку. С покупкой это 14 М€ без своих соседей, 16 М€ с одним и 18 М€ с двумя. За новые соседние жетоны тоже надо платить."
       },
       "relatedCards": [
         "Public Relations",
@@ -18513,8 +18513,8 @@
     },
     "Off-World City Living": {
       "name": "Off-World City Living",
-      "score": 73,
-      "tier": "B",
+      "score": 68,
+      "tier": "C",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -19050,7 +19050,7 @@
     },
     "Ovda Regio Mass Driver": {
       "name": "Ovda Regio Mass Driver",
-      "score": 67,
+      "score": 62,
       "tier": "C",
       "type": "automated",
       "timingProfile": false,
@@ -22848,7 +22848,7 @@
     },
     "Sideralis": {
       "name": "Sideralis",
-      "score": 75,
+      "score": 78,
       "tier": "B",
       "type": "project",
       "timingProfile": false,
@@ -22889,8 +22889,8 @@
     },
     "Sinus Iridum Road Network": {
       "name": "Sinus Iridum Road Network",
-      "score": 73,
-      "tier": "B",
+      "score": 69,
+      "tier": "C",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -23677,7 +23677,7 @@
     },
     "Solar Wind Trap": {
       "name": "Solar Wind Trap",
-      "score": 60,
+      "score": 56,
       "tier": "C",
       "type": "active",
       "timingProfile": false,
@@ -24046,7 +24046,7 @@
     },
     "Space Robots": {
       "name": "Space Robots",
-      "score": 78,
+      "score": 75,
       "tier": "B",
       "type": "project",
       "timingProfile": false,
@@ -24214,8 +24214,8 @@
     },
     "Sphere Habitats": {
       "name": "Sphere Habitats",
-      "score": 71,
-      "tier": "B",
+      "score": 67,
+      "tier": "C",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -24768,8 +24768,8 @@
     },
     "Stellar Engine": {
       "name": "Stellar Engine",
-      "score": 59,
-      "tier": "C",
+      "score": 51,
+      "tier": "D",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -25937,8 +25937,8 @@
     },
     "Terraforming Office": {
       "name": "Terraforming Office",
-      "score": 60,
-      "tier": "C",
+      "score": 53,
+      "tier": "D",
       "type": "project",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -25998,7 +25998,7 @@
     },
     "Terrain Lease": {
       "name": "Terrain Lease",
-      "score": 66,
+      "score": 60,
       "tier": "C",
       "type": "project",
       "timingProfile": false,
@@ -26517,8 +26517,8 @@
     },
     "Titanium Extraction Center": {
       "name": "Titanium Extraction Center",
-      "score": 72,
-      "tier": "B",
+      "score": 69,
+      "tier": "C",
       "type": "automated",
       "timingProfile": false,
       "defaultPlayline": true,
@@ -27028,7 +27028,7 @@
     },
     "Tycho Road Network": {
       "name": "Tycho Road Network",
-      "score": 69,
+      "score": 64,
       "tier": "C",
       "type": "automated",
       "timingProfile": false,
@@ -28633,7 +28633,7 @@
     },
     "Water Treatment Complex": {
       "name": "Water Treatment Complex",
-      "score": 76,
+      "score": 71,
       "tier": "B",
       "type": "automated",
       "timingProfile": false,
@@ -28718,7 +28718,7 @@
     },
     "Weather Control": {
       "name": "Weather Control",
-      "score": 67,
+      "score": 60,
       "tier": "C",
       "type": "project",
       "timingProfile": false,
@@ -29123,10 +29123,10 @@
   "evaluationStats": {
     "cards": 1392,
     "tierCounts": {
-      "A": 108,
-      "B": 379,
-      "C": 657,
-      "D": 232,
+      "A": 106,
+      "B": 370,
+      "C": 663,
+      "D": 237,
       "F": 6,
       "S": 10
     },
@@ -44398,8 +44398,8 @@
         {
           "path": "data/evaluations.json",
           "exists": true,
-          "bytes": 3317291,
-          "modified": "sha256:5ee7eeeebb5e864a",
+          "bytes": 3318366,
+          "modified": "sha256:2c30923b1038d8d3",
           "publicSafe": true
         },
         {
@@ -44798,5 +44798,5 @@
     "privacyMode": "public-safe metadata only",
     "note": "This file is generated from canonical data, report metadata, npm scripts, and source metadata. Runtime logs and private game data are intentionally not embedded."
   },
-  "ratingsCommit": "6ce0812dc138c2065ae51d2fb84f1b801e965bf1"
+  "ratingsCommit": "3d13ec38e0951639aa200108253dae44344ef02d"
 }
