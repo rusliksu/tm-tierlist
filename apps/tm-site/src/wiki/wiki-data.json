@@ -83,8 +83,8 @@
     },
     {
       "path": "data/evaluations.json",
-      "bytes": 3309859,
-      "modified": "sha256:6ccdb0bd10eb5791",
+      "bytes": 3310078,
+      "modified": "sha256:37c53f825504e1c0",
       "publicSafe": true
     },
     {
@@ -44398,8 +44398,8 @@
         {
           "path": "data/evaluations.json",
           "exists": true,
-          "bytes": 3309859,
-          "modified": "sha256:6ccdb0bd10eb5791",
+          "bytes": 3310078,
+          "modified": "sha256:37c53f825504e1c0",
           "publicSafe": true
         },
         {
@@ -44798,5 +44798,5 @@
     "privacyMode": "public-safe metadata only",
     "note": "This file is generated from canonical data, report metadata, npm scripts, and source metadata. Runtime logs and private game data are intentionally not embedded."
   },
-  "ratingsCommit": "52af5ac6c2c20adc328806040fda3b67e6668ff2"
+  "ratingsCommit": "12a5f34f1c83e944c3de381df446451277208267"
 }
