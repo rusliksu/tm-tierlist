@@ -1,8 +1,8 @@
 {
   "sourceRepo": "rusliksu/tm-advisor",
-  "sourceCommit": "962a33f05fd2e952fb13f53243f4443b53000889",
+  "sourceCommit": "52af5ac6c2c20adc328806040fda3b67e6668ff2",
   "inputs": {
-    "data/evaluations.json": "976397a9c2d9e38fe5431a7bc6f5553149c2b8fc57981ca4efe1673b7625dead",
+    "data/evaluations.json": "6ccdb0bd10eb5791dc525bbc85ae44af901f017c9631bba51763bdaa90359337",
     "data/card_index.json": "092e29224050e4a392322c810cef5d73aff733c772497c96eb0339eaced73ca8",
     "data/ceo_cards.json": "90ade6336544f50ec6496abd96ed18acec70c903708462716896fe9d145fb5f8",
     "data/fanmade-revisions/orbital-v1.json": "270d686340117beb8947d06932d999974e1c342613f9c2d3b69caf969c01447e",
@@ -116,7 +116,7 @@
     "Wish Machine": "SOL28",
     "Management Crisis": "SOL29"
   },
-  "evaluationsSha256": "976397a9c2d9e38fe5431a7bc6f5553149c2b8fc57981ca4efe1673b7625dead",
+  "evaluationsSha256": "6ccdb0bd10eb5791dc525bbc85ae44af901f017c9631bba51763bdaa90359337",
   "sourceSiteCommit": "e2e76bc40433d557c32b35121e744cc970e0ea23",
   "preservedWikiEvidence": {
     "Quantum Extractor": {
@@ -303,7 +303,7 @@
   "categories": {
     "all": {
       "count": 1392,
-      "scoreTierSha256": "efcfcfb9e7f0f17b1d5085eaaf0ba55f9ad8636e3ded3ae8f3261688262d21b4"
+      "scoreTierSha256": "02241c6081ab03c1d3ed3553e5383804eb9433c329c62a54faa5ef847f5919ef"
     },
     "corporations": {
       "count": 125,
@@ -315,7 +315,7 @@
     },
     "projects": {
       "count": 1083,
-      "scoreTierSha256": "69010b898a12cd2994476a52f8efcea4b51ee8b427c21580b976224ca865a454"
+      "scoreTierSha256": "87cc7d2e7be3169add8aed85e22ceffce0754a9cbb78cdf04bf284b7b5fe1697"
     },
     "ceos": {
       "count": 37,
